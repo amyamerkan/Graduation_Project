@@ -2,27 +2,27 @@
 
 Bảng A.1 Trạng thái theo 19 tuần dự kiến
 
-| Mã | Nội dung | Trạng thái |
-|---|---|---|
-| W01 | Khảo sát, môi trường, dữ liệu thô | Một phần |
-| W02 | Pipeline, dataset và câu hỏi mẫu | Đạt phạm vi |
-| W03 | Ontology và KG | Đạt phạm vi |
-| W04 | SPARQL và đánh giá KG | Đạt phạm vi |
-| W05 | Transformer embedding và tối ưu lexical gap | Một phần |
-| W06 | FAISS và API RAG | Đạt phạm vi |
-| W07 | Question processing và lọc | Đạt phạm vi |
-| W08 | LLM và prompt | Thay phương án |
-| W09 | Trả lời có minh chứng | Một phần |
-| W10 | Cross-check và giảm ảo giác | Một phần |
-| W11 | Giao diện assistant end-to-end | Đạt phạm vi |
-| W12 | Test toàn hệ thống không-thời gian | Một phần |
-| W13 | Accuracy/F1, Faithfulness, Context Relevancy | Một phần |
-| W14 | Tối ưu siêu tham số/prompt/query | Chưa nghiệm thu |
-| W15 | Viết báo cáo phần đầu | Có bản thảo |
-| W16 | Hoàn thiện thuyết minh | Cần rà soát |
-| W17 | Đóng gói và hướng dẫn | Một phần |
-| W18 | Slide và video demo | Chưa có bằng chứng |
-| W19 | Diễn tập và bảo vệ | Chưa thực hiện |
+| Mã | Mốc dự kiến | Nội dung | Trạng thái | Khoảng trống còn lại |
+|---|---|---|---|---|
+| W01 | 03/08–09/08 | Khảo sát, môi trường, dữ liệu thô | Một phần | Có runtime PyTorch và khảo sát; benchmark công khai chưa có thực nghiệm; vLLM chưa kiểm chứng. |
+| W02 | 10/08–16/08 | Pipeline, dataset và câu hỏi mẫu | Đạt phạm vi | Có pipeline và dữ liệu; độ phủ/nhãn độc lập vẫn là giới hạn. |
+| W03 | 17/08–23/08 | Ontology và KG | Đạt phạm vi | Graph RDF đã có; chưa phải graph hình học hoặc timeline pháp lý đầy đủ. |
+| W04 | 24/08–30/08 | SPARQL và đánh giá KG | Đạt phạm vi | 10 mẫu; 17 ca development đạt, không đồng nghĩa mọi fact đúng. |
+| W05 | 31/08–06/09 | Transformer embedding và tối ưu lexical gap | Một phần | E5 768 chiều; có so sánh lexical/dense, chưa fine-tune hay sweep siêu tham số. |
+| W06 | 07/09–13/09 | FAISS và API RAG | Đạt phạm vi | IndexFlatIP chuẩn hóa cosine; không phải IVF-PQ/GPU index. |
+| W07 | 14/09–20/09 | Question processing và lọc | Đạt phạm vi | TF-IDF/LR + quy tắc; nhận diện mã/ngày có giới hạn diễn đạt. |
+| W08 | 21/09–27/09 | LLM và prompt | Thay phương án | Qwen3/Transformers đã chạy; LLaMA-2/vLLM trong kế hoạch chưa được chạy tương đương. |
+| W09 | 28/09–04/10 | Trả lời có minh chứng | Một phần | Có chọn mệnh đề và nguồn; không phải tổng hợp tự do dài. |
+| W10 | 05/10–11/10 | Cross-check và giảm ảo giác | Một phần | Kiểm tra cú pháp, trích đoạn, KG; chưa đo giảm ảo giác bằng người chấm/A-B. |
+| W11 | 12/10–18/10 | Giao diện assistant end-to-end | Đạt phạm vi | Khung chatbot đơn giản chạy local; 24/24 check UI mới ngày 19/11 (artifacts/ui_chatbot_2026-11-19); không có ảnh/voice/tài khoản. |
+| W12 | 19/10–25/10 | Test toàn hệ thống không-thời gian | Một phần | D0 và D1 đều đạt 65 HTTP/33 UI; chưa tính bán kính/hình học hoặc chấm factuality độc lập. |
+| W13 | 26/10–01/11 | Accuracy/F1, Faithfulness, Context Relevancy | Một phần | Có router/KG/retrieval; chưa có chấm độc lập chất lượng câu trả lời. |
+| W14 | 02/11–08/11 | Tối ưu siêu tham số/prompt/query | Chưa nghiệm thu | Có ablation cố định; chưa sweep dev rồi test kín mới. |
+| W15 | 09/11–15/11 | Viết báo cáo phần đầu | Có bản thảo | Sáu chương đã viết; thông tin bìa đã được người dùng xác nhận. |
+| W16 | 16/11–22/11 | Hoàn thiện thuyết minh | Cần rà soát | Đợt này tạo báo cáo đầy đủ nội dung hiện có; chưa có xác nhận nghiệm thu/ký. |
+| W17 | 23/11–29/11 | Đóng gói và hướng dẫn | Một phần | Có hướng dẫn/script; chưa chứng minh cài mới sạch trên máy độc lập. |
+| W18 | 30/11–06/12 | Slide và video demo | Chưa có bằng chứng | Chưa thấy sản phẩm slide/video tương ứng trong thư mục kiểm kê. |
+| W19 | 07/12–13/12 | Diễn tập và bảo vệ | Chưa thực hiện | Đây là mốc tương lai theo kế hoạch, không ghi đã hoàn thành. |
 
 Chi tiết đường dẫn và tiêu chí chưa đạt được giữ trong 01_DOI_CHIEU_YEU_CAU.md. Các mốc sau ngày kiểm kê không phải hạng mục quá hạn; đây là tình trạng bằng chứng tại thời điểm viết.
 

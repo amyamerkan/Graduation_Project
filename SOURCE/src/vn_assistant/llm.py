@@ -133,6 +133,11 @@ class TransformerGenerator:
                 raise LLMUnavailableError("Thiết bị MPS không khả dụng trên máy này")
             if device == "cuda" and not torch.cuda.is_available():
                 raise LLMUnavailableError("Thiết bị CUDA không khả dụng trên máy này")
+            if device == "cpu":
+                # OMP_NUM_THREADS=1 (package __init__) makes CPU generation ~5x slower; model work is
+                # already serialized by MODEL_EXECUTION_LOCK, so intra-op threads are safe here.
+                import os
+                torch.set_num_threads(int(os.getenv("TORCH_CPU_THREADS") or max(1, (os.cpu_count() or 2) // 2)))
             kwargs = {
                 "local_files_only": self.config.local_files_only,
                 "trust_remote_code": self.config.trust_remote_code,

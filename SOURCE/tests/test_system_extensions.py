@@ -168,3 +168,16 @@ def test_ui_assets_and_chat_validation_are_served():
         assert result.status_code == 200 and result.json()["status"] == "needs_clarification"
     finally:
         api.app.dependency_overrides.clear()
+
+
+def test_small_talk_skips_retrieval():
+    from vn_assistant.dialogue import small_talk_reply
+    assert small_talk_reply("Xin chào!") and small_talk_reply("cam on ban") and small_talk_reply("Bạn là ai?")
+    assert small_talk_reply("00008 thuộc đâu") is None and small_talk_reply("Chào mừng đến Huế ở đâu?") is None
+    client = TestClient(api.app)
+    api.app.dependency_overrides[api.get_answer_service] = lambda: object()
+    try:
+        result = client.post("/v1/chat", json={"question": "xin chào"}).json()
+        assert result["status"] == "small_talk" and "Tri Việt" in result["answer"]
+    finally:
+        api.app.dependency_overrides.clear()

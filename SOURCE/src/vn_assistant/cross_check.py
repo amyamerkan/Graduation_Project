@@ -115,7 +115,31 @@ def render_kg_fact(field: str, value: Any, entity_name: str = "") -> str:
     return f"{label}: {rendered}{ending}"
 
 
+def _vn_date(value: str) -> str:
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value)
+    return f"{match[3]}/{match[2]}/{match[1]}" if match else value
+
+
+def _shown(field: str, value: Any) -> str:
+    rendered = _value(value)
+    if field == "type":
+        local_name = rendered.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
+        return _CLASS_LABELS.get(local_name, rendered)
+    if field in {"snapshotDate", "validFrom", "validTo"}:
+        return _vn_date(rendered)
+    if field == "address":
+        # Some sources store an empty street part (", Thành phố Hội An, ...").
+        return rendered.lstrip(" ,;") or rendered
+    return rendered
+
+
+def _sentence(text: str) -> str:
+    text = text.strip()
+    return text if text[-1] in ".!?" else text + "."
+
+
 def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None) -> str:
+    """Render KG fields as plain Vietnamese sentences; every selected value appears verbatim (dates as dd/mm/yyyy)."""
     if not isinstance(facts, Mapping):
         raise ValueError("Sự kiện KG phải là đối tượng")
     selected = fields if fields is not None else [field for field in _FIELD_LABELS if field in facts]
@@ -125,8 +149,52 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
         raise ValueError("Trường KG không được lặp lại")
     if any(field not in facts for field in selected):
         raise ValueError("Trường được chọn không có trong sự kiện KG")
-    entity_name = _entity_name(facts)
-    return " ".join(render_kg_fact(field, facts[field], entity_name) for field in selected)
+    for field in selected:
+        render_kg_fact(field, facts[field])  # same value validation as before
+    v = {field: _shown(field, facts[field]) for field in selected}
+    sentences = []
+    subject = v.get("name") or v.get("wardName")
+    if "oldName" in v and "newName" in v:
+        sentences.append(f"Sau sắp xếp, {v['oldName']} trở thành {v['newName']}")
+    elif "oldName" in v or "newName" in v:
+        label = "Tên trước sắp xếp" if "oldName" in v else "Tên sau sắp xếp"
+        sentences.append(f"{label}: {v.get('oldName') or v.get('newName')}")
+    if "name" in v and "wardName" in v and v["wardName"] != v["name"]:
+        sentences.append(f"Xã/phường: {v['wardName']}")
+    count_template = "Có {} kết quả trong thống kê của đồ thị tri thức"
+    if "count" in v and not subject and "type" in v:
+        # Statistics row: "Có 34 tỉnh/thành phố ..." reads better than a subject-less type sentence.
+        v["count"] = f"{v['count']} {v.pop('type')}"
+        count_template = "Có {} trong thống kê của đồ thị tri thức"
+    parts = []
+    if "type" in v:
+        parts.append(f"là {v['type']}")
+    if "code" in v:
+        parts.append(f"có mã {v['code']}")
+    if "provinceName" in v:
+        parts.append(f"thuộc {v['provinceName']}")
+    if "address" in v:
+        parts.append(f"có địa chỉ {v['address']}")
+    if "inscriptionYear" in v:
+        parts.append(f"được ghi danh năm {v['inscriptionYear']}")
+    if parts:
+        who = subject or _entity_name(facts) or "Đơn vị này"
+        sentences.insert(0, f"{who} " + ", ".join(parts))
+    elif subject:
+        sentences.insert(0, subject)
+    templates = {
+        "newCode": "Mã của đơn vị sau sắp xếp là {}",
+        "transitionType": "Hình thức chuyển đổi: {}",
+        "count": count_template,
+        "description": "{}",
+        "snapshotDate": "Thông tin theo danh mục ngày {}",
+        "validFrom": "Có hiệu lực từ ngày {}",
+        "validTo": "Hết hiệu lực từ ngày {}",
+        "sourceName": "Nguồn: {}",
+        "sourceRecordId": "Mã bản ghi nguồn: {}",
+    }
+    sentences += [templates[field].format(v[field]) for field in selected if field in templates]
+    return " ".join(_sentence(item) for item in sentences)
 
 
 def render_administrative_lookup(facts: Mapping[str, Any], fields: list[str]) -> str:
@@ -139,10 +207,11 @@ def render_administrative_lookup(facts: Mapping[str, Any], fields: list[str]) ->
         text += f", thuộc {_value(facts['provinceName'])}"
     text += "."
     if "snapshotDate" in fields:
-        text += f" Thông tin theo bản chụp danh mục ngày {_value(facts['snapshotDate'])}."
-    for field in ("validFrom", "validTo"):
-        if field in fields:
-            text += " " + render_kg_fact(field, facts[field])
+        text += f" Thông tin theo danh mục ngày {_shown('snapshotDate', facts['snapshotDate'])}."
+    if "validFrom" in fields:
+        text += f" Có hiệu lực từ ngày {_shown('validFrom', facts['validFrom'])}."
+    if "validTo" in fields:
+        text += f" Hết hiệu lực từ ngày {_shown('validTo', facts['validTo'])}."
     return text
 
 

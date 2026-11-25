@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from contextlib import closing
 import time
 import sys
 import threading
@@ -162,7 +163,7 @@ def build_faiss_index(
         faiss.write_index(index, str(temp_index))
         # Copy via SQLite backup so the checkpoint remains available until publication finishes.
         published_db = metadata_path.with_suffix(".publishing")
-        with sqlite3.connect(published_db) as destination:
+        with closing(sqlite3.connect(published_db)) as destination:  # must be closed before os.replace on Windows
             connection.backup(destination)
         os.replace(temp_index, index_path)
         os.replace(published_db, metadata_path)

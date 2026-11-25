@@ -212,3 +212,11 @@ def test_empty_claim_list_has_no_supported_answer(evidence):
     result = CrossChecker().verify([], evidence)
     assert result["status"] == "insufficient_evidence"
     assert result["supported"] == []
+
+
+def test_fact_rendering_is_natural_and_keeps_every_value():
+    text = render_fact_claim({"name": "Khu phố cổ Hội An", "address": ", Thành phố Hội An, Quảng Nam",
+                              "provinceName": "Thành phố Đà Nẵng", "snapshotDate": "2026-10-24"},
+                             ["name", "address", "provinceName", "snapshotDate"])
+    assert text == ("Khu phố cổ Hội An thuộc Thành phố Đà Nẵng, có địa chỉ Thành phố Hội An, Quảng Nam. "
+                    "Thông tin theo danh mục ngày 24/10/2026.")

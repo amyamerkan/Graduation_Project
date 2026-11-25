@@ -383,3 +383,12 @@ def test_large_kg_provenance_is_kept_structured_and_summarized_in_answer():
     assert "(150 bản ghi nguồn)" in result["answer"]
     assert "local-source-149" not in result["answer"]
     assert len(result["answer"]) < 1000
+
+
+def test_passages_from_one_page_share_a_citation_number():
+    page = "https://example.org/ho-hoan-kiem"
+    rag = [{"chunk_id": f"c{i}", "doc_id": "d1", "score": .9, "title": "Hồ Hoàn Kiếm", "source": "x", "source_url": page,
+            "text": f"Đoạn thứ {i} mô tả hoạt động tham quan ở Hồ Hoàn Kiếm."} for i in (1, 2)]
+    result = AnswerService(FakeProcessor(processed(rag=rag, query=None)), FakeGenerator('{"claim_ids":["E01-C01","E02-C01"]}')).answer("q")
+    assert result["status"] == "answered" and len(result["citations"]) == 1
+    assert result["answer"].count("[1]") == 3 and "[2]" not in result["answer"]  # two claims + source list

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+from contextlib import closing
 import threading
 import time
 
@@ -28,7 +29,8 @@ def prepare_lexical_index(metadata_path, output_path) -> dict:
     temporary = output_path.with_suffix(".building.sqlite3")
     temporary.unlink(missing_ok=True)
     start = time.monotonic()
-    with sqlite3.connect(metadata_path.as_uri() + "?mode=ro&immutable=1", uri=True) as source, sqlite3.connect(temporary) as target:
+    # closing(): sqlite3's context manager only commits; Windows cannot rename a file that is still open.
+    with closing(sqlite3.connect(metadata_path.as_uri() + "?mode=ro&immutable=1", uri=True)) as source, closing(sqlite3.connect(temporary)) as target:
         target.execute("CREATE VIRTUAL TABLE passages USING fts5(text,title,content='',tokenize='unicode61 remove_diacritics 2')")
         cursor = source.execute("SELECT vector_id,text,title FROM chunks ORDER BY vector_id")
         count = 0

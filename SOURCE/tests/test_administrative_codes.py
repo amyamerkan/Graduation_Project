@@ -84,7 +84,7 @@ def test_code_contract_overrides_wrong_classification_and_answers_without_llm(tm
     result = service.answer(question)
     assert result["status"] == "answered" and result["generation_mode"] == "structured_kg"
     assert "Mã hành chính 00008 là Phường Ngọc Hà, thuộc Thành phố Hà Nội." in result["answer"]
-    assert "2026-10-24" in result["answer"] and "Mường Ảng" not in result["answer"]
+    assert "24/10/2026" in result["answer"] and "Mường Ảng" not in result["answer"]
     assert result["cross_check"]["question_constraints_checked"] is True
     assert len(kg.calls) == 2 and rag.calls == generator.calls == []
     assert result["citations"][0]["kind"] == "kg"
@@ -244,7 +244,7 @@ def test_real_kg_current_historical_and_accentless_province(real_service):
     accentless = service.answer("ma 00008 tai ngay 2026-10-24 thuoc Ha Noi khong?")
     assert current["status"] == historical["status"] == accentless["status"] == "answered"
     assert "Phường Ngọc Hà" in current["answer"] and "Phường Cũ" not in current["answer"]
-    assert "Phường Cũ" in historical["answer"] and "2025-07-01" in historical["answer"]
+    assert "Phường Cũ" in historical["answer"] and "01/07/2025" in historical["answer"]
     assert service.answer("Ngày 02/07/2025 mã 00008 thuộc Hà Nội không?")["status"] == "abstained"
     assert service.answer("Mã 00008 thuộc Điện Biên không?")["status"] == "abstained"
 

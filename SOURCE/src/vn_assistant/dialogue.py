@@ -49,3 +49,22 @@ def resolve_question(question: str, history: list[dict]) -> dict:
         for match in reversed(list(reference.finditer(fold_query(question)))):
             resolved = resolved[:match.start()] + topic + resolved[match.end():]
     return {"question": resolved, "resolved": True, "needs_context": False}
+
+
+_EXAMPLES = "Ví dụ: “00008 thuộc địa phương nào?”, “Tỉnh Hà Giang sau sáp nhập thuộc tỉnh nào?” hoặc “Giới thiệu Hồ Hoàn Kiếm”."
+_SMALL_TALK = [
+    (re.compile(r"(?:xin )?chao(?: ban| bot| tri viet| ad)?(?: nhe| a)?|hi|hello|alo|hey"),
+     "Xin chào! Mình là Tri Việt, trợ lý tra cứu địa giới hành chính cũ–mới và du lịch Việt Nam. " + _EXAMPLES),
+    (re.compile(r"(?:cam on|thank(?:s| you)|tks|ok cam on)(?: ban| nhieu| nhe| nha)*"),
+     "Không có gì! Bạn cần tra cứu thêm địa phương hay điểm đến nào cứ hỏi mình nhé."),
+    (re.compile(r"(?:ban la ai|ban la gi|ban (?:co the )?lam (?:duoc )?gi|ban giup (?:duoc )?gi|tri viet la gi|huong dan|help)"),
+     "Mình là Tri Việt. Mình trả lời dựa trên đồ thị tri thức và tài liệu đã thu thập, kèm nguồn để bạn đối chiếu: "
+     "tra mã đơn vị hành chính, đơn vị cũ sau sắp xếp thuộc đâu, và thông tin điểm đến du lịch. " + _EXAMPLES),
+    (re.compile(r"(?:tam biet|bye|goodbye)(?: ban| nhe)*"), "Tạm biệt bạn, hẹn gặp lại!"),
+]
+
+
+def small_talk_reply(question: str) -> str | None:
+    """Canned replies for greetings/thanks so they skip retrieval and the LLM."""
+    folded = " ".join(re.sub(r"[^\w\s]", " ", fold_query(clean_text(question))).split())
+    return next((reply for pattern, reply in _SMALL_TALK if pattern.fullmatch(folded)), None)

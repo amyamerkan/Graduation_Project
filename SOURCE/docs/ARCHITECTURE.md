@@ -46,9 +46,9 @@ Tra mã hành chính dùng quy tắc chung trong `administrative_codes.py`, ưu 
 | Tương tác | `static/app.js`, JavaScript thuần, `fetch` |
 | Phân phối | FastAPI phục vụ `/` và mount `/assets` |
 | Trao đổi | `GET /health`, `POST /v1/system/warmup`, `POST /v1/chat` |
-| Lưu lịch sử | `localStorage`, khóa `triviet.chats.v1` |
+| Lưu lịch sử | `localStorage`, khóa `triviet.chat.v2` |
 
-Giao diện giữ tối đa 20 cuộc trò chuyện, 60 tin nhắn gần nhất mỗi cuộc; khi gọi API chỉ gửi 12 lượt gần nhất. Lượt gửi dùng `top_k=3`. Có hủy yêu cầu ở trình duyệt, thử lại, sao chép câu trả lời và hiển thị nguồn. Hủy `fetch` không bảo đảm dừng ngay tác vụ sinh đang chạy trên backend.
+Giao diện là một khung chatbot đơn giản (tiêu đề, danh sách tin nhắn, ô nhập). Giữ một cuộc trò chuyện, tối đa 60 tin nhắn; khi gọi API chỉ gửi 12 lượt gần nhất. Lượt gửi dùng `top_k=3`, tự hủy sau 90 giây. Có thử lại khi lỗi, nhãn trạng thái và danh sách nguồn mở rộng được.
 
 Không có bước build React/Vue, bảng tài khoản hoặc dịch vụ lưu lịch sử hội thoại trên server. Lịch sử tùy thuộc trình duyệt đang sử dụng.
 

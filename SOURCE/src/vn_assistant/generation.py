@@ -283,6 +283,9 @@ class AnswerService:
             requested_fields["validFrom"] = "mốc bắt đầu hiệu lực"
         if any(term in query_text for term in ("hết hiệu lực", "kết thúc hiệu lực", "hiệu lực đến")):
             requested_fields["validTo"] = "mốc kết thúc hiệu lực"
+        if {"oldName", "newName"} <= supported_fields:
+            # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" is answered by the post-merger unit name.
+            requested_fields.pop("provinceName", None)
         missing_fields = {field: label for field, label in requested_fields.items() if field not in supported_fields}
         if structured_code and reference.descriptive:
             missing_fields["description"] = "phần mô tả hoặc thông tin mở rộng ngoài tra cứu mã"
@@ -299,10 +302,13 @@ class AnswerService:
         for claim in supported:
             markers = []
             for evidence_id in claim["evidence_ids"]:
-                if evidence_id not in numbers:
-                    entry = records[evidence_id]
+                entry = records[evidence_id]
+                url = _safe_url(entry.get("source_url"))
+                # Several passages of one web page share a citation number; KG rows stay separate.
+                key = ("rag", url) if entry.get("kind") == "rag" and url else evidence_id
+                if key not in numbers:
                     number = len(numbers) + 1
-                    numbers[evidence_id] = number
+                    numbers[key] = number
                     citations.append({
                         "number": number,
                         "evidence_id": evidence_id,
@@ -313,7 +319,7 @@ class AnswerService:
                         "source_record_ids": entry.get("source_record_ids", []),
                         "source_verified": entry.get("source_verified") is True,
                     })
-                markers.append(f"[{numbers[evidence_id]}]")
+                markers.append(f"[{numbers[key]}]")
             rendered.append(claim["text"] + " " + "".join(markers))
         partial = bool(checked.get("rejected")) or processed.get("status") == "partial" or bool(missing_fields)
         kg_plan = processed.get("plan", {}).get("kg") or {}
@@ -344,10 +350,11 @@ class AnswerService:
             else:
                 location = "tài liệu trong bộ dữ liệu cục bộ"
             sources.append(f"[{citation['number']}] {title} — {location}")
-        introduction = "Tên được hỏi khớp với nhiều thực thể. Các thông tin dưới đây thuộc những bản ghi được dẫn nguồn; cần thêm địa phương hoặc mã để xác định thực thể bạn muốn hỏi.\n" if ambiguous else "Theo các minh chứng tìm được:\n"
+        introduction = "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n" if ambiguous else ""
         if missing_fields:
-            introduction = "Minh chứng hiện có chưa xác nhận được " + ", ".join(missing_fields.values()) + ". Dưới đây là phần thông tin đã kiểm tra được:\n" + (introduction if ambiguous else "")
-        text = introduction + "\n".join(rendered) + "\n\nNguồn minh chứng:\n" + "\n".join(sources)
+            introduction = "Mình chưa xác nhận được " + ", ".join(missing_fields.values()) + " từ dữ liệu. Đây là phần đã kiểm tra được:\n" + introduction
+        body = rendered[0] if len(rendered) == 1 else "\n".join("• " + line for line in rendered)
+        text = introduction + body + "\n\nNguồn minh chứng:\n" + "\n".join(sources)
         timings["total"] = round((perf_counter() - started) * 1000, 3)
         return {
             **base,

@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from dataclasses import asdict
 from datetime import datetime, timezone
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 import hashlib
 import json
 import os
@@ -22,7 +26,10 @@ def recover_index(metadata_path, index_path, embedding_config, *, checkpoint_siz
     work = index_path.parent / "recovery"
     work.mkdir(exist_ok=True)
     with (work / "process.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         if index_path.exists():
             raise ValueError("Chỉ mục đã tồn tại; không ghi đè")
         digest = hashlib.sha256()

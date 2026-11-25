@@ -47,6 +47,13 @@ python BAO_CAO/THESIS_2026/make_figures.py
 python BAO_CAO/THESIS_2026/build_document.py
 ```
 
+Bản theo mẫu báo cáo TDTU (template/mau_tdtu.docx) dựng từ cùng các file Markdown, cần Microsoft Word để cập nhật mục lục và xuất PDF:
+
+```powershell
+python BAO_CAO/THESIS_2026/build_tdtu.py
+powershell -ExecutionPolicy Bypass -File BAO_CAO/THESIS_2026/update_fields.ps1
+```
+
 Trong phiên tạo tài liệu này, Python/LibreOffice/Poppler bundled của Codex được dùng để dựng và kiểm tra. Khi dựng ở môi trường khác, cài các phụ thuộc tương ứng. make_figures.py ưu tiên gói bổ sung cục bộ nếu có, nhưng dùng matplotlib đã cài khi tmp/ không tồn tại.
 
 Sau khi render Word ra PDF/PNG bằng render_docx.py, chạy update_pagination.py với đường dẫn PDF, dựng Word và render lại cho tới khi mapping_stable là true. Chạy qa_document.py --render-dir <thư_mục_render>, kiểm tra từng trang và sao chép đúng PDF đã kiểm tra sang output/pdf/. Mục lục hiện là bản đã đối chiếu số trang; sửa Word cần cập nhật lại. Không chỉ sửa PDF hoặc sửa bảng số đo mà không thay bằng chứng gốc.

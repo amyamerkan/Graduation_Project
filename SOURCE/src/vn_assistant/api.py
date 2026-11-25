@@ -19,7 +19,7 @@ from .normalization import clean_text
 from .question_processing import QuestionProcessor
 from .router import QuestionRouter, extract_query_plan
 from .sparql_service import SparqlService
-from .dialogue import resolve_question
+from .dialogue import resolve_question, small_talk_reply
 from .metadata_retriever import MetadataFaissRetriever
 from .runtime import single_instance
 
@@ -216,6 +216,10 @@ def llm_status(generator=Depends(get_generator)) -> dict[str, Any]:
 
 @app.post("/v1/chat")
 def chat(request: ChatRequest, service=Depends(get_answer_service)) -> dict[str, Any]:
+    reply = small_talk_reply(request.question)
+    if reply:
+        return {"question": request.question, "status": "small_talk", "answer": reply, "claims": [], "citations": [],
+                "warnings": [], "cross_check": {"status": "not_applicable", "supported_count": 0}, "timings_ms": {"total": 0}}
     resolution = resolve_question(request.question, [turn.model_dump() for turn in request.history])
     if resolution["needs_context"]:
         return {"question": request.question, "status": "needs_clarification",
