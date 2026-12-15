@@ -20,7 +20,7 @@ Hai câu “00008 thuộc địa phương nào” và “mã địa phương 000
 
 ## Kiểm chứng
 
-Artifacts nằm tại `DATN/artifacts/admin_code_fix_2026-10-25/`:
+Artifacts nằm tại `Graduation_Project/artifacts/admin_code_fix_2026-10-25/`:
 
 - `unit_report.xml`: 350 kiểm thử, gồm 86 ca hồi quy mới.
 - `backend_report.json`: kết quả bộ HTTP 65 ca; KG thật, nhánh du lịch dùng E5/Qwen, nhánh mã dựng câu trực tiếp.

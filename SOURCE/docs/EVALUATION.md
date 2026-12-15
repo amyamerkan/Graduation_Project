@@ -32,7 +32,7 @@ Unit test và cross-check chủ yếu trả lời các câu hỏi về hành vi,
 | `SOURCE/scripts/verify_ui.py` | Chromium, hai trao đổi backend thật và tình huống lỗi mạng/JSON được mô phỏng |
 | `SOURCE/scripts/verify_concurrent_startup.py` | Warmup và request đồng thời, cần server mới khởi động để kiểm tra cold start |
 
-Các đường dẫn dữ liệu/artifacts còn lại trong tài liệu tính từ `DATN/`.
+Các đường dẫn dữ liệu/artifacts còn lại trong tài liệu tính từ `Graduation_Project/`.
 
 ## 3. Kết quả có thể xác nhận
 
@@ -138,7 +138,7 @@ Theo dõi thêm tỷ lệ mệnh đề có citation hợp lệ, tỷ lệ citati
 
 ## 6. Quy trình chạy lại
 
-Chạy tại `DATN/SOURCE`. CLI eval ghi báo cáo mặc định vào artifacts, nên dùng workspace staging hoặc sao lưu báo cáo trước khi chạy nếu cần giữ lịch sử:
+Chạy tại `Graduation_Project/SOURCE`. CLI eval ghi báo cáo mặc định vào artifacts, nên dùng workspace staging hoặc sao lưu báo cáo trước khi chạy nếu cần giữ lịch sử:
 
 ```bash
 ../.venv/bin/python -m pytest -q

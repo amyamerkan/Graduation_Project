@@ -1,6 +1,6 @@
 # Kiến trúc hệ thống VieGo
 
-> Đối chiếu mã nguồn phiên bản ứng dụng `1.2.0` và artifacts đang lưu ngày **25/10/2026**. Các đường dẫn trong nội dung tính từ `DATN/`, trừ khi có chỉ dẫn khác. “Hiện có” mô tả code; “đề xuất” là phần chưa triển khai.
+> Đối chiếu mã nguồn phiên bản ứng dụng `1.2.0` và artifacts đang lưu ngày **25/10/2026**. Các đường dẫn trong nội dung tính từ `Graduation_Project/`, trừ khi có chỉ dẫn khác. “Hiện có” mô tả code; “đề xuất” là phần chưa triển khai.
 > Đợt cập nhật dữ liệu và huấn luyện lại: [DATA_REFRESH_2026-10-25.md](DATA_REFRESH_2026-10-25.md).
 
 VieGo là trợ lý hỏi đáp tiếng Việt cho hai miền: **địa giới hành chính cũ–mới** và **du lịch Việt Nam**. Backend kết hợp tra cứu dữ kiện bằng Knowledge Graph (KG), tìm văn bản bằng RAG và chọn mệnh đề trả lời bằng LLM. Một câu trả lời có thể bị từ chối nếu không đủ minh chứng hoặc điều kiện truy vấn chưa được hỗ trợ.
@@ -62,7 +62,7 @@ Không có bước build React/Vue, bảng tài khoản hoặc dịch vụ lưu 
 
 FastAPI sử dụng các hàm đồng bộ. `runtime.single_instance` tạo các dịch vụ dùng chung trong **một process**; khóa tải mô hình và `MODEL_EXECUTION_LOCK` tuần tự hóa công việc E5/Qwen, đặc biệt để hạn chế tranh chấp tài nguyên MPS. Khóa này không điều phối các process hoặc các máy khác nhau.
 
-`config.py` đọc biến môi trường và `SOURCE/.env` khi import. Giá trị môi trường có sẵn được ưu tiên. Đường dẫn tương đối do người dùng cấu hình được tính từ `SOURCE`; khi tồn tại thư mục `data` bên cạnh `SOURCE`, mặc định dữ liệu, artifacts và models được tìm ở `DATN`.
+`config.py` đọc biến môi trường và `SOURCE/.env` khi import. Giá trị môi trường có sẵn được ưu tiên. Đường dẫn tương đối do người dùng cấu hình được tính từ `SOURCE`; khi tồn tại thư mục `data` bên cạnh `SOURCE`, mặc định dữ liệu, artifacts và models được tìm ở `Graduation_Project`.
 
 ## 4. AI và định tuyến
 

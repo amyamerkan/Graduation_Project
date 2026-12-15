@@ -1,6 +1,6 @@
 # Dữ liệu du lịch Việt Nam
 
-> Đối chiếu corpus, collector và KG ngày **25/10/2026**. Đường dẫn dữ liệu tính từ `DATN/`. Các trường đề xuất mở rộng không phải dữ liệu đã có.
+> Đối chiếu corpus, collector và KG ngày **25/10/2026**. Đường dẫn dữ liệu tính từ `Graduation_Project/`. Các trường đề xuất mở rộng không phải dữ liệu đã có.
 > Đợt cập nhật dữ liệu và huấn luyện lại: [DATA_REFRESH_2026-10-25.md](DATA_REFRESH_2026-10-25.md).
 
 ## 1. Phạm vi và độ phủ

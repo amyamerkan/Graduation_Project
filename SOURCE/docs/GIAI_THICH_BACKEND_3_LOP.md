@@ -107,7 +107,7 @@ Theo lựa chọn của người thực hiện đồ án, mô hình kiểm thử
 
 `TransformerGenerator` tải tokenizer và trọng số khi cần, chọn CUDA, MPS hoặc CPU theo khả năng thiết bị, chuyển mô hình sang chế độ đánh giá và chạy trong `inference_mode`. MPS là backend PyTorch cho thiết bị Apple có hỗ trợ Metal [6]. Cấu hình hiện tại dùng 384 token sinh tối đa, cửa sổ 4.096 token và greedy decoding để giảm biến động trong kiểm thử. Cửa sổ 4.096 là giới hạn của ứng dụng, không phải tuyên bố về giới hạn tối đa của Qwen3.
 
-Trọng số Qwen lưu ở `DATN/models/Qwen3-0.6B`. E5 được lưu trong Hugging Face cache. Script `download_runtime_models.py` tải các tệp cần thiết với revision cố định và ghi manifest vào `DATN/artifacts/backend`.
+Trọng số Qwen lưu ở `Graduation_Project/models/Qwen3-0.6B`. E5 được lưu trong Hugging Face cache. Script `download_runtime_models.py` tải các tệp cần thiết với revision cố định và ghi manifest vào `Graduation_Project/artifacts/backend`.
 
 ### 5.2. LLaMA-2 và vLLM
 
@@ -190,7 +190,7 @@ API trả `timings_ms` cho các giai đoạn. Thời gian nạp trọng số và
 
 ## 8. Chạy, kiểm thử và tái lập
 
-Terminal mở tại `DATN/SOURCE`. Dữ liệu và artifacts nằm ở thư mục cha sau khi sắp xếp lại thư mục đồ án:
+Terminal mở tại `Graduation_Project/SOURCE`. Dữ liệu và artifacts nằm ở thư mục cha sau khi sắp xếp lại thư mục đồ án:
 
 ```bash
 ../.venv/bin/python -m pip install -e '.[dev]'
@@ -218,7 +218,7 @@ Hai script `verify_system.py` và `verify_ui.py` cần server đang chạy, mặ
 
 `tests/` kiểm tra việc định tuyến, bộ lọc FAISS thật trên chỉ mục nhỏ, bảo toàn phủ định, mã có số 0 đầu, trích dẫn giả, đầu ra JSON sai, thay đổi KG và xử lý lỗi runtime. Những tests dùng generator giả kiểm tra logic điều phối, không chứng minh chất lượng Qwen.
 
-`scripts/verify_backend.py` sử dụng Qwen, E5, KG và FAISS thật. Kết quả lưu ở `DATN/artifacts/backend/integration_report.json`; manifest mô hình ghi revision. Các câu kiểm thử này là smoke test của hệ thống, chưa phải tập đánh giá gán nhãn độc lập đủ lớn. Cần bổ sung kiểm tra relevance, độ đầy đủ câu trả lời, chất lượng nguồn, tỷ lệ từ chối đúng và độ trễ p95 để đánh giá toàn diện.
+`scripts/verify_backend.py` sử dụng Qwen, E5, KG và FAISS thật. Kết quả lưu ở `Graduation_Project/artifacts/backend/integration_report.json`; manifest mô hình ghi revision. Các câu kiểm thử này là smoke test của hệ thống, chưa phải tập đánh giá gán nhãn độc lập đủ lớn. Cần bổ sung kiểm tra relevance, độ đầy đủ câu trả lời, chất lượng nguồn, tỷ lệ từ chối đúng và độ trễ p95 để đánh giá toàn diện.
 
 ### Kết quả đã chạy ngày 10/10/2026
 
@@ -236,7 +236,7 @@ Bộ kiểm thử tự động đạt **191/191 tests**. Có một cảnh báo d
 
 Lượt hybrid trên đây là lần đầu nạp FAISS/E5 trong tiến trình, nên có chi phí cold start. Warmup Qwen đo được khoảng 8,34 giây; khởi tạo dịch vụ và KG khoảng 2,67 giây, được ghi riêng. Bảng là phép đo từng lượt kiểm thử, không phải trung bình hoặc p95. Kết quả 7/7 xác nhận các bất biến của những tình huống đã chọn; không được diễn giải thành độ chính xác 100% trên mọi câu hỏi.
 
-Backend cũng đã được khởi động trên `127.0.0.1:8001` và kiểm thử bằng HTTP thật: warmup, tra mã, câu hybrid và câu hình học chưa hỗ trợ đều trả HTTP 200 với trạng thái nội dung đúng kỳ vọng. `/health` xác nhận router, KG, FAISS đã nạp và Qwen sẵn sàng trên MPS. Báo cáo HTTP lưu trong `DATN/artifacts/backend/api_smoke_report.json`.
+Backend cũng đã được khởi động trên `127.0.0.1:8001` và kiểm thử bằng HTTP thật: warmup, tra mã, câu hybrid và câu hình học chưa hỗ trợ đều trả HTTP 200 với trạng thái nội dung đúng kỳ vọng. `/health` xác nhận router, KG, FAISS đã nạp và Qwen sẵn sàng trên MPS. Báo cáo HTTP lưu trong `Graduation_Project/artifacts/backend/api_smoke_report.json`.
 
 ## 9. Giao diện và hội thoại VieGo
 
@@ -294,11 +294,11 @@ Sau khi đủ vector, chương trình dựng `IndexIDMap2(IndexFlatIP)`, giữ `
 Để chạy tiếp với cấu hình checkpoint hiện tại:
 
 ```bash
-cd '/Users/amyas/HK1 26-27/DATN/SOURCE'
+cd Graduation_Project/SOURCE
 /usr/bin/caffeinate -i ../.venv/bin/python scripts/rebuild_index_from_metadata.py --device mps --batch-size 32
 ```
 
-Tiến độ nằm trong `DATN/artifacts/faiss/recovery_progress.json`; không chạy thêm bản thứ hai khi tiến trình cũ còn hoạt động. Sau khi tắt máy, chạy lại cùng lệnh để tiếp tục checkpoint. Vector tính lại trên phiên bản thư viện hoặc phần cứng khác có thể có sai số dấu phẩy động; không khẳng định tệp khôi phục giống từng byte với tệp đã xóa. Khi hoàn thành, khởi động lại API để chuyển sang chỉ mục toàn bộ.
+Tiến độ nằm trong `Graduation_Project/artifacts/faiss/recovery_progress.json`; không chạy thêm bản thứ hai khi tiến trình cũ còn hoạt động. Sau khi tắt máy, chạy lại cùng lệnh để tiếp tục checkpoint. Vector tính lại trên phiên bản thư viện hoặc phần cứng khác có thể có sai số dấu phẩy động; không khẳng định tệp khôi phục giống từng byte với tệp đã xóa. Khi hoàn thành, khởi động lại API để chuyển sang chỉ mục toàn bộ.
 
 ### 10.4. Kiểm tra chéo bổ sung
 
@@ -332,7 +332,7 @@ Phép đo HTTP được thực hiện trên Mac có 16 GB RAM, Qwen3-0.6B và E5
 
 p95 dùng vị trí nearest-rank trên nhóm mẫu tương ứng. Với 11 mẫu có câu trả lời, p95 cũng là giá trị lớn nhất của nhóm; quy mô này chưa đủ để kết luận độ trễ vận hành dài hạn. Không dùng p50 của cả tập, vốn chứa nhiều câu từ chối nhanh, để đại diện tốc độ sinh câu trả lời. Các lần máy đang tải, chạy recovery đồng thời hoặc gọi đầu tiên có thể chậm hơn.
 
-Báo cáo máy đọc được nằm trong `DATN/artifacts/system_tests/backend_report.json`, `ui_report.json`; ảnh desktop và mobile nằm trong thư mục `screenshots/`. Bộ UI có một lần chờ câu nối tiếp vượt timeout trong quá trình phát triển; lần chạy hoàn tất sau đó đạt 30 kiểm tra và không ghi nhận lỗi JavaScript. Các số đo HTTP ở bảng trên được thực hiện trước bản sửa khởi tạo đồng thời ở mục 10.6, với recovery tạm dừng; không dùng chúng để đại diện độ trễ khi chạy nhiều yêu cầu cùng lúc hoặc khôi phục chỉ mục. Kết quả này chưa thay thế kiểm thử tải hoặc kiểm chứng độ ổn định qua nhiều phiên dài.
+Báo cáo máy đọc được nằm trong `Graduation_Project/artifacts/system_tests/backend_report.json`, `ui_report.json`; ảnh desktop và mobile nằm trong thư mục `screenshots/`. Bộ UI có một lần chờ câu nối tiếp vượt timeout trong quá trình phát triển; lần chạy hoàn tất sau đó đạt 30 kiểm tra và không ghi nhận lỗi JavaScript. Các số đo HTTP ở bảng trên được thực hiện trước bản sửa khởi tạo đồng thời ở mục 10.6, với recovery tạm dừng; không dùng chúng để đại diện độ trễ khi chạy nhiều yêu cầu cùng lúc hoặc khôi phục chỉ mục. Kết quả này chưa thay thế kiểm thử tải hoặc kiểm chứng độ ổn định qua nhiều phiên dài.
 
 ### 10.6. Khắc phục SIGSEGV khi khởi tạo đồng thời
 
@@ -352,9 +352,9 @@ Chạy lại bằng một server vừa khởi động nếu muốn kiểm tra tr
 ../.venv/bin/python scripts/verify_concurrent_startup.py
 ```
 
-Báo cáo lưu tại `DATN/artifacts/system_tests/startup_concurrency_report.json` và ghi rõ `cold_start`. Các kiểm thử lỗi đồng thời trong `tests/test_runtime_concurrency.py` chạy bằng tài nguyên giả để kiểm soát lịch thực thi; kết quả mô hình thật nằm trong báo cáo HTTP riêng này.
+Báo cáo lưu tại `Graduation_Project/artifacts/system_tests/startup_concurrency_report.json` và ghi rõ `cold_start`. Các kiểm thử lỗi đồng thời trong `tests/test_runtime_concurrency.py` chạy bằng tài nguyên giả để kiểm soát lịch thực thi; kết quả mô hình thật nằm trong báo cáo HTTP riêng này.
 
-Các dòng 404 của favicon/apple-touch-icon chỉ cho biết trình duyệt không tìm được biểu tượng tương ứng. Cảnh báo semaphore lúc thoát xuất hiện trong quá trình dọn tài nguyên sau lỗi native; chúng không thay thế dấu vết SIGSEGV để xác định nguyên nhân. Lỗi `python: command not found` tại `.zshrc` đến từ cấu hình Spark của shell; launcher sử dụng Python trong `DATN/.venv` bằng đường dẫn cụ thể.
+Các dòng 404 của favicon/apple-touch-icon chỉ cho biết trình duyệt không tìm được biểu tượng tương ứng. Cảnh báo semaphore lúc thoát xuất hiện trong quá trình dọn tài nguyên sau lỗi native; chúng không thay thế dấu vết SIGSEGV để xác định nguyên nhân. Lỗi `python: command not found` tại `.zshrc` đến từ cấu hình Spark của shell; launcher sử dụng Python trong `Graduation_Project/.venv` bằng đường dẫn cụ thể.
 
 ## 11. Phạm vi cần phát triển tiếp
 

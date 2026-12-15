@@ -1,6 +1,6 @@
 # Pipeline thu thập, chuẩn hóa và xây tri thức
 
-> Theo code và artifacts ngày **25/10/2026**. Đường dẫn tính từ `DATN/`; các lệnh được chạy ở `DATN/SOURCE` bằng môi trường `../.venv`. Đây là quy trình xử lý dữ liệu, không phải một job tự chạy theo lịch.
+> Theo code và artifacts ngày **25/10/2026**. Đường dẫn tính từ `Graduation_Project/`; các lệnh được chạy ở `Graduation_Project/SOURCE` bằng môi trường `../.venv`. Đây là quy trình xử lý dữ liệu, không phải một job tự chạy theo lịch.
 > Đợt cập nhật dữ liệu và huấn luyện lại: [DATA_REFRESH_2026-10-25.md](DATA_REFRESH_2026-10-25.md).
 
 ## 1. Luồng dữ liệu

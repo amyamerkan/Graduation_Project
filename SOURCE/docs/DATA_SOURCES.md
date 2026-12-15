@@ -32,7 +32,7 @@ Trường được lấy: số ký hiệu, ngày ban hành, ngày hiệu lực n
 
 ## 3. Bằng chứng lưu tại dự án
 
-Tất cả đường dẫn sau tính từ `DATN/`:
+Tất cả đường dẫn sau tính từ `Graduation_Project/`:
 
 | Tệp / thư mục | Giá trị kiểm chứng |
 |---|---|

@@ -16,7 +16,7 @@
 
 Đã thêm **3.572 tài liệu**: 3.321 dòng đối chiếu hành chính và 251 hồ sơ du lịch. Toàn bộ **202/202 ID điểm đến cũ được giữ**. Corpus và SQLite truy xuất không còn nội dung thuộc nhóm bị loại theo bộ lọc đã kiểm tra.
 
-Dữ liệu/model hoạt động đã được thay tại `DATN/data/` và `DATN/artifacts/{kg,router,faiss}/`. Bản release đầy đủ và báo cáo ở `DATN/artifacts/domain_refresh_2026-10-24/release/`.
+Dữ liệu/model hoạt động đã được thay tại `Graduation_Project/data/` và `Graduation_Project/artifacts/{kg,router,faiss}/`. Bản release đầy đủ và báo cáo ở `Graduation_Project/artifacts/domain_refresh_2026-10-24/release/`.
 
 ## 2. Loại bỏ chủ đề phi vật thể, giữ nội dung tham quan
 
@@ -37,7 +37,7 @@ HTML/DOM gốc được giữ làm bằng chứng nguồn; thư mục raw và b�
 
 Dữ liệu cũ 63 tỉnh, 696 huyện, 10.051 xã/phường và 10.618 liên kết chuyển đổi vẫn được giữ. Bảng mới bổ sung căn cứ tra cứu, chưa xác minh toàn văn mọi văn bản hoặc tự tạo timeline liên tục. Trường `source_verified` của evidence vẫn `false`, phân biệt đối chiếu trường nguồn với xác minh sự thật độc lập.
 
-Nguồn thô, checksum, thời gian lấy và báo cáo nằm trong `DATN/data/raw/2026-10-24-refresh/`.
+Nguồn thô, checksum, thời gian lấy và báo cáo nằm trong `Graduation_Project/data/raw/2026-10-24-refresh/`.
 
 ## 4. Huấn luyện và chỉ mục
 
@@ -70,7 +70,7 @@ Một lượt lọc **hai file archive không hoạt động** đã dùng quy t�
 
 **Chưa phục hồi nguyên văn được phần archive đã thay đổi**; cần đối chiếu nguồn gốc trước khi dùng lại các archive cho công việc khác. Hai archive không được dùng để huấn luyện đợt này. Chi tiết: [cảnh báo archive](../../artifacts/maintenance/archive_scope_refresh_extended_2026-10-24.json). Script archive hiện yêu cầu thư mục backup trước khi sửa.
 
-Bản dữ liệu/model hoạt động trước công bố được giữ riêng ở `DATN/artifacts/domain_refresh_2026-10-24/previous/` để rollback; đường đọc của API vẫn chỉ trỏ tới bộ dữ liệu/model hoạt động mới.
+Bản dữ liệu/model hoạt động trước công bố được giữ riêng ở `Graduation_Project/artifacts/domain_refresh_2026-10-24/previous/` để rollback; đường đọc của API vẫn chỉ trỏ tới bộ dữ liệu/model hoạt động mới.
 
 ## 7. Các script của lượt cập nhật
 

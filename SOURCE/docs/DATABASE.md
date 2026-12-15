@@ -1,6 +1,6 @@
 # Thiết kế lưu trữ và quan hệ dữ liệu
 
-> Đối chiếu code và dữ liệu cục bộ ngày **25/10/2026**. Đường dẫn dữ liệu tính từ `DATN/`. Đây là thiết kế đang triển khai; các bảng mở rộng cuối tài liệu là đề xuất.
+> Đối chiếu code và dữ liệu cục bộ ngày **25/10/2026**. Đường dẫn dữ liệu tính từ `Graduation_Project/`. Đây là thiết kế đang triển khai; các bảng mở rộng cuối tài liệu là đề xuất.
 > Đợt cập nhật dữ liệu và huấn luyện lại: [DATA_REFRESH_2026-10-25.md](DATA_REFRESH_2026-10-25.md).
 
 ## 1. Các lớp dữ liệu
@@ -84,7 +84,7 @@ CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
 
 `vector_id` phụ thuộc lần build và thứ tự dữ liệu; không dùng làm ID bền vững giữa các phiên bản corpus. SQLite không chứa cột embedding, ngày hiệu lực, thời điểm crawl hoặc điểm tin cậy; các thông tin này nằm ở dữ liệu gốc/KG/manifest tùy loại.
 
-Kiểm tra chỉ đọc từ `DATN/`:
+Kiểm tra chỉ đọc từ `Graduation_Project/`:
 
 ```bash
 sqlite3 -readonly artifacts/faiss/metadata.sqlite3 \
