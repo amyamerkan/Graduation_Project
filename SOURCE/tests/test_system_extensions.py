@@ -157,7 +157,7 @@ def test_metadata_faiss_filters_and_reuses_passage_vectors(tmp_path):
 def test_ui_assets_and_chat_validation_are_served():
     client = TestClient(api.app)
     assert client.get("/").status_code == 200
-    assert "Tri Việt" in client.get("/").text
+    assert "VieGo" in client.get("/").text
     assert client.get("/assets/app.js").status_code == 200
     api.app.dependency_overrides[api.get_answer_service] = lambda: object()
     try:
@@ -178,6 +178,6 @@ def test_small_talk_skips_retrieval():
     api.app.dependency_overrides[api.get_answer_service] = lambda: object()
     try:
         result = client.post("/v1/chat", json={"question": "xin chào"}).json()
-        assert result["status"] == "small_talk" and "Tri Việt" in result["answer"]
+        assert result["status"] == "small_talk" and "VieGo" in result["answer"]
     finally:
         api.app.dependency_overrides.clear()

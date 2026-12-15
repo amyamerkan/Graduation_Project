@@ -1,0 +1,836 @@
+{
+ "viết tắt / không dấu / chữ thường": [
+  {
+   "question": "TP.HCM được sáp nhập từ những tỉnh nào?",
+   "status": "answered",
+   "seconds": 15.6,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "14_merged_from",
+    "params": {
+     "new_name": "TP.HCM",
+     "old_level": "province"
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Hồ Chí Minh có mã 79, cấp province, thuộc Thành phố Hồ Chí Minh. [1]\n• Thành phố Hồ Chí Minh. [2]\n• Thành phố Hồ Chí Minh. [3]"
+  },
+  {
+   "question": "TPHCM có bao nhiêu phường?",
+   "status": "abstained",
+   "seconds": 1.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "13_ward_count_in_province",
+    "params": {
+     "province": "TPHCM",
+     "kind": "phường ",
+     "label": "phường"
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "HN có bao nhiêu xã?",
+   "status": "abstained",
+   "seconds": 0.3,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "13_ward_count_in_province",
+    "params": {
+     "province": "HN",
+     "kind": "xã ",
+     "label": "xã"
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Sài Gòn sau sáp nhập gồm những tỉnh nào?",
+   "status": "answered",
+   "seconds": 16.1,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "14_merged_from",
+    "params": {
+     "new_name": "Sài Gòn",
+     "old_level": "province"
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "• Danh mục sau sắp xếp 2025: Phường Sài Gòn, mã 26740, thuộc Thành phố Hồ Chí Minh. [1]\n• Bảng đối chiếu Cục Thống kê: Phường Sài Gòn, mã 26740, thuộc Thành phố Hồ Chí Minh (79), được tra cứu đến ngày 24/10/2026. [2]\n• Theo danh mục được thu thập ngày 2026-10-24, Phường Sài Gòn có mã 26740, cấp ward, thuộc Thành phố Hồ Chí Minh. [2]"
+  },
+  {
+   "question": "ha noi co bao nhieu phuong?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "noi co bao nhieu phuong",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "phuong long bien thuoc tinh nao",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "long bien thuoc tinh nao",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "tỉnh hà giang sáp nhập vào đâu",
+   "status": "answered",
+   "seconds": 2.3,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "04_merger_history",
+    "params": {
+     "old_name": "tỉnh hà giang"
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Sau sắp xếp, Tỉnh Hà Giang trở thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "question": "Bình dương giờ thuộc tỉnh nào?",
+   "status": "abstained",
+   "seconds": 0.3,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Bình dương giờ",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  }
+ ],
+ "hành chính – cách hỏi khác": [
+  {
+   "question": "Quận 1 bây giờ là phường nào?",
+   "status": "answered",
+   "seconds": 12.7,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "04_merger_history",
+    "params": {
+     "old_name": "Quận 1"
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Quận 1 có mã 760, cấp district, thuộc Thành phố Hồ Chí Minh. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Phường 1 có mã 26944, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Phường 1 có mã 27184, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]"
+  },
+  {
+   "question": "Huyện Côn Đảo giờ là gì?",
+   "status": "partial",
+   "seconds": 3.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Côn Đảo",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng."
+   ],
+   "answer": "Côn Đảo là địa điểm du lịch, thuộc Thành phố Hồ Chí Minh. [1]"
+  },
+  {
+   "question": "Côn Đảo thuộc tỉnh nào?",
+   "status": "partial",
+   "seconds": 3.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Côn Đảo",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng."
+   ],
+   "answer": "Côn Đảo là địa điểm du lịch, thuộc Thành phố Hồ Chí Minh. [1]"
+  },
+  {
+   "question": "Phú Quốc là đặc khu của tỉnh nào?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "tỉnh nào",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Việt Nam có bao nhiêu đặc khu?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Việt Nam",
+     "limit": 10
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng.",
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Thủ đô của Việt Nam là gì?",
+   "status": "answered",
+   "seconds": 3.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Việt Nam",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Quần thể Tượng đài Mẹ Việt Nam anh hùng là địa điểm du lịch, thuộc Thành phố Đà Nẵng. [1]"
+  },
+  {
+   "question": "Trung tâm hành chính của tỉnh Ninh Bình mới đặt ở đâu?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "tỉnh Ninh Bình mới đặt",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Tỉnh Bắc Giang cũ giờ thuộc tỉnh nào?",
+   "status": "abstained",
+   "seconds": 0.1,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Tỉnh Bắc Giang cũ giờ",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Mã tỉnh của Đà Nẵng là bao nhiêu?",
+   "status": "abstained",
+   "seconds": 0.1,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Đà Nẵng",
+     "limit": 10
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng.",
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Liệt kê 34 tỉnh thành hiện nay",
+   "status": "partial",
+   "seconds": 8.0,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "tỉnh",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng.",
+    "ambiguous_entity",
+    "Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn."
+   ],
+   "answer": "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n• Tỉnh An Giang là tỉnh/thành phố, có mã 91. Thông tin theo danh mục ngày 24/10/2026. [1]\n• Tỉnh Cao Bằng là tỉnh/thành phố, có mã 04. Thông tin theo danh mục ngày 24/10/2026. [2]\n• Tỉnh Cà Mau là tỉnh/thành phố, có mã 96. Thông tin theo danh mục ngày 24/10/2026. [3]"
+  },
+  {
+   "question": "Những tỉnh nào không bị sáp nhập?",
+   "status": "partial",
+   "seconds": 9.8,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "04_merger_history",
+    "params": {
+     "old_name": "Những tỉnh nào không bị"
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "missing_requested_fact(provinceName)"
+   ],
+   "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Đây là phần đã kiểm tra được:\n• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Hậu Giang có mã 93, cấp province, thuộc Tỉnh Hậu Giang. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Hà Giang có mã 02, cấp province, thuộc Tỉnh Hà Giang. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Sơn La có mã 14, cấp province, thuộc Tỉnh Sơn La. [1]"
+  },
+  {
+   "question": "Tỉnh nào có nhiều xã nhất?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "hybrid",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Tỉnh nào",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Hà Nội có những phường nào?",
+   "status": "partial",
+   "seconds": 3.5,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Hà Nội",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng."
+   ],
+   "answer": "Thành phố Hà Nội là tỉnh/thành phố, có mã 01. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "question": "Phường Bến Thành thuộc quận nào?",
+   "status": "partial",
+   "seconds": 5.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Phường Bến",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "ambiguous_entity",
+    "Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn."
+   ],
+   "answer": "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\nPhường Bến Cát là đơn vị hành chính cấp xã, có mã 25813, thuộc Thành phố Hồ Chí Minh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "question": "Xã Bát Tràng có mã bao nhiêu?",
+   "status": "answered",
+   "seconds": 3.6,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Xã Bát Tràng",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Xã Bát Tràng là đơn vị hành chính cấp xã, có mã 00577, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "question": "Diện tích tỉnh Lâm Đồng sau sáp nhập là bao nhiêu?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "04_merger_history",
+    "params": {
+     "old_name": "Diện tích tỉnh Lâm Đồng"
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Dân số Thành phố Hồ Chí Minh là bao nhiêu?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Dân số",
+     "limit": 10
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Việt Nam có bao nhiêu xã?",
+   "status": "abstained",
+   "seconds": 0.4,
+   "route": "kg",
+   "domain": "administration",
+   "kg": {
+    "query": "13_ward_count_in_province",
+    "params": {
+     "province": "Việt Nam",
+     "kind": "xã ",
+     "label": "xã"
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Sau sắp xếp năm 2025 cả nước có mấy tỉnh?",
+   "status": "abstained",
+   "seconds": 0.0,
+   "route": "rag",
+   "domain": "administration",
+   "kg": null,
+   "reason": "unsupported_constraints",
+   "warnings": [
+    "Chưa xác minh được đầy đủ ràng buộc thời gian bằng KG; cần mã đơn vị, ngày cụ thể được hỗ trợ và mốc hiệu lực trong dữ liệu.",
+    "unsupported_constraints"
+   ],
+   "answer": "Dữ liệu hiện có chưa đủ để xác nhận điều kiện thời gian hoặc khoảng cách trong câu hỏi. Bạn có thể hỏi mã đơn vị, tỉnh/thành trực thuộc hoặc tra mã tại một ngày cụ thể; truy vấn bán kính cần bổ sung tọa độ."
+  }
+ ],
+ "du lịch": [
+  {
+   "question": "Đà Lạt có gì chơi?",
+   "status": "answered",
+   "seconds": 14.1,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": null,
+   "warnings": [],
+   "answer": "• Với những ưu thế nội tại, Đà Lạt có thể cùng lúc tổ chức nhiều loại hình du lịch khác nhau như: du lịch nghỉ dưỡng, du lịch sinh thái, du lịch văn hóa - lễ hội, du lịch thể thao, du lịch hội nghị, du lịch kết hợp nghiên cứu khoa học...Thành phố Đà Lạt hơn 100 năm tuổi đang trở thành một trong những địa danh du lịch hấp dẫn nhất đối với du khách trong và ngoài nước. [1]\n• Vì vậy Đà Lạt gần có dạng lòng chảo hình bầu dục. [1]\n• ã làm cho Đà Lạt thêm duyên dáng. [1]"
+  },
+  {
+   "question": "Đi Ninh Bình nên tham quan những đâu?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Bình nên tham quan những",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Gợi ý địa điểm du lịch ở Huế",
+   "status": "answered",
+   "seconds": 12.5,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": null,
+   "warnings": [],
+   "answer": "• Từ đồi Vọng Cảnh Huế, du khách sẽ nhìn thấy những khu vườn cây ăn quả mướt xanh của cau, nhãn, cam, quýt, thanh trà…chen lẫn bóng thông, những mái nhà ngói xám của đền chùa, lăng tẩm cổ kính, trầm mặt và những mái ngói của một vài ngôi làng như Hương Hồ, Hải Cát. [1]\n• Du khách có dịp đến đây vào buổi bình minh sương tan hay lúc hoàng hôn, mới hiểu hết và thấm thía vẻ đẹp nên thơ, nên họa của một ngọn đồi, một khúc sông, một góc trời xứ Huế. [1]\n• Vì vậy, khi đến Huế, du khách nên kết hợp với các địa điểm du lịch nổi tiếng khác ở Huế như Kinh Thành, lăng tẩm, chùa Thiên Mụ… và không quên thưởng thức ẩm thực tinh túy của vùng đất Cố Đô. [2]"
+  },
+  {
+   "question": "Phú Quốc có bãi biển nào đẹp?",
+   "status": "partial",
+   "seconds": 5.0,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Phú Quốc",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng.",
+    "ambiguous_entity",
+    "Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn."
+   ],
+   "answer": "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n• Nhà tù Phú Quốc là địa điểm du lịch, thuộc Tỉnh An Giang. [1]\n• Vườn Quốc gia Phú Quốc là địa điểm du lịch, thuộc Tỉnh An Giang. [2]"
+  },
+  {
+   "question": "Hội An có gì đặc biệt?",
+   "status": "answered",
+   "seconds": 14.9,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": null,
+   "warnings": [],
+   "answer": "• Địa chỉ được nguồn ghi nhận: , Thành phố Hội An, Quảng Nam. [1]\n• Đến nay, khu phố cổ Hội An vẫn bảo tồn gần như nguyên trạng một quần thể di tích kiến trúc cổ gồm nhiều công trình nhà ở, hội quán, đình chùa, miếu mạo, giếng cầu, nhà thờ tộc, bến cảng, chợ ...và những con đường hẹp chạy ngang dọc tạo thành các ô vuông kiểu bàn cờ. [1]\n• Sự tồn tại một đô thị như Hội An là trường hợp duy nhất ở Việt Nam và cũng hiếm thấy trên thế giới. [1]"
+  },
+  {
+   "question": "Vịnh Hạ Long có gì nổi tiếng?",
+   "status": "answered",
+   "seconds": 13.8,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": null,
+   "warnings": [],
+   "answer": "• Vị trí: Vịnh Hạ Long nằm ở vùng đông bắc Việt Nam, là một phần bờ tây vịnh Bắc Bộ, bao gồm vùng biển của thành phố Hạ Long, thành phố Cẩm Phả và một phần của huyện đảo Vân Đồn, tỉnh Quảng Ninh. [1]\n• Vùng Di sản được Thế giới công nhận có diện tích 434 km 2 bao gồm 775 đảo, như một hình tam giác với ba đỉnh là đảo Đầu Gỗ (phía tây), hồ Ba Hầm (phía nam) và đảo Cống Tây (phía đông). [1]\n• Vịnh Hạ Long cũng là nơi gắn liền với những trang sử vẻ vang, hào hùng của dân tộc Việt Nam với những địa danh nổi tiếng như Vân Đồn - nơi có thương cảng cổ sầm uất vào thế kỷ thứ 12; có núi Bài Thơ lịch sử; cách đó không xa dòng sông Bạch Đằng - là chứng tích của hai trận thuỷ chiến lẫy lừng của các thế hệ ông cha chống giặc ngoại xâm. [1]"
+  },
+  {
+   "question": "Sa Pa ở tỉnh nào?",
+   "status": "answered",
+   "seconds": 3.8,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Làng Cát Cát ở Sa Pa",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Làng Cát Cát ở Sa Pa là địa điểm du lịch, thuộc Tỉnh Lào Cai. [1]"
+  },
+  {
+   "question": "Mùa nào nên đi Đà Lạt?",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Mùa nên đi Đà Lạt",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Giá vé tham quan Tràng An bao nhiêu?",
+   "status": "abstained",
+   "seconds": 0.1,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "quan Tràng An bao nhiêu",
+     "limit": 10
+    }
+   },
+   "reason": "missing_verified_count",
+   "warnings": [
+    "missing_verified_count"
+   ],
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "question": "Đặc sản Huế là gì?",
+   "status": "abstained",
+   "seconds": 0.1,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Đặc sản Huế",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Các bãi biển đẹp ở Khánh Hòa?",
+   "status": "partial",
+   "seconds": 3.6,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "10_tourism_in_province",
+    "params": {
+     "province": "Khánh Hòa",
+     "limit": 30
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "Câu trả lời chỉ trình bày các bản ghi đã chọn; chưa phải danh sách đầy đủ.",
+    "evidence_truncated"
+   ],
+   "answer": "Dữ liệu có 17 địa điểm du lịch tại Khánh Hòa; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Cồn cát trắng Tuấn Tú. [1]\n• Hòn Chồng. [2]\n• Hòn Đỏ. [3]\n• Hải đăng Mũi Dinh. [4]\n• Làng cổ Phú Vinh. [5]\n• Mũi Đá Vách. [6]\n• Nhà thờ Đá Nha Trang. [7]\n• Suối Ba Hồ. [8]\n• Suối Hoa Lan. [9]\n• Thác Chapơr. [10]\n• Thác Tà Gụ. [11]\n• Tháp Pô Klông Garai. [12]\n• Trùng Sơn Cổ Tự. [13]\n• Vườn nho Ba Mọi. [14]\n• Vịnh Cam Ranh. [15]"
+  },
+  {
+   "question": "Du lịch Hà Giang có gì?",
+   "status": "abstained",
+   "seconds": 0.1,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Du lịch Hà Giang",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "question": "Địa điểm du lịch tâm linh ở Ninh Bình",
+   "status": "abstained",
+   "seconds": 0.2,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "lịch tâm linh Ninh Bình",
+     "limit": 10
+    }
+   },
+   "reason": "no_eligible_evidence",
+   "warnings": [
+    "no_eligible_evidence"
+   ],
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  }
+ ],
+ "di sản": [
+  {
+   "question": "Việt Nam có những di sản thế giới nào?",
+   "status": "answered",
+   "seconds": 4.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Việt Nam",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Quần thể Tượng đài Mẹ Việt Nam anh hùng là địa điểm du lịch, thuộc Thành phố Đà Nẵng. [1]"
+  },
+  {
+   "question": "Mỹ Sơn được UNESCO công nhận năm nào?",
+   "status": "abstained",
+   "seconds": 0.0,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": "unsupported_constraints",
+   "warnings": [
+    "KG chưa có truy vấn năm công nhận hoặc sự kiện đầy đủ; cần minh chứng văn bản.",
+    "unsupported_constraints"
+   ],
+   "answer": "Dữ liệu hiện có chưa đủ để xác nhận điều kiện thời gian hoặc khoảng cách trong câu hỏi. Bạn có thể hỏi mã đơn vị, tỉnh/thành trực thuộc hoặc tra mã tại một ngày cụ thể; truy vấn bán kính cần bổ sung tọa độ."
+  },
+  {
+   "question": "Hoàng thành Thăng Long nằm ở đâu?",
+   "status": "partial",
+   "seconds": 8.7,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Hoàng",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [
+    "domain_scope_mismatch: Loại thực thể KG không khớp miền câu hỏi; đã loại khỏi minh chứng.",
+    "ambiguous_entity",
+    "Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn."
+   ],
+   "answer": "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n• Cụm di tích Hoàng Trù là địa điểm du lịch, thuộc Tỉnh Nghệ An, có địa chỉ Kim Liên, Huyện Nam Đàn, Nghệ An. [1]\n• Di tích Mộ bà Hoàng Thị Loan là địa điểm du lịch, thuộc Tỉnh Nghệ An, có địa chỉ Tọa lạc trên lưng chừng núi Động Tranh, Huyện Nam Đàn, Nghệ An. [2]\n• Dinh Hoàng A Tưởng (Lâu đài Hoàng Yến Chao) là địa điểm du lịch, thuộc Tỉnh Lào Cai, có địa chỉ Bắc Hà, Huyện Bắc Hà. [3]"
+  },
+  {
+   "question": "Phong Nha - Kẻ Bàng thuộc tỉnh nào?",
+   "status": "answered",
+   "seconds": 3.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "08_entity_facts",
+    "params": {
+     "keyword": "Phong Nha - Kẻ Bàng",
+     "limit": 10
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "Di sản thiên nhiên thế giới Phong Nha - Kẻ Bàng là địa điểm du lịch, thuộc Tỉnh Quảng Trị. [1]"
+  },
+  {
+   "question": "Danh sách di sản ở Quảng Nam",
+   "status": "answered",
+   "seconds": 14.5,
+   "route": "kg",
+   "domain": "tourism",
+   "kg": {
+    "query": "10_tourism_in_province",
+    "params": {
+     "province": "Quảng Nam",
+     "limit": 30
+    }
+   },
+   "reason": null,
+   "warnings": [],
+   "answer": "• Đặc điểm: Nằm trong một quần thể di tích từ thời tiền sử tới sơ sử được phân bố theo các trục lộ cổ và sông Vàm Cỏ Ðông, cụm di tích này thuộc nền văn hoá Óc Eo - Phù Nam có niên đại từ thế kỷ thứ 1 đến thế kỷ thứ 7 sau Công nguyên. [1]\n• Cuộc sống thường nhật của cư dân với những phong tục tập quán, sinh hoạt tín ngưỡng, nghệ thuật dân gian, lễ hội văn hoá đang được bảo tồn và phát huy cùng với cảnh quan thiên nhiên thơ mộng, các làng nghề truyền thống, các món ăn đặc sản ... [2]\n• Trong khu du lịch có 02 di tích được xếp hạng cấp tỉnh: Đền thờ Khai quốc Công thần thời Lê Lê Trương Lôi và Lê Trương Chiến và di tích Đền Làng Lê. [3]"
+  },
+  {
+   "question": "Di sản văn hóa phi vật thể của Việt Nam gồm những gì?",
+   "status": "abstained",
+   "seconds": 0.0,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": "out_of_scope",
+   "warnings": [
+    "out_of_scope"
+   ],
+   "answer": "Mình hỗ trợ tra cứu địa giới hành chính cũ–mới và du lịch Việt Nam trong bộ dữ liệu. Câu hỏi này nằm ngoài phạm vi đó; bạn có thể chọn một câu hỏi gợi ý để bắt đầu."
+  },
+  {
+   "question": "Cố đô Huế có giá trị gì?",
+   "status": "answered",
+   "seconds": 12.2,
+   "route": "rag",
+   "domain": "tourism",
+   "kg": null,
+   "reason": null,
+   "warnings": [],
+   "answer": "• Sông Hương có giá trị rất đặc biệt đối với Huế, đặc biệt là về lĩnh vực du lịch. [1]\n• Có thể nói, sông Hương là “hồn cốt”, là “tinh thần” của xứ Huế và là điểm đến luôn cuốn hút du khách. [1]\n• Tại các địa điểm này đều tổ chức phục vụ du khách tham quan, nghỉ dưỡng với nhiều sản phẩm du lịch như homestay lưu trú, massage, ngâm chân, trải nghiệm chế biến và thưởng thức một số món ăn Huế được chế biến từ đặc sản địa phương, đảm bảo điều kiện vệ sinh an toàn thực phẩm. [2]"
+  }
+ ]
+}

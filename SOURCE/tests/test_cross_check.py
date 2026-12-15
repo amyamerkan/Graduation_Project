@@ -195,7 +195,7 @@ def test_unknown_fields_and_duplicate_checks_are_rejected(evidence):
         render_fact_claim({"invented_field": "yes"}, ["invented_field"])
 
 
-@pytest.mark.parametrize("claims", [None, {}, "not JSON", [None] * 31])
+@pytest.mark.parametrize("claims", [None, {}, "not JSON", [None] * 41])
 def test_malformed_or_unbounded_output_fails_closed(evidence, claims):
     result = CrossChecker().verify(claims, evidence)
     assert result["status"] == "invalid_output"
@@ -220,3 +220,9 @@ def test_fact_rendering_is_natural_and_keeps_every_value():
                              ["name", "address", "provinceName", "snapshotDate"])
     assert text == ("Khu phố cổ Hội An thuộc Thành phố Đà Nẵng, có địa chỉ Thành phố Hội An, Quảng Nam. "
                     "Thông tin theo danh mục ngày 24/10/2026.")
+
+
+def test_unit_keeping_its_name_is_not_said_to_become_itself():
+    from vn_assistant.cross_check import render_fact_claim
+    row = {"oldName": "Phường Bến Thành", "newName": "Phường Bến Thành", "newCode": "26743", "transitionType": "liên kết chuyển đổi sau sắp xếp"}
+    assert render_fact_claim(row, ["oldName", "newName", "newCode", "transitionType"]) == "Sau sắp xếp, Phường Bến Thành vẫn giữ tên (mã 26743)."

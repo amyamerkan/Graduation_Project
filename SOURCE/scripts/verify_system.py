@@ -56,7 +56,7 @@ def main():
                 checks["no_unverified_claims"] = not result.get("claims") and not result.get("citations")
             else:
                 checks["all_claims_verified"] = bool(result.get("claims")) and not result.get("cross_check", {}).get("rejected")
-                checks["source_integrity"] = {evidence for claim in result.get("claims", []) for evidence in claim.get("evidence_ids", [])} == {source["evidence_id"] for source in result.get("citations", [])}
+                checks["source_integrity"] = {evidence for claim in result.get("claims", []) for evidence in claim.get("evidence_ids", [])} == {evidence for source in result.get("citations", []) for evidence in source.get("evidence_ids", [source["evidence_id"]])}
         item = {"id": case["id"], "question": case["question"], "http_status": code, "latency_ms": elapsed,
                 "checks": checks, "passed": all(checks.values()), "response": result}
         report["cases"].append(item)

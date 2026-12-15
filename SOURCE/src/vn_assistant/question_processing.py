@@ -7,10 +7,16 @@ from typing import Any
 from rdflib import Namespace, URIRef
 
 from .router import QuestionRouter, extract_query_plan
-from .administrative_codes import validate_code_facts
+from .administrative_codes import fold_query, validate_code_facts
+from .question_normalization import _PREFIX, build_name_index, normalize_question
 
 
 VN = Namespace("https://w3id.org/vn-assistant/ontology#")
+# The KG is the whole answer for these; text search must not fill an empty result with unrelated passages.
+# Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
+_KG_AUTHORITATIVE = {"01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
+                     "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces"}
+_PROVINCE_LISTS = {"02_wards_in_province", "05_heritage_in_province", "10_tourism_in_province", "13_ward_count_in_province"}
 _HERITAGE_TYPES = {"Heritage", "HeritageSite", "WorldHeritage", "IntangibleHeritage", "TangibleHeritage", "Museum"}
 _DOMAIN_TYPES = {
     "heritage": _HERITAGE_TYPES,
@@ -25,17 +31,54 @@ class QuestionProcessor:
         self.router = router
         self.kg_service = kg_service
         self.faiss_retriever = faiss_retriever
+        self._name_index = None
+
+    def _names(self):
+        graph = getattr(self.kg_service, "graph", None)
+        if self._name_index is None and graph is not None:
+            try:
+                self._name_index = build_name_index(graph)
+            except Exception:  # normalization is a convenience; a graph without names must not block answering
+                self._name_index = None
+        return self._name_index
+
+    def _province_successor(self, name: str) -> tuple[str, str] | None:
+        """'Quảng Nam' (gone since 2025) -> ('Tỉnh Quảng Nam', 'Thành phố Đà Nẵng'), from the official conversion record."""
+        index = self._names()
+        old = index.legacy_provinces.get(fold_query(_PREFIX.sub("", name))) if index else None
+        if not old:
+            return None
+        targets = {row.get("newName") for row in self.kg_service.execute("04_merger_history", {"old_name": old}) if row.get("oldName") == old}
+        return (old, targets.pop()) if len(targets) == 1 else None
 
     def process(self, question: str, top_k: int = 5) -> dict[str, Any]:
         if not isinstance(top_k, int) or isinstance(top_k, bool) or not 1 <= top_k <= 100:
             raise ValueError("top_k phải nằm trong [1, 100]")
         started = perf_counter()
+        question = normalize_question(question, self._names())
         classification = self.router.classify(question)
         plan = extract_query_plan(classification.question, classification)
+        index = self._names()
+        kg_plan = plan.get("kg") or {}
+        if index and kg_plan.get("query") == "08_entity_facts" and classification.domain == "administration":
+            old = index.legacy_provinces.get(fold_query(_PREFIX.sub("", kg_plan["params"]["keyword"])))
+            if old:
+                # "Bình Dương giờ thuộc tỉnh nào?" names a province that no longer exists; its conversion record is the answer.
+                plan["kg"] = {"query": "04_merger_history", "params": {"old_name": old}}
+                plan.pop("kg_fallback", None)
         match_places = getattr(self.router, "match_tourism_places", lambda question: [])
         named_places = match_places(classification.question) if classification.domain == "tourism" else []
         if len(named_places) == 1 and (plan.get("kg") or {}).get("query") == "08_entity_facts":
             plan["kg"]["params"]["keyword"] = named_places[0]
+        elif (index and not named_places and classification.domain == "tourism" and (plan.get("kg") or {}).get("query") in {None, "08_entity_facts"}
+              and re.search(r"\b(?:những đâu|có gì|gợi ý|địa điểm du lịch|nên (?:đi|tham quan|ghé))\b", classification.question.lower())):
+            # "Đi Ninh Bình nên tham quan những đâu?" names the province without "ở/tại", which the router needs to see it.
+            folded = " " + re.sub(r"\W+", " ", fold_query(classification.question)) + " "
+            hits = [name for table in (index.provinces, index.legacy_provinces) for core, name in table.items() if f" {core} " in folded]
+            if len(hits) == 1:
+                plan["kg"] = {"query": "10_tourism_in_province", "params": {"province": hits[0], "limit": 30}}
+                plan["route"] = "kg"
+                plan.pop("kg_fallback", None)
         if plan["rag"]:
             plan["rag"]["top_k"] = top_k
         timings = {"classification": (perf_counter() - started) * 1000, "kg": 0.0, "rag": 0.0}
@@ -50,6 +93,19 @@ class QuestionProcessor:
             if self.kg_service:
                 try:
                     kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
+                    fallback = plan.pop("kg_fallback", None)
+                    if not kg_results and fallback:
+                        # The answer step re-runs plan["kg"] to re-confirm evidence, so a fallback that found rows replaces it;
+                        # one that found nothing leaves the original lookup, whose empty result may still be answered from text.
+                        kg_results = self.kg_service.execute(fallback["query"], fallback["params"])
+                        if kg_results:
+                            plan["kg"] = fallback
+                    if not kg_results and plan["kg"]["query"] in _PROVINCE_LISTS:
+                        moved = self._province_successor(plan["kg"]["params"]["province"])
+                        if moved:
+                            plan["kg"]["params"]["province"] = moved[1]
+                            plan["notes"] = [f"{moved[0]} đã được sắp xếp vào {moved[1]} từ năm 2025; dưới đây là thông tin của {moved[1]}."]
+                            kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
                     if plan["kg"]["query"] in {"03_unit_by_code", "09_unit_at_time"}:
                         accepted = [row for row in kg_results if not validate_code_facts(row, plan["kg"]["params"])]
                         if len(accepted) != len(kg_results):
@@ -76,6 +132,8 @@ class QuestionProcessor:
             use_rag = False
         if plan["kg"] and plan["kg"]["query"] in {"03_unit_by_code", "09_unit_at_time"}:
             use_rag = False
+        if plan["kg"] and plan["kg"]["query"] in _KG_AUTHORITATIVE and not kg_results:
+            use_rag = False
         if use_rag:
             rag_started = perf_counter()
             if self.faiss_retriever:
@@ -83,6 +141,7 @@ class QuestionProcessor:
                     kwargs: dict[str, Any] = {"top_k": top_k, "domain": classification.domain}
                     if classification.domain == "tourism" and named_places:
                         kwargs["entity_terms"] = named_places
+                        kwargs["top_k"] = max(top_k, 20)
                         physical_filters["entity_terms"] = named_places
                     named = re.search(r"\b(?:Ca trù|Mỹ Sơn|Hội An|Cố đô Huế|Nhã nhạc)\b", classification.question, re.I)
                     if classification.domain == "heritage" and named and not kg_results:
@@ -96,6 +155,10 @@ class QuestionProcessor:
                         else:
                             warnings.append("KG không cung cấp định danh nguồn hoặc tên thực thể để giới hạn ứng viên FAISS.")
                     rag_results = self.faiss_retriever.search(classification.question, **kwargs)
+                    if classification.domain == "tourism" and named_places:
+                        # A page that only mentions the named place (Vịnh Lan Hạ "like Hạ Long") must not outrank the place itself.
+                        titled = [row for row in rag_results if row.get("title") in named_places]
+                        rag_results = (titled or rag_results)[:top_k]
                 except Exception as exc:
                     warnings.append(f"RAG search failed: {type(exc).__name__}: {exc}")
             else:

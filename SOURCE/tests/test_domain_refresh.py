@@ -56,6 +56,26 @@ def test_unique_destination_alias_restricts_kg_even_when_name_contains_alias(tmp
     assert kg.keyword == "Di sản văn hóa Mỹ Sơn"
 
 
+def test_named_place_outranks_pages_that_only_mention_it(tmp_path):
+    class Router(QuestionRouter):
+        def classify(self, question):
+            return Classification(question, "rag", "tourism", .8, .8, "test")
+    class RAG:
+        def search(self, question, **kwargs):
+            self.kwargs = kwargs
+            return [{"doc_id": "lan-ha", "title": "Vịnh Lan Hạ", "domain": "tourism", "text": "Như vịnh Hạ Long, vịnh Lan Hạ đẹp."},
+                    {"doc_id": "ha-long", "title": "Vịnh Hạ Long", "domain": "tourism", "text": "Vịnh Hạ Long ở Quảng Ninh."}]
+    router = Router(tmp_path / "absent")
+    router.artifact = {"tourism_entities": ["Vịnh Hạ Long", "Vincom Hạ Long", "Vịnh Lan Hạ"],
+                       "tourism_aliases": {"Hạ Long": ["Vincom Hạ Long", "Vịnh Hạ Long"]}}
+    rag = RAG()
+    result = QuestionProcessor(router, None, rag).process("Vịnh hạ Long có gì tham quan", top_k=3)
+    assert router.match_tourism_places("Vịnh hạ Long có gì tham quan") == ["Vịnh Hạ Long"]
+    assert router.match_tourism_places("Hạ Long có gì") == ["Vincom Hạ Long", "Vịnh Hạ Long"]
+    assert rag.kwargs["top_k"] >= 20
+    assert [row["title"] for row in result["rag_results"]] == ["Vịnh Hạ Long"]
+
+
 def test_refresh_discards_deleted_passages_and_reencodes_changed_content(tmp_path):
     pytest.importorskip("faiss")
     source = tmp_path / "corpus.jsonl"

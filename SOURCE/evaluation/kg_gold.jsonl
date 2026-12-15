@@ -1,5 +1,5 @@
 {"case_id": "province_count", "query": "01_list_provinces", "params": {}, "min_rows": 34, "must_contain": [{"name": "Thành phố Hà Nội", "code": "01"}]}
-{"case_id": "hanoi_ward", "query": "02_wards_in_province", "params": {"province": "Hà Nội"}, "min_rows": 1, "must_contain": [{"wardName": "Phường Ba Đình", "code": "00004"}]}
+{"case_id": "hanoi_ward", "query": "02_wards_in_province", "params": {"province": "Hà Nội", "kind": ""}, "min_rows": 1, "must_contain": [{"wardName": "Phường Ba Đình", "code": "00004"}]}
 {"case_id": "ward_code_lookup", "query": "03_unit_by_code", "params": {"code": "00070"}, "min_rows": 1, "expected_rows": [{"name": "Phường Hoàn Kiếm", "code": "00070"}]}
 {"case_id": "merger_co_do", "query": "04_merger_history", "params": {"old_name": "Thị trấn Cờ Đỏ"}, "min_rows": 1, "expected_rows": [{"oldName": "Thị trấn Cờ Đỏ", "newName": "Xã Cờ Đỏ", "newCode": "31261"}]}
 {"case_id": "unit_00004", "query": "03_unit_by_code", "params": {"code": "00004"}, "expected_rows": [{"name": "Phường Ba Đình", "code": "00004"}]}

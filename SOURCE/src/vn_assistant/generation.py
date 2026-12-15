@@ -9,12 +9,47 @@ from urllib.parse import urlsplit
 
 from .cross_check import CrossChecker, render_administrative_lookup
 from .administrative_codes import recognize_administrative_code, validate_code_facts, clarification_for_code
-from .evidence import build_evidence
+from .evidence import LIST_QUERIES as _LIST_QUERIES, build_evidence, list_size
 from .prompts import build_messages
 
 
 _IDENTITY_FIELDS = ("entity", "unit", "ward", "heritage", "oldUnit", "newUnit", "province", "type")
-_LIST_QUERIES = {"01_list_provinces", "02_wards_in_province", "05_heritage_in_province", "06_entity_search", "07_kg_statistics"}
+# Every KG row of these queries is part of the answer, so the model has nothing to choose.
+_KG_ONLY_QUERIES = _LIST_QUERIES | {"11_province_count", "12_legacy_province_count", "13_ward_count_in_province",
+                                     "16_ward_count_national", "17_ward_count_extreme"}
+
+
+def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
+    total = list_size(rows)
+    query, where = kg_plan.get("query"), kg_plan.get("params", {}).get("province", "")
+    new_names = {row.get("newName") for row in rows}
+    if query == "14_merged_from" and total and len(new_names) == 1:
+        # Even one row needs this line: the bullet alone only names the old unit.
+        new_name = new_names.pop()
+        if total == 1 and rows[0].get("oldName") == new_name:
+            return f"{new_name} không sáp nhập với đơn vị khác trong đợt sắp xếp năm 2025; đơn vị trước sắp xếp là:\n"
+        return f"{new_name} được hình thành từ {total} đơn vị trước sắp xếp năm 2025:\n"
+    if query == "15_district_conversion" and total:
+        district = kg_plan.get("params", {}).get("district", "")
+        head = (f"{district} không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của {district} nay thuộc "
+                f"{len(new_names)} đơn vị: {', '.join(sorted(new_names))}. Chi tiết chuyển đổi")
+        return head + (f" ({shown} trong {total} bản ghi)" if shown < total else "") + ":\n"
+    if total <= 1:
+        return ""
+    head = {
+        "18_unmerged_provinces": f"Có {total} tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025",
+        "01_list_provinces": f"Danh mục hiện hành có {total} tỉnh/thành phố",
+        "02_wards_in_province": f"{where} có {total} {kg_plan.get('params', {}).get('label', 'phường/xã')} theo danh mục hiện hành",
+        "05_heritage_in_province": f"Dữ liệu có {total} di sản tại {where}",
+        "10_tourism_in_province": f"Dữ liệu có {total} địa điểm du lịch tại {where}",
+    }.get(query)
+    old_names = {row.get("oldName") for row in rows}
+    if query == "04_merger_history" and len(old_names) == 1:
+        head = f"{old_names.pop()} được chuyển về {total} đơn vị sau sắp xếp"
+    head = head or f"Tìm thấy {total} kết quả"
+    if shown < total:
+        head += f"; dưới đây là {shown} " + ("địa điểm phù hợp nhất với câu hỏi" if query == "10_tourism_in_province" else "kết quả đầu tiên")
+    return head + ":\n"
 
 
 def _identity(row: dict) -> tuple:
@@ -94,6 +129,25 @@ def _display(value, limit=200) -> str:
     return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
 
+def _asks_count(question: str) -> bool:
+    question = question.casefold()
+    # "mã (số) bao nhiêu", "Mã tỉnh của Đà Nẵng là bao nhiêu?" ask for a code, not a count.
+    if re.search(r"\bmã\b[^?]*\bbao nhiêu\s*[?.!]*$", question):
+        return False
+    return bool(re.search(r"(?<!mã )(?<!mã số )\bbao nhiêu\b|\bsố lượng\b", question))
+
+
+# Topics the datasets do not record; a refusal should name them instead of asking for a fuller name.
+_MISSING_TOPICS = [("dân số", "dân số"), ("diện tích", "diện tích"), ("giá vé|vé vào|vé tham quan|bao nhiêu tiền|chi phí", "giá vé, chi phí"),
+                   ("đặc sản|món ăn|ẩm thực", "đặc sản, ẩm thực"), ("thời tiết|khí hậu|mùa nào|tháng nào", "thời tiết, mùa du lịch"),
+                   ("giờ mở cửa|mấy giờ", "giờ mở cửa"), ("trung tâm hành chính|trụ sở", "trung tâm hành chính, trụ sở cơ quan")]
+
+
+def _missing_topic(question: str) -> str | None:
+    question = question.casefold()
+    return next((label for pattern, label in _MISSING_TOPICS if re.search(rf"\b(?:{pattern})\b", question)), None)
+
+
 class AnswerService:
     def __init__(self, processor, generator, max_evidence=6, min_rag_score=.70, checker=None):
         if type(max_evidence) is not int or not 1 <= max_evidence <= 12:
@@ -160,6 +214,8 @@ class AnswerService:
             "retrieval_status": processed.get("status"),
         }
 
+        topic = _missing_topic(question)
+
         def abstain(reason: str, check_status="insufficient_evidence", cross_check=None):
             timings["total"] = round((perf_counter() - started) * 1000, 3)
             return {
@@ -168,9 +224,11 @@ class AnswerService:
                 "answer": {
                     "unsupported_constraints": "Dữ liệu hiện có chưa đủ để xác nhận điều kiện thời gian hoặc khoảng cách trong câu hỏi. Bạn có thể hỏi mã đơn vị, tỉnh/thành trực thuộc hoặc tra mã tại một ngày cụ thể; truy vấn bán kính cần bổ sung tọa độ.",
                     "out_of_scope": "Mình hỗ trợ tra cứu địa giới hành chính cũ–mới và du lịch Việt Nam trong bộ dữ liệu. Câu hỏi này nằm ngoài phạm vi đó; bạn có thể chọn một câu hỏi gợi ý để bắt đầu.",
-                    "missing_verified_code": "Mình chưa tìm được bản ghi KG khớp mã đơn vị và các điều kiện bạn yêu cầu. Bạn kiểm tra lại mã hoặc thay đổi ngày, địa phương cần tra cứu nhé.",
+                    "missing_verified_code": "Mình chưa tìm được bản ghi khớp mã đơn vị và các điều kiện bạn yêu cầu. Bạn kiểm tra lại mã hoặc thay đổi ngày, địa phương cần tra cứu nhé.",
                     "no_eligible_evidence": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn.",
-                }.get(reason, "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."),
+                }.get(reason, "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy.")
+                if not (topic and reason in {"no_eligible_evidence", "missing_verified_count"}) else
+                f"Bộ dữ liệu của mình chưa có thông tin về {topic}. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản.",
                 "citations": [],
                 "claims": [],
                 "cross_check": cross_check or _check_result(check_status, reason),
@@ -202,7 +260,7 @@ class AnswerService:
                 result = abstain("ambiguous_code_records")
                 result.update(status="needs_clarification", answer="Mã này khớp nhiều bản ghi hành chính. Bạn hãy thêm ngày cụ thể và tỉnh/thành phố cần tra để xác định đúng đơn vị.")
                 return result
-        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or re.search(r"\b(?:bao nhiêu|số lượng)\b", question.casefold())):
+        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or _asks_count(question)):
             if not any(isinstance(row, dict) and str(row.get("count", "")).isdigit() for row in processed.get("kg_results", [])):
                 return abstain("missing_verified_count")
         evidence_input = {**processed, "rag_results": []} if structured_code else processed
@@ -229,8 +287,12 @@ class AnswerService:
                 registry[claim_id] = claim
         if not registry:
             return abstain("no_eligible_claims")
+        kg_claims = [claim for entry in evidence if entry.get("kind") == "kg" for claim in entry.get("allowed_claims", [])]
+        kg_only = not structured_code and planned_kg.get("query") in _KG_ONLY_QUERIES and bool(kg_claims)
         if structured_code:
             claims = list(registry.values())
+        elif kg_only:
+            claims = kg_claims
         else:
             generation_started = perf_counter()
             raw = self.generator.generate(build_messages(question, evidence))
@@ -270,7 +332,7 @@ class AnswerService:
             for check in claim.get("fact_checks", []) if isinstance(check, dict)
         ):
             return abstain("missing_requested_fact(code)")
-        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or re.search(r"\b(?:bao nhiêu|số lượng)\b", question.casefold())):
+        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or _asks_count(question)):
             if "count" not in supported_fields:
                 return abstain("missing_requested_fact(count)")
         query_text = question.casefold()
@@ -283,8 +345,8 @@ class AnswerService:
             requested_fields["validFrom"] = "mốc bắt đầu hiệu lực"
         if any(term in query_text for term in ("hết hiệu lực", "kết thúc hiệu lực", "hiệu lực đến")):
             requested_fields["validTo"] = "mốc kết thúc hiệu lực"
-        if {"oldName", "newName"} <= supported_fields:
-            # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" is answered by the post-merger unit name.
+        if {"oldName", "newName"} <= supported_fields or planned_kg.get("query") in {"14_merged_from", "17_ward_count_extreme", "18_unmerged_provinces"}:
+            # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" / "X sáp nhập từ tỉnh nào?" are answered by the unit names themselves.
             requested_fields.pop("provinceName", None)
         missing_fields = {field: label for field, label in requested_fields.items() if field not in supported_fields}
         if structured_code and reference.descriptive:
@@ -312,6 +374,7 @@ class AnswerService:
                     citations.append({
                         "number": number,
                         "evidence_id": evidence_id,
+                        "evidence_ids": [evidence_id],
                         "kind": entry.get("kind"),
                         "title": entry.get("title", ""),
                         "source": entry.get("source", ""),
@@ -319,6 +382,9 @@ class AnswerService:
                         "source_record_ids": entry.get("source_record_ids", []),
                         "source_verified": entry.get("source_verified") is True,
                     })
+                elif evidence_id not in citations[numbers[key] - 1]["evidence_ids"]:
+                    # Keep every merged passage traceable from its shared citation.
+                    citations[numbers[key] - 1]["evidence_ids"].append(evidence_id)
                 markers.append(f"[{numbers[key]}]")
             rendered.append(claim["text"] + " " + "".join(markers))
         partial = bool(checked.get("rejected")) or processed.get("status") == "partial" or bool(missing_fields)
@@ -334,7 +400,7 @@ class AnswerService:
             warnings.append("ambiguous_entity")
             warnings.append("Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn.")
         referenced_kg = {item["evidence_id"] for item in citations if item["kind"] == "kg"}
-        if kg_plan.get("query") in _LIST_QUERIES and len(referenced_kg) < len(processed.get("kg_results", [])):
+        if kg_plan.get("query") in _LIST_QUERIES and len(referenced_kg) < list_size(processed.get("kg_results", [])):
             partial = True
             warnings.append("Câu trả lời chỉ trình bày các bản ghi đã chọn; chưa phải danh sách đầy đủ.")
             warnings.append("evidence_truncated")
@@ -346,11 +412,14 @@ class AnswerService:
             elif citation["kind"] == "kg":
                 source = _display(citation["source"] or "Đồ thị tri thức cục bộ")
                 count = len(citation["source_record_ids"])
-                location = f"bản ghi KG nội bộ; {source}" + (f" ({count} bản ghi nguồn)" if count else "")
+                location = f"dữ liệu tra cứu; {source}" + (f" ({count} bản ghi nguồn)" if count else "")
             else:
                 location = "tài liệu trong bộ dữ liệu cục bộ"
             sources.append(f"[{citation['number']}] {title} — {location}")
         introduction = "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n" if ambiguous else ""
+        if kg_plan.get("query") in _LIST_QUERIES and not ambiguous:
+            introduction = _list_intro(kg_plan, processed.get("kg_results", []), len(referenced_kg))
+        introduction = "".join(note + "\n" for note in processed.get("plan", {}).get("notes", [])) + introduction
         if missing_fields:
             introduction = "Mình chưa xác nhận được " + ", ".join(missing_fields.values()) + " từ dữ liệu. Đây là phần đã kiểm tra được:\n" + introduction
         body = rendered[0] if len(rendered) == 1 else "\n".join("• " + line for line in rendered)
@@ -363,7 +432,7 @@ class AnswerService:
             "citations": citations,
             "claims": supported,
             "cross_check": checked,
-            "generation_mode": "structured_kg" if structured_code else "llm_claim_selection",
+            "generation_mode": "structured_kg" if structured_code or kg_only else "llm_claim_selection",
             "warnings": list(dict.fromkeys(warnings)),
             "llm": self.generator.status(),
             "timings_ms": timings,

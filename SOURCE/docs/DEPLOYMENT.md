@@ -110,7 +110,7 @@ Ví dụ `/etc/systemd/system/vn-assistant.service` trên Linux dùng systemd. T
 
 ```ini
 [Unit]
-Description=Tri Viet VN Hybrid Assistant
+Description=VieGo VN Hybrid Assistant
 After=network-online.target
 Wants=network-online.target
 

@@ -42,7 +42,7 @@ def test_named_blank_nodes_use_original_query_semantics(tmp_path):
 @pytest.mark.parametrize("query,params", [
     ("04_merger_history", {"old_name": "Xã Cũ"}),
     ("04_merger_history", {"old_name": "không có"}),
-    ("02_wards_in_province", {"province": "HÀ NỘI"}),
+    ("02_wards_in_province", {"province": "HÀ NỘI", "kind": ""}),
     ("10_tourism_in_province", {"province": "Hà Nội", "limit": 30}),
 ])
 def test_named_candidate_optimization_preserves_sparql_results(tmp_path, query, params):

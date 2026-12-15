@@ -11,6 +11,23 @@ def _print(value):
     print(json.dumps(value, ensure_ascii=False, indent=2))
 
 
+def _port_owner(host: str, port: int) -> str | None:
+    """None if the port is free, "tri-viet" if this assistant already serves there, else "other"."""
+    import socket
+    from urllib.request import urlopen
+
+    host = "127.0.0.1" if host in {"0.0.0.0", "::", ""} else host
+    with socket.socket() as probe:
+        probe.settimeout(1)
+        if probe.connect_ex((host, port)) != 0:
+            return None
+    try:
+        with urlopen(f"http://{host}:{port}/health", timeout=3) as response:
+            return "tri-viet" if b"retrieval_mode" in response.read() else "other"
+    except OSError:
+        return "other"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="vn-assistant", description="KG + RAG pipeline cho trợ lý ảo Việt Nam")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -133,8 +150,29 @@ def main() -> None:
 
         _print(load_neo4j(SETTINGS.kg_nodes_path, SETTINGS.kg_relationships_path, args.uri, args.user, args.password))
     elif args.command == "serve":
-        import uvicorn
+        import threading
 
+        import uvicorn
+        from .api import get_generator, system_warmup
+
+        # Checked first so a second start does not load the models and then die on "Errno 10048".
+        owner = _port_owner(args.host, args.port)
+        if owner == "tri-viet":
+            print(f"Server VieGo đã chạy sẵn ở cổng {args.port}: mở http://127.0.0.1:{args.port} để dùng.", flush=True)
+            return
+        if owner:
+            print(f"Cổng {args.port} đang bị chương trình khác dùng. Hãy tắt chương trình đó hoặc chạy với --port khác.",
+                  flush=True)
+            raise SystemExit(1)
+
+        def warm():
+            # Load KG, retrieval and LLM when the server starts, not when the first visitor opens the page.
+            try:
+                _print(system_warmup(get_generator()))
+            except Exception as exc:
+                print(f"Chưa nạp được mô hình lúc khởi động ({exc}); web sẽ thử lại khi mở.", flush=True)
+
+        threading.Thread(target=warm, daemon=True).start()
         uvicorn.run("vn_assistant.api:app", host=args.host, port=args.port, reload=False)
 
 

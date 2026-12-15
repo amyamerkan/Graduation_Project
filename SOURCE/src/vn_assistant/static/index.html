@@ -3,24 +3,76 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tri Việt · Chatbot</title>
-    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1f4e79" />
+    <title>VieGo · Hỏi đáp địa giới và du lịch Việt Nam</title>
+    <link rel="icon" href="/assets/mark.svg?v=2" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/style.css" />
     <script src="/assets/app.js" defer></script>
   </head>
   <body>
-    <main class="chat">
-      <header>
-        <h1>Tri Việt</h1>
-        <span id="connection-label" class="status">Đang kết nối…</span>
-        <button id="new-chat" type="button">Trò chuyện mới</button>
-      </header>
-      <section id="messages" class="messages" aria-label="Nội dung trò chuyện" aria-live="polite"></section>
-      <form id="chat-form" class="composer">
-        <label class="sr-only" for="question">Câu hỏi của bạn</label>
-        <textarea id="question" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…"></textarea>
-        <button id="send" type="submit" aria-label="Gửi câu hỏi" disabled>Gửi</button>
-      </form>
+    <header class="bar">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="20.5" fill="none" stroke="currentColor" stroke-width="3" />
+          <circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.6" />
+          <path d="M16.5 16 24 32 31.5 16" fill="none" stroke="currentColor" stroke-width="5" />
+        </svg>
+        <span class="brand-name">VieGo</span>
+      </a>
+      <p class="brand-line">Hỏi đáp địa giới hành chính mới và du lịch Việt Nam</p>
+      <span id="connection-label" class="status" role="status">Đang kết nối…</span>
+      <button id="new-chat" class="bar-button" type="button">Trò chuyện mới</button>
+    </header>
+
+    <main class="desk">
+      <section class="stamp" aria-labelledby="map-title">
+        <div class="stamp-sheet">
+        <div class="stamp-face">
+          <div class="denom">
+            <svg id="mini-map" class="vn-map mini-map" aria-hidden="true"></svg>
+            <h2 id="map-title">Việt Nam</h2>
+            <span class="denom-value">34 tỉnh, thành</span>
+            <button id="map-toggle" class="map-toggle" type="button" aria-expanded="false" aria-controls="map-body">Xem bản đồ</button>
+          </div>
+          <div id="map-body" class="map-body">
+            <div class="map-frame">
+              <svg
+                id="vn-map"
+                class="vn-map"
+                role="img"
+                aria-label="Bản đồ 34 tỉnh, thành phố Việt Nam, gồm Quần đảo Hoàng Sa và Quần đảo Trường Sa"
+              ></svg>
+            </div>
+            <p id="map-hint" class="map-hint" aria-live="polite">Bấm một tỉnh, thành để hỏi về nơi đó.</p>
+            <form id="province-form" class="province-form">
+              <label for="province-select">Hoặc chọn từ danh sách</label>
+              <div class="province-row">
+                <select id="province-select"><option value="">Chọn tỉnh, thành…</option></select>
+                <button id="province-ask" class="ghost-button" type="submit" disabled>Hỏi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        </div>
+        <p class="credit">
+          Ranh giới minh họa theo
+          <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener noreferrer">Free-GIS-Data</a>,
+          có thể thay đổi theo văn bản chính thức.
+        </p>
+      </section>
+
+      <section class="talk" aria-label="Trò chuyện">
+        <div id="messages" class="messages" aria-label="Nội dung trò chuyện" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question">Câu hỏi của bạn</label>
+          <textarea id="question" rows="1" maxlength="2000" placeholder="Hỏi về một tỉnh, mã hành chính hoặc điểm du lịch…"></textarea>
+          <button id="send" type="submit" aria-label="Gửi câu hỏi" disabled>
+            <span>Gửi</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </form>
+      </section>
     </main>
   </body>
 </html>

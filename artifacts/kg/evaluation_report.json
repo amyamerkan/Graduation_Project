@@ -20,7 +20,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 18.719375000728178,
+      "latency_ms": 57.434900001680944,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_5020725bc169a062",
@@ -57,7 +57,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 192.40904199978104,
+      "latency_ms": 518.7392000007094,
       "sample": [
         {
           "ward": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -94,7 +94,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 10.181042000112939,
+      "latency_ms": 27.917600000364473,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_520d15edd9e66a8d",
@@ -114,7 +114,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 173.2187919988064,
+      "latency_ms": 607.7685000018391,
       "sample": [
         {
           "oldUnit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_fa1157a0af391867",
@@ -135,7 +135,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 135.3115420006361,
+      "latency_ms": 24.033199999394128,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -155,7 +155,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 8.988874998976826,
+      "latency_ms": 22.2713000002841,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_3f337c1dcc70a82d",
@@ -175,7 +175,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 8.99220800056355,
+      "latency_ms": 23.38170000075479,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_162cb752de2843a8",
@@ -195,7 +195,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 8.869792000041343,
+      "latency_ms": 23.348900002019946,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_e5429e52e8eaa28e",
@@ -215,7 +215,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 7.123165998564218,
+      "latency_ms": 18.662100002984516,
       "sample": []
     },
     {
@@ -226,7 +226,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 6.72945900078048,
+      "latency_ms": 18.389600001682993,
       "sample": []
     },
     {
@@ -237,7 +237,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 7.1079160006775055,
+      "latency_ms": 20.48110000032466,
       "sample": []
     },
     {
@@ -248,7 +248,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 18.352666000282625,
+      "latency_ms": 47.85070000070846,
       "sample": []
     },
     {
@@ -259,7 +259,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 25.134999999863794,
+      "latency_ms": 77.41609999720822,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_454ac54af3e12762",
@@ -280,7 +280,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 24.951457999122795,
+      "latency_ms": 72.32379999913974,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_8d73d3235d23bbcb",
@@ -300,7 +300,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 24.402291001024423,
+      "latency_ms": 68.7672999993083,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_63b239eed266f02a",
@@ -319,7 +319,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 24.164541999198264,
+      "latency_ms": 64.22000000020489,
       "sample": []
     },
     {
@@ -330,7 +330,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 391.73670899981516,
+      "latency_ms": 1092.324400000507,
       "sample": [
         {
           "entity": "https://w3id.org/vn-assistant/resource/tourismplace_61b3193f33b8a1a5",

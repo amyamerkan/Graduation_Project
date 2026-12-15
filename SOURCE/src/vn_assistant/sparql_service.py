@@ -61,9 +61,10 @@ class SparqlService:
         province = (params or {}).get("province") if query_name == "09_unit_at_time" else None
         query_params = {**params, "province": ""} if province else params
         query = self.render_query(query_name, query_params)
-        if query_name in {"08_entity_facts", "04_merger_history", "02_wards_in_province", "10_tourism_in_province"}:
+        if query_name in {"08_entity_facts", "04_merger_history", "02_wards_in_province", "10_tourism_in_province", "13_ward_count_in_province", "14_merged_from"}:
             key, variable = {"08_entity_facts": ("keyword", "entity"), "04_merger_history": ("old_name", "oldUnit"),
-                             "02_wards_in_province": ("province", "province"), "10_tourism_in_province": ("province", "province")}[query_name]
+                             "02_wards_in_province": ("province", "province"), "10_tourism_in_province": ("province", "province"),
+                             "13_ward_count_in_province": ("province", "province"), "14_merged_from": ("new_name", "newUnit")}[query_name]
             keyword = str((params or {})[key]).replace("\n", " ").replace("\r", " ").lower()
             candidates = {subject for subject, name in self.graph.subject_objects(NAME_PROPERTY)
                           if keyword in str(name).lower()}

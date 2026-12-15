@@ -1,92 +1,380 @@
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-vietnamese-400.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-latin-ext-400.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-vietnamese-600.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-latin-ext-600.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-latin-600.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/be-vietnam-pro-vietnamese-800.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/be-vietnam-pro-latin-ext-800.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/be-vietnam-pro-latin-800.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* Stamp paper and postal blue carry the shell; cinnabar is reserved for verified state only. */
+  --paper: #f4efe2;
+  --paper-face: #fbf8ef;
+  --paper-deep: #ebe3cf;
+  --rule: #d8ccb1;
+  --ink: #1c1a17;
+  --ink-2: #4a463e;
+  --muted: #6b6455;
+  --postal: #1f4e79;
+  --postal-deep: #163a5c;
+  --postal-soft: #dfe7ef;
+  --cinnabar: #b8322a;
+  --ochre-text: #7a5a0c;
+  --ink-sage: #bccfb2;
+  --ink-ochre: #e6d098;
+  --ink-slate: #bccbdc;
+  --ink-brick: #e0b8a8;
+  --font: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
-  background: #f4f5f7;
-  color: #1f2933;
-  font: 15px/1.5 "Segoe UI", Arial, sans-serif;
-}
-.chat {
-  max-width: 760px;
-  height: 100dvh;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
-header {
+::selection { background: var(--postal); color: var(--paper-face); }
+:focus-visible { outline: 2.5px solid var(--postal); outline-offset: 2px; }
+a { color: var(--postal); text-underline-offset: 0.18em; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+* { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+
+/* Top bar: the postal-blue shell. */
+.bar {
+  flex: none;
+  height: 64px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid #e3e6ea;
+  gap: 20px;
+  padding: 0 28px;
+  background: var(--postal);
+  color: var(--paper-face);
 }
-h1 { margin: 0; font-size: 18px; }
-.status { flex: 1; color: #6b7280; font-size: 13px; }
-button {
-  font: inherit;
-  cursor: pointer;
-  border: 1px solid #cfd4da;
-  background: #fff;
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; }
+.brand-name { font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+.brand-line { margin: 0; flex: 1; font-size: 14px; color: #c9d7e5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #dbe5ef;
+  white-space: nowrap;
+}
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e6d098; }
+.status[data-state="ready"]::before { background: #9fd3a8; }
+.status[data-state="down"]::before { background: #f0a39b; }
+.bar-button {
+  border: 1.5px solid #8fb0cf;
+  background: transparent;
+  color: var(--paper-face);
   border-radius: 8px;
-  padding: 6px 12px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s var(--ease-out);
 }
-button:disabled { opacity: 0.5; cursor: default; }
-.messages {
+.bar-button:hover { background: var(--postal-deep); }
+.bar-button:focus-visible { outline-color: var(--paper-face); }
+
+/* Desk: stamp map left, conversation right. */
+.desk {
   flex: 1;
-  overflow-y: auto;
-  padding: 16px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(360px, 42%) minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px 28px 20px;
+}
+
+/* The stamp. Perforations come from a radial mask on the face's edge. */
+.stamp { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.stamp-sheet { flex: 1; min-height: 0; display: flex; filter: drop-shadow(0 6px 14px rgba(28, 26, 23, 0.13)); }
+.stamp-face {
+  --hole: 5.5px;
+  --step: 15px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  padding: 16px;
+  background: var(--paper-face);
+  /* Holes only along the edge band: the solid inner layer fills every hole inside it. */
+  -webkit-mask:
+    radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 96%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round,
+    linear-gradient(#000 0 0) var(--hole) var(--hole) / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat;
+  mask:
+    radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 96%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round,
+    linear-gradient(#000 0 0) var(--hole) var(--hole) / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat;
 }
-.message {
-  max-width: 85%;
-  padding: 10px 14px;
-  border-radius: 14px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.message.user { align-self: flex-end; background: #2563eb; color: #fff; }
-.message.assistant { align-self: flex-start; background: #f1f3f5; }
-.error-text { color: #b42318; }
-.meta { margin-top: 6px; font-size: 12px; color: #6b7280; white-space: normal; }
-.answer-status.answered { color: #157347; }
-.sources { margin-top: 6px; font-size: 13px; white-space: normal; }
-.sources summary { cursor: pointer; color: #374151; }
-.source-card { margin: 6px 0 0; padding-left: 8px; border-left: 2px solid #cfd4da; }
-.source-card strong, .source-card small, .source-card a { display: block; }
-.retry { margin-top: 6px; }
-.composer {
+.stamp-face > .denom, .stamp-face > .map-body { border-inline: 2px solid var(--postal); }
+.denom {
   display: flex;
-  gap: 8px;
-  padding: 12px 16px;
-  border-top: 1px solid #e3e6ea;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px 4px;
+  border-top: 2px solid var(--postal);
+  color: var(--postal);
+}
+.denom h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.denom-value { font-size: 15px; font-weight: 600; margin-left: auto; }
+.map-toggle { display: none; }
+.map-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 14px;
+  border-bottom: 2px solid var(--postal);
+}
+.map-frame { flex: 1; min-height: 0; position: relative; }
+.vn-map { width: 100%; height: 100%; display: block; overflow: visible; }
+.vn-map .province {
+  stroke: var(--paper-face);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+}
+.vn-map .ink-0 { fill: var(--ink-sage); }
+.vn-map .ink-1 { fill: var(--ink-ochre); }
+.vn-map .ink-2 { fill: var(--ink-slate); }
+.vn-map .ink-3 { fill: var(--ink-brick); }
+.vn-map .province:hover, .vn-map .province.hover { fill: var(--postal); }
+.vn-map .province.mentioned { fill: var(--postal); opacity: 0.78; }
+.vn-map .province.focus { fill: var(--postal); opacity: 1; }
+.vn-map .focus-ring { fill: none; stroke: var(--cinnabar); stroke-width: 2.4; pointer-events: none; }
+.vn-map .islet { fill: var(--postal); }
+.vn-map .sea-label { fill: var(--postal); font: 600 15px var(--font); letter-spacing: 0.04em; }
+.vn-map .sea-label.big { font-size: 13px; font-weight: 400; letter-spacing: 0.32em; fill: #4d6b87; }
+.mini-map { display: none; }
+.map-hint { margin: 6px 0 10px; min-height: 1.55em; font-size: 14px; color: var(--ink-2); }
+.map-hint strong { color: var(--postal); font-weight: 600; }
+.province-form label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 4px; }
+.province-row { display: flex; gap: 8px; }
+.province-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  background: #fffdf7;
+}
+.ghost-button {
+  border: 1.5px solid var(--postal);
+  background: transparent;
+  color: var(--postal);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.ghost-button:hover:not(:disabled) { background: var(--postal-soft); }
+.ghost-button:disabled { border-color: var(--rule); color: var(--muted); }
+.credit { margin: 0; padding: 0 6px; font-size: 12px; color: var(--muted); }
+
+/* Conversation. */
+.talk { min-height: 0; display: flex; flex-direction: column; max-width: 820px; width: 100%; }
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 6px 20px 2px;
+}
+.message { max-width: min(88%, 680px); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.user {
+  align-self: flex-end;
+  padding: 10px 16px;
+  background: var(--postal);
+  color: var(--paper-face);
+  border-radius: 14px 14px 3px 14px;
+}
+.message.assistant {
+  align-self: flex-start;
+  padding: 14px 18px;
+  background: #fffdf7;
+  border: 1px solid var(--rule);
+  border-radius: 3px 14px 14px 14px;
+  box-shadow: 0 2px 6px rgba(28, 26, 23, 0.05);
+}
+.message.greeting { background: transparent; border-color: transparent; box-shadow: none; padding: 4px 2px; font-size: 16px; color: var(--ink-2); }
+.answer-text { font-size: 15.5px; }
+.place { color: var(--postal); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ink-ochre); text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.place.former { color: var(--ink-2); font-weight: 400; text-decoration: line-through; text-decoration-color: var(--ochre-text); text-decoration-thickness: 1.5px; }
+.place.current { background: var(--ink-ochre); text-decoration: none; padding: 0 3px; border-radius: 2px; }
+.error-text { color: var(--ink); }
+.error-text::before { content: "Chưa gửi được · "; font-weight: 600; color: var(--ochre-text); }
+
+/* The postmark: the one place, with the verified label, where cinnabar appears. */
+.message.assistant { position: relative; }
+.message.postmarked { padding-right: 72px; margin-top: 18px; }
+/* Struck across the card's corner, like a cancellation across envelope and stamp. */
+.postmark {
+  position: absolute;
+  top: -14px;
+  right: -30px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  color: var(--cinnabar);
+  transform: rotate(-11deg);
+  opacity: 0.94;
+}
+.postmark text { fill: currentColor; font-family: var(--font); }
+.postmark.fresh { animation: stamp-press 0.55s var(--ease-out) both; }
+@keyframes stamp-press {
+  0% { transform: translateY(-10px) scale(1.35) rotate(-2deg); opacity: 0; }
+  60% { opacity: 0.94; }
+  100% { transform: rotate(-11deg); opacity: 0.94; }
+}
+
+.meta {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: normal;
+}
+.answer-status { font-weight: 600; color: var(--postal); }
+.answer-status.verified { color: var(--cinnabar); }
+.answer-status.partial, .answer-status.abstained, .answer-status.needs_clarification { color: var(--ochre-text); }
+.link-button { margin-left: auto; border: 0; background: none; padding: 2px 0; font-size: 12.5px; font-weight: 600; color: var(--postal); }
+.link-button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+.sources { margin-top: 8px; font-size: 13px; white-space: normal; }
+.sources summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
+.sources summary:hover { color: var(--postal); }
+.source-card { margin: 8px 0 0; padding: 6px 0 6px 12px; border-left: 1px solid var(--rule); }
+.source-card small { display: block; color: var(--muted); }
+.source-card strong { display: block; font-weight: 600; }
+.source-card a, .source-card span { display: block; overflow-wrap: anywhere; }
+.retry { margin-top: 10px; }
+
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 2px; }
+.chip {
+  border: 1.5px solid var(--postal);
+  background: transparent;
+  color: var(--postal);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  transition: background 0.2s var(--ease-out);
+}
+.chip:hover { background: var(--postal-soft); }
+
+#pending { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
+.typing { display: inline-flex; gap: 4px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--postal); opacity: 0.25; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: 0.2s; }
+.typing i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 40% { opacity: 1; } }
+
+.composer {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 12px;
 }
 textarea {
   flex: 1;
   resize: none;
-  font: inherit;
-  padding: 8px 12px;
-  border: 1px solid #cfd4da;
-  border-radius: 8px;
   max-height: 160px;
+  padding: 12px 14px;
+  border: 2px solid var(--postal);
+  border-radius: 10px;
+  background: #fffdf7;
+  line-height: 1.45;
+  caret-color: var(--postal);
 }
-#send { background: #2563eb; color: #fff; border-color: #2563eb; }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+textarea::placeholder { color: var(--muted); }
+textarea:focus-visible { outline: 3px solid var(--postal-soft); outline-offset: 0; }
+#send {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--postal);
+  color: var(--paper-face);
+  font-weight: 600;
+  transition: background 0.2s var(--ease-out);
 }
-.suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border-radius: 999px; font-size: 13px; padding: 6px 12px; background: #f8fafc; }
-.chip:hover { border-color: #2563eb; color: #2563eb; }
-.link-button { border: 0; background: none; padding: 0 0 0 8px; font-size: 12px; color: #2563eb; }
-.typing { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: middle; }
-.typing i { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; animation: blink 1.2s infinite; }
-.typing i:nth-child(2) { animation-delay: 0.2s; }
-.typing i:nth-child(3) { animation-delay: 0.4s; }
-.pending-label { color: #6b7280; }
-@keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }
+#send svg { width: 18px; height: 18px; }
+#send:hover:not(:disabled) { background: var(--postal-deep); }
+#send:disabled { background: #a9b8c6; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Narrow screens: the stamp folds into a strip above the chat and opens on demand. */
+@media (max-width: 820px) {
+  .bar { height: 56px; gap: 12px; padding: 0 14px; }
+  .brand-name { font-size: 20px; }
+  .brand-line { display: none; }
+  .status { margin-left: auto; font-size: 12px; }
+  .bar-button { padding: 6px 10px; font-size: 13px; }
+  .desk { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 12px; }
+  .stamp { flex: none; }
+  .stamp-face { padding: 10px; }
+  .denom { padding: 8px 12px; border-bottom: 2px solid var(--postal); align-items: center; }
+  .denom h2 { font-size: 18px; white-space: nowrap; }
+  .denom-value { display: none; }
+  .map-toggle { margin-left: auto; white-space: nowrap; }
+  .map-toggle {
+    display: inline-block;
+    border: 1.5px solid var(--postal);
+    background: transparent;
+    color: var(--postal);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .map-body { display: none; padding-top: 6px; border-top: 0; }
+  .mini-map { display: block; flex: none; width: 62px; height: 64px; margin: -4px 0; pointer-events: none; }
+  .mini-map text, .mini-map .focus-ring { display: none; }
+  .mini-map .province { stroke-width: 0; fill: var(--postal); opacity: 1; }
+  .mini-map .islet { r: 13px; } /* viewBox units: ~1.3px at strip size, so both archipelagos still read */
+  .stamp.open { flex: 1; min-height: 0; }
+  .stamp.open .mini-map { display: none; }
+  .stamp.open .denom { border-bottom: 0; }
+  .stamp.open .map-body { display: flex; flex: 1; }
+  .credit { display: none; }
+  .stamp.open + .talk { display: none; }
+  .talk { flex: 1; }
+  .message { max-width: 94%; }
+  .postmark { width: 74px; height: 74px; top: -18px; right: -12px; }
+  .message.postmarked { padding-right: 52px; margin-top: 20px; }
+  .vn-map .sea-label { font-size: 22px; }
+  .vn-map .sea-label.big { font-size: 18px; }
+  #send span { display: none; }
+  #send { padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing i { animation: none; opacity: 0.6; }
+  .postmark.fresh { animation: none; }
+  * { transition: none !important; }
+}

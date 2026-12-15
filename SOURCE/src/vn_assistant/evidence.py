@@ -10,6 +10,26 @@ from .cross_check import SUPPORTED_FACT_FIELDS, render_fact_claim
 from .normalization import clean_text
 
 
+# Queries whose rows are all part of the answer, shown in full up to LIST_SHOWN rows.
+LIST_QUERIES = {"01_list_provinces", "02_wards_in_province", "04_merger_history", "05_heritage_in_province",
+                "06_entity_search", "07_kg_statistics", "10_tourism_in_province", "14_merged_from",
+                "15_district_conversion", "18_unmerged_provinces"}
+# Answers are shown in Vietnamese only; the package name stays in the citation's URL.
+_SOURCE_LABELS = {"vietnam-provinces": "Bảng chuyển đổi đơn vị hành chính năm 2025"}
+LIST_SHOWN = 15
+
+
+def list_size(rows: list) -> int:
+    """Rows the answer can list: the source repeats some places under separate ids, and those are shown once."""
+    return len({str(row.get("name") or row.get("wardName") or json.dumps(row, ensure_ascii=False, sort_keys=True)) for row in rows})
+_LIST_STOP = {"các", "những", "danh", "sách", "địa", "điểm", "du", "lịch", "tham", "quan", "tại", "ở", "trong", "thuộc", "của",
+              "có", "nào", "gì", "nổi", "tiếng", "đẹp", "nhất", "tỉnh", "thành", "phố", "tp", "kể", "tên", "liệt", "kê", "hãy", "cho", "biết"}
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"\w+", clean_text(str(text)).casefold()))
+
+
 def _source_url(value: Any) -> str:
     if not isinstance(value, str):
         return ""
@@ -41,6 +61,10 @@ def _fact_fields(facts: dict[str, Any], question: str) -> list[str]:
             fields.append(field)
         if len(fields) >= 5:
             break
+    address = str(facts.get("address", "")).split(" — ")[0].strip().casefold()
+    if address and address in str(facts.get("provinceName", "")).casefold():
+        # "Quảng Ninh — địa danh theo trang nguồn" only repeats the province already named.
+        fields = [field for field in fields if field != "address"]
     return fields
 
 
@@ -61,7 +85,19 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
     rag_rows = processed.get("rag_results", [])
     kg_plan = processed.get("plan", {}).get("kg") or {}
     anchor = clean_text(kg_plan.get("params", {}).get("keyword", "")).casefold() if kg_plan.get("query") == "08_entity_facts" and not kg_rows else ""
-    kg_limit = max(1, max_evidence // 2) if rag_rows else max_evidence
+    listing = kg_plan.get("query") in LIST_QUERIES
+    if listing:
+        # "Các chùa ở Ninh Bình" lists places named "Chùa …" first, then rows the text search ranked high; the rest keep the KG order.
+        place = str(kg_plan.get("params", {}).get("province", ""))
+        wanted = _words(question) - _words(place) - _LIST_STOP
+        rank: dict[str, int] = {}
+        for index, row in enumerate(rag_rows):
+            rank.setdefault(row.get("doc_id"), index)
+        kg_rows = sorted(kg_rows, key=lambda row: (
+            -len(wanted & _words(row.get("name") or row.get("wardName") or "")),
+            min((rank[doc] for doc in row.get("source_record_ids", []) if doc in rank), default=len(rag_rows))))
+    # The province catalogue is short and asked for whole ("Liệt kê 34 tỉnh thành").
+    kg_limit = (len(kg_rows) if kg_plan.get("query") == "01_list_provinces" else LIST_SHOWN) if listing else max(1, max_evidence // 2) if rag_rows else max_evidence
     records: list[dict[str, Any]] = []
     seen = set()
     for row in kg_rows:
@@ -70,14 +106,23 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             continue
         seen.add(fingerprint)
         fields = _fact_fields(row, question)
+        if kg_plan.get("query") == "14_merged_from":
+            fields = [field for field in ("oldName", "transitionType") if row.get(field)]
+        elif kg_plan.get("query") == "15_district_conversion":
+            fields = [field for field in ("oldName", "newName", "newCode", "transitionType") if row.get(field)]
+        elif listing and "count" not in fields:
+            # The list's opening line already names the province and the kind of place; a count row needs its type.
+            fields = [field for field in fields if field not in {"type", "provinceName", "address", "snapshotDate"}] or fields
         if not fields:
             continue
-        evidence_id = f"E{len(records) + 1:02d}"
         text = render_fact_claim(row, fields)
+        if listing and any(record["text"] == text for record in records):
+            continue  # the source lists some places twice under separate ids ("Đồi Vọng Cảnh" in Huế)
+        evidence_id = f"E{len(records) + 1:02d}"
         records.append({
             "id": evidence_id, "kind": "kg", "text": text, "facts": dict(row),
-            "title": str(row.get("name", row.get("wardName", row.get("oldName", "Kết quả SPARQL")))),
-            "source": "; ".join(row.get("source_names", [])) or "Đồ thị tri thức cục bộ",
+            "title": str(row.get("name", row.get("wardName", row.get("oldName", "Phép đếm trên đồ thị tri thức" if "count" in row else "Kết quả tra cứu đồ thị tri thức")))),
+            "source": "; ".join(_SOURCE_LABELS.get(name, name) for name in row.get("source_names", [])) or "Đồ thị tri thức VieGo",
             "source_url": next((valid for value in row.get("source_urls", []) if (valid := _source_url(value))), ""), "source_record_ids": list(row.get("source_record_ids", [])),
             "source_verified": False,
             "allowed_claims": [{

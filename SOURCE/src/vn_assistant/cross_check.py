@@ -154,18 +154,32 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
     v = {field: _shown(field, facts[field]) for field in selected}
     sentences = []
     subject = v.get("name") or v.get("wardName")
+    if "newName" in v and "newCode" in v:
+        v["newName"] = f"{v['newName']} (mã {v.pop('newCode')})"
     if "oldName" in v and "newName" in v:
-        sentences.append(f"Sau sắp xếp, {v['oldName']} trở thành {v['newName']}")
+        # The transition kind is said in the sentence itself, not as a separate "Hình thức chuyển đổi" label.
+        if v.pop("transitionType", "") == "chuyển một phần địa bàn":
+            sentences.append(f"{v['oldName']} chuyển một phần địa bàn về {v['newName']}")
+        elif v["newName"].split(" (mã ")[0] == v["oldName"]:
+            sentences.append(f"Sau sắp xếp, {v['oldName']} vẫn giữ tên{v['newName'][len(v['oldName']):]}")
+        else:
+            sentences.append(f"Sau sắp xếp, {v['oldName']} trở thành {v['newName']}")
+    elif "oldName" in v and "transitionType" in v:
+        # One line of "X được hình thành từ …": the old unit, and whether only part of it moved.
+        partial = v.pop("transitionType") == "chuyển một phần địa bàn"
+        sentences.append(v["oldName"] + (" (chuyển một phần địa bàn)" if partial else ""))
     elif "oldName" in v or "newName" in v:
         label = "Tên trước sắp xếp" if "oldName" in v else "Tên sau sắp xếp"
         sentences.append(f"{label}: {v.get('oldName') or v.get('newName')}")
     if "name" in v and "wardName" in v and v["wardName"] != v["name"]:
         sentences.append(f"Xã/phường: {v['wardName']}")
-    count_template = "Có {} kết quả trong thống kê của đồ thị tri thức"
+    count_template = "Có {} kết quả trong dữ liệu"
     if "count" in v and not subject and "type" in v:
         # Statistics row: "Có 34 tỉnh/thành phố ..." reads better than a subject-less type sentence.
+        # Class types ("Ward") need "trong dữ liệu"; the count queries' own labels already say what was counted.
+        is_class = str(facts["type"]).rsplit("#", 1)[-1].rsplit("/", 1)[-1] in _CLASS_LABELS
         v["count"] = f"{v['count']} {v.pop('type')}"
-        count_template = "Có {} trong thống kê của đồ thị tri thức"
+        count_template = "Có {} trong dữ liệu" if is_class else "Có {}"
     parts = []
     if "type" in v:
         parts.append(f"là {v['type']}")
@@ -193,7 +207,7 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
         "sourceName": "Nguồn: {}",
         "sourceRecordId": "Mã bản ghi nguồn: {}",
     }
-    sentences += [templates[field].format(v[field]) for field in selected if field in templates]
+    sentences += [templates[field].format(v[field]) for field in selected if field in templates and field in v]  # some are folded into the merger sentence
     return " ".join(_sentence(item) for item in sentences)
 
 
@@ -223,7 +237,8 @@ def _date_value(value: str) -> str:
 
 
 class CrossChecker:
-    def __init__(self, max_claims: int = 30, max_claim_chars: int = 3000):
+    # 40 covers the whole 34-province catalogue while still bounding what one answer may assert.
+    def __init__(self, max_claims: int = 40, max_claim_chars: int = 3000):
         if max_claims < 1 or max_claim_chars < 1:
             raise ValueError("Giới hạn kiểm tra phải dương")
         self.max_claims = max_claims

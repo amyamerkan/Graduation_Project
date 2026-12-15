@@ -1,0 +1,6 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+SELECT ?type (COUNT(DISTINCT ?unit) AS ?count) WHERE {
+  ?unit a vn:HistoricalProvince .
+  BIND("tỉnh/thành phố trên cả nước trước sắp xếp năm 2025" AS ?type)
+}
+GROUP BY ?type

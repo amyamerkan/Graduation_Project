@@ -84,7 +84,7 @@ def test_answer_selects_server_claim_requeries_and_renders_internal_provenance()
     assert result["status"] == "answered"
     assert "Phường A" in result["answer"] and "00070" in result["answer"]
     assert "[1]" in result["answer"] and "Nguồn minh chứng" in result["answer"]
-    assert "bản ghi KG nội bộ; Bộ dữ liệu địa giới (1 bản ghi nguồn)" in result["answer"]
+    assert "dữ liệu tra cứu; Bộ dữ liệu địa giới (1 bản ghi nguồn)" in result["answer"]
     assert result["citations"][0]["source_url"] is None
     assert result["claims"][0]["verification"] == "exact_kg_fact_match"
     assert result["cross_check"]["supported_count"] == 1
@@ -209,11 +209,20 @@ def test_only_supported_claims_and_their_sources_are_returned():
     assert "Phường B" not in result["answer"]
 
 
-def test_limited_list_is_marked_partial():
+def test_short_list_is_shown_in_full_without_the_model():
     rows = [fact(), fact(name="Phường B", code="00071", uri="urn:unit:b")]
+    processor = FakeProcessor(processed(kg=rows, query="02_wards_in_province"))
+    result = AnswerService(processor, FakeGenerator('{"claim_ids":["E01-C01"]}')).answer("question")
+    assert result["status"] == "answered" and result["generation_mode"] == "structured_kg"
+    assert "có 2 phường/xã" in result["answer"] and "Phường B" in result["answer"]
+
+
+def test_limited_list_is_marked_partial():
+    rows = [fact(name=f"Phường {n:02d}", code=f"{n:05d}", uri=f"urn:unit:{n}") for n in range(20)]
     processor = FakeProcessor(processed(kg=rows, query="02_wards_in_province"))
     result = AnswerService(processor, FakeGenerator()).answer("question")
     assert result["status"] == "partial"
+    assert "có 20 phường/xã" in result["answer"] and "dưới đây là 15 kết quả đầu tiên" in result["answer"]
     assert any("danh sách đầy đủ" in warning for warning in result["warnings"])
 
 
@@ -231,6 +240,17 @@ def test_rag_answers_keep_exact_excerpt_and_only_selected_url():
     assert "unused" not in result["answer"]
     assert len(result["citations"]) == 1
     assert processor.kg_service.calls == []
+
+
+def test_passages_of_one_page_share_a_citation_that_lists_them_all():
+    rows = [rag("Tháp Rùa nằm giữa hồ và là điểm nhấn của khu vực."),
+            rag("Cuối tuần quanh hồ có phố đi bộ cho du khách.", doc_id="document-a2")]
+    processor = FakeProcessor(processed(rag=rows, query=None))
+    result = AnswerService(processor, FakeGenerator('{"claim_ids":["E01-C01","E02-C01"]}')).answer("question")
+    assert result["status"] == "answered"
+    assert len(result["citations"]) == 1 and result["answer"].count("[1]") == 3  # two claims + the source line
+    claimed = {e for claim in result["claims"] for e in claim["evidence_ids"]}
+    assert set(result["citations"][0]["evidence_ids"]) == claimed == {"E01", "E02"}
 
 
 def test_low_score_rag_abstains_before_llm():
@@ -364,10 +384,18 @@ def test_missing_requested_location_or_validity_is_explicit_partial(question, fi
     assert "chưa xác nhận được" in result["answer"]
 
 
-def test_statistics_requires_selected_count_claim_even_when_count_exists_in_kg():
+def test_statistics_are_answered_from_the_kg_count_without_the_model():
     data = processed(kg=[{"type": "https://w3id.org/vn-assistant/ontology#Province", "count": "34"}], rag=[rag()], query="07_kg_statistics")
     data["question"] = "Thống kê các loại thực thể trong KG"
     data["plan"]["kg"]["params"] = {}
+    result = AnswerService(FakeProcessor(data), FakeGenerator('{"claim_ids":["E02-C01"]}')).answer("question")
+    assert result["status"] == "answered"
+    assert result["answer"].startswith("Có 34 tỉnh/thành phố trong dữ liệu.")
+
+
+def test_count_question_requires_selected_count_claim_even_when_count_exists_in_kg():
+    data = processed(kg=[{"type": "https://w3id.org/vn-assistant/ontology#Province", "count": "34"}], rag=[rag()], query="08_entity_facts")
+    data["question"] = "Có bao nhiêu tỉnh?"
     result = AnswerService(FakeProcessor(data), FakeGenerator('{"claim_ids":["E02-C01"]}')).answer("question")
     assert result["status"] == "abstained"
     assert result["cross_check"]["reason"] == "missing_requested_fact(count)"
@@ -392,3 +420,74 @@ def test_passages_from_one_page_share_a_citation_number():
     result = AnswerService(FakeProcessor(processed(rag=rag, query=None)), FakeGenerator('{"claim_ids":["E01-C01","E02-C01"]}')).answer("q")
     assert result["status"] == "answered" and len(result["citations"]) == 1
     assert result["answer"].count("[1]") == 3 and "[2]" not in result["answer"]  # two claims + source list
+
+
+def test_asking_for_a_code_is_not_a_count_question():
+    from vn_assistant.generation import _asks_count
+    assert _asks_count("Hà Nội có bao nhiêu phường?") and _asks_count("Số lượng xã của Huế?")
+    assert not _asks_count("Đặc khu Trường Sa có mã bao nhiêu?") and not _asks_count("Phường Ba Đình mã số bao nhiêu?")
+
+
+def test_merger_and_place_sentences_read_naturally():
+    from vn_assistant.cross_check import render_fact_claim
+    from vn_assistant.evidence import _fact_fields
+    merger = {"oldName": "Phường Hàng Trống", "newName": "Phường Hoàn Kiếm", "newCode": "00070", "transitionType": "chuyển một phần địa bàn"}
+    assert render_fact_claim(merger) == "Phường Hàng Trống chuyển một phần địa bàn về Phường Hoàn Kiếm (mã 00070)."
+    place = {"name": "Vịnh Hạ Long", "provinceName": "Thành phố Quảng Ninh", "address": "Quảng Ninh — địa danh theo trang nguồn"}
+    assert "address" not in _fact_fields(place, "Vịnh Hạ Long nằm ở đâu?")
+
+
+def test_list_puts_places_named_in_the_question_first():
+    from vn_assistant.evidence import build_evidence
+    rows = [{"name": name, "type": "https://w3id.org/vn-assistant/ontology#TourismPlace"} for name in ("Động Thiên Hà", "Chùa Bái Đính", "Tam Cốc")]
+    data = {"question": "Các chùa nổi tiếng ở Ninh Bình?", "kg_results": rows, "rag_results": [],
+            "plan": {"kg": {"query": "10_tourism_in_province", "params": {"province": "Ninh Bình"}}}}
+    assert [entry["facts"]["name"] for entry in build_evidence(data)] == ["Chùa Bái Đính", "Động Thiên Hà", "Tam Cốc"]
+
+
+def test_merged_from_answer_lists_the_old_units():
+    rows = [{"oldUnit": f"urn:old:{n}", "oldName": old, "newUnit": "urn:new", "newName": "Tỉnh Ninh Bình", "transitionType": "liên kết chuyển đổi sau sắp xếp"}
+            for n, old in enumerate(("Tỉnh Hà Nam", "Tỉnh Nam Định", "Tỉnh Ninh Bình"))]
+    data = processed(kg=rows, query="14_merged_from")
+    data["plan"]["kg"]["params"] = {"new_name": "Ninh Bình", "old_level": "province"}
+    result = AnswerService(FakeProcessor(data), FakeGenerator()).answer("question")
+    assert result["status"] == "answered"
+    assert result["answer"].startswith("Tỉnh Ninh Bình được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hà Nam. [1]")
+
+
+def test_merged_from_question_naming_a_province_is_not_missing_a_province_fact():
+    rows = [{"oldUnit": "urn:old:1", "oldName": "Tỉnh Hà Giang", "newUnit": "urn:new", "newName": "Tỉnh Tuyên Quang", "transitionType": "liên kết chuyển đổi sau sắp xếp"},
+            {"oldUnit": "urn:old:2", "oldName": "Tỉnh Tuyên Quang", "newUnit": "urn:new", "newName": "Tỉnh Tuyên Quang", "transitionType": "liên kết chuyển đổi sau sắp xếp"}]
+    data = processed(kg=rows, query="14_merged_from")
+    data["question"] = "Tỉnh Tuyên Quang được sáp nhập từ những tỉnh nào?"
+    data["plan"]["kg"]["params"] = {"new_name": "Tỉnh Tuyên Quang", "old_level": "province"}
+    result = AnswerService(FakeProcessor(data), FakeGenerator()).answer("question")
+    assert result["status"] == "answered" and result["answer"].startswith("Tỉnh Tuyên Quang được hình thành từ 2 đơn vị")
+
+
+def test_code_question_ending_in_bao_nhieu_is_not_a_count():
+    from vn_assistant.generation import _asks_count
+    assert not _asks_count("Mã tỉnh của Đà Nẵng là bao nhiêu?")
+    assert _asks_count("Hà Nội có bao nhiêu phường?")
+
+
+def test_refusal_names_the_topic_the_data_lacks():
+    from vn_assistant.generation import _missing_topic
+    assert _missing_topic("Dân số Thành phố Hồ Chí Minh là bao nhiêu?") == "dân số"
+    assert _missing_topic("Giá vé tham quan Tràng An bao nhiêu?") == "giá vé, chi phí"
+    assert _missing_topic("Phường Long Biên thuộc tỉnh nào?") is None
+
+
+def test_district_conversion_intro_names_the_new_units():
+    from vn_assistant.generation import _list_intro
+    rows = [{"oldName": "Phường Bến Nghé", "newName": "Phường Sài Gòn"}, {"oldName": "Phường Đa Kao", "newName": "Phường Tân Định"}]
+    intro = _list_intro({"query": "15_district_conversion", "params": {"district": "Quận 1"}}, rows, 2)
+    assert intro.startswith("Quận 1 không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Quận 1 nay thuộc 2 đơn vị: Phường Sài Gòn, Phường Tân Định.")
+
+
+def test_list_drops_places_the_source_repeats_under_another_id():
+    from vn_assistant.evidence import build_evidence
+    rows = [{"place": f"urn:p:{n}", "name": "Đồi Vọng Cảnh", "type": "https://w3id.org/vn-assistant/ontology#TourismPlace"} for n in (1, 2)]
+    evidence = build_evidence({"question": "Gợi ý địa điểm du lịch ở Huế", "plan": {"kg": {"query": "10_tourism_in_province", "params": {"province": "Huế"}}},
+                               "kg_results": rows, "rag_results": []})
+    assert len(evidence) == 1

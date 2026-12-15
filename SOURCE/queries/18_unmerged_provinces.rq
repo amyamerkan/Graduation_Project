@@ -1,0 +1,10 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+SELECT ?unit ?name ?code WHERE {
+  ?unit a vn:Province ; vn:name ?name .
+  VALUES ?transition { vn:mergedInto vn:reorganizedInto vn:partlyMergedInto }
+  ?old ?transition ?unit ; a vn:HistoricalProvince .
+  OPTIONAL { ?unit vn:code ?code }
+}
+GROUP BY ?unit ?name ?code
+HAVING (COUNT(DISTINCT ?old) = 1)
+ORDER BY ?name

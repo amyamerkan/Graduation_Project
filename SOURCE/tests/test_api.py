@@ -56,6 +56,35 @@ def test_answer_endpoint_preserves_answer_and_citations(client):
     assert response.json()["cross_check"] == {"passed": True}
 
 
+
+def test_repeated_question_is_answered_from_cache(client):
+    service = FakeAnswerService()
+    api.app.dependency_overrides[api.get_answer_service] = lambda: service
+    first = client.post("/v1/chat", json={"question": "Mỹ Sơn ở đâu?"}).json()
+    second = client.post("/v1/chat", json={"question": "Mỹ Sơn ở đâu?"}).json()
+    client.post("/v1/answer", json={"question": "Mỹ Sơn ở đâu?", "top_k": 3})
+    assert service.calls == [("Mỹ Sơn ở đâu?", 5), ("Mỹ Sơn ở đâu?", 3)]
+    assert "cached" not in first and second["cached"] is True
+    assert second["citations"] == first["citations"]
+
+
+def test_failed_answer_is_not_cached(client):
+    service = FakeAnswerService(LLMError("busy"))
+    api.app.dependency_overrides[api.get_answer_service] = lambda: service
+    assert client.post("/v1/answer", json={"question": "Mỹ Sơn ở đâu?"}).status_code == 503
+    service.error = None
+    assert client.post("/v1/answer", json={"question": "Mỹ Sơn ở đâu?"}).status_code == 200
+    assert len(service.calls) == 2
+
+
+def test_transient_kg_abstain_is_not_cached(client):
+    service = FakeAnswerService()
+    service.answer = lambda question, top_k=5: service.calls.append(question) or {"status": "abstained", "warnings": ["kg_refresh_failed:OSError"]}
+    api.app.dependency_overrides[api.get_answer_service] = lambda: service
+    for _ in range(2):
+        assert client.post("/v1/answer", json={"question": "Mỹ Sơn ở đâu?"}).json().get("cached") is None
+    assert len(service.calls) == 2
+
 @pytest.mark.parametrize("error,status_code", [
     (LLMUnavailableError("model unavailable"), 503),
     (LLMError("generation failed"), 503),
@@ -216,15 +245,51 @@ def test_cli_answer_and_warmup_use_shared_factories(monkeypatch, capsys):
 
 
 def test_cli_serve_default_port_is_8001(monkeypatch):
+    import threading
     import uvicorn
 
-    calls = []
+    calls, warmed = [], threading.Event()
     monkeypatch.setattr(uvicorn, "run", lambda *args, **kwargs: calls.append((args, kwargs)))
+    monkeypatch.setattr("vn_assistant.api.get_generator", lambda: "generator")
+    monkeypatch.setattr("vn_assistant.api.system_warmup", lambda generator: warmed.set() or {})
+    monkeypatch.setattr(cli, "_port_owner", lambda host, port: None)
     monkeypatch.setattr("sys.argv", ["vn-assistant", "serve"])
 
     cli.main()
 
     assert calls[0][1]["port"] == 8001
+    assert warmed.wait(5), "serve must load the models at startup"
+
+
+def test_cli_serve_does_not_start_twice_on_a_busy_port(monkeypatch, capsys):
+    import pytest
+    import uvicorn
+
+    calls = []
+    monkeypatch.setattr(uvicorn, "run", lambda *args, **kwargs: calls.append(args))
+    monkeypatch.setattr("vn_assistant.api.system_warmup", lambda generator: calls.append("warmup"))
+    monkeypatch.setattr("sys.argv", ["vn-assistant", "serve"])
+
+    monkeypatch.setattr(cli, "_port_owner", lambda host, port: "tri-viet")
+    cli.main()
+    assert "đã chạy sẵn" in capsys.readouterr().out
+
+    monkeypatch.setattr(cli, "_port_owner", lambda host, port: "other")
+    with pytest.raises(SystemExit):
+        cli.main()
+    assert "chương trình khác" in capsys.readouterr().out
+    assert calls == []
+
+
+def test_port_owner_detects_free_and_foreign_ports():
+    import socket
+
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        port = server.getsockname()[1]
+        assert cli._port_owner("127.0.0.1", port) is None
+        server.listen()
+        assert cli._port_owner("127.0.0.1", port) == "other"
 
 
 def test_cli_query_uses_lazy_shared_processor(monkeypatch, capsys):

@@ -15,7 +15,7 @@ def test_router_selects_province_wards_and_never_uses_year_as_code(tmp_path):
     router = QuestionRouter(tmp_path / 'missing')
     q = 'Danh sách các phường thuộc Thành phố Hà Nội'
     plan = extract_query_plan(q, router.classify(q))
-    assert plan['kg'] == {'query': '02_wards_in_province', 'params': {'province': 'Hà Nội'}}
+    assert plan['kg'] == {'query': '02_wards_in_province', 'params': {'province': 'Hà Nội', 'kind': 'phường ', 'label': 'phường'}}
     q = 'Di sản được công nhận năm nào trong năm 1999?'
     plan = extract_query_plan(q, router.classify(q))
     assert plan['kg'] is None and plan['rag'] is not None

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from collections import OrderedDict
+import copy
 from pathlib import Path
 import threading
+import weakref
 from typing import Any
 from time import perf_counter
 
@@ -32,6 +35,11 @@ app = FastAPI(
 
 _runtime_state = {"router_ready": False, "kg_ready": False, "faiss_ready": False}
 _warmup_lock = threading.Lock()
+_answer_cache_lock = threading.Lock()
+_answer_caches: "weakref.WeakKeyDictionary[Any, OrderedDict]" = weakref.WeakKeyDictionary()
+ANSWER_CACHE_SIZE = 256
+# A KG that could not re-confirm evidence may succeed on retry, so that abstain must not stick.
+_TRANSIENT_ABSTAINS = ("kg_refresh_failed", "kg_service_unavailable", "kg_snapshot_membership_changed", "invalid_refreshed_kg_rows")
 _static_dir = Path(__file__).parent / "static"
 app.mount("/assets", StaticFiles(directory=_static_dir, check_dir=False), name="assets")
 
@@ -141,6 +149,30 @@ def get_answer_service():
         raise HTTPException(status_code=503, detail=f"Cấu hình trả lời không hợp lệ: {exc}") from exc
 
 
+def cached_answer(service, question: str, top_k: int) -> dict[str, Any]:
+    """Greedy decoding over a fixed dataset gives the same answer to the same question, so repeats skip the slow CPU generation."""
+    started = perf_counter()
+    key = (question, top_k)
+    with _answer_cache_lock:
+        cache = _answer_caches.setdefault(service, OrderedDict())
+        hit = cache.get(key)
+        if hit is not None:
+            cache.move_to_end(key)
+    if hit is None:
+        result = service.answer(question, top_k=top_k)  # errors raise and are never cached
+        if any(str(w).startswith(_TRANSIENT_ABSTAINS) for w in result.get("warnings", [])):
+            return result
+        with _answer_cache_lock:
+            cache[key] = copy.deepcopy(result)
+            if len(cache) > ANSWER_CACHE_SIZE:
+                cache.popitem(last=False)
+        return result
+    result = copy.deepcopy(hit)
+    result["cached"] = True
+    result["timings_ms"] = {**result.get("timings_ms", {}), "total": round((perf_counter() - started) * 1000, 3)}
+    return result
+
+
 def warmup_generator(generator) -> dict[str, Any]:
     load = getattr(generator, "load", None)
     probe = getattr(generator, "probe", None)
@@ -200,7 +232,7 @@ def query(request: QuestionRequest, processor=Depends(get_processor)) -> dict[st
 @app.post("/v1/answer")
 def answer(request: QuestionRequest, service=Depends(get_answer_service)) -> dict[str, Any]:
     try:
-        return service.answer(request.question, top_k=request.top_k)
+        return cached_answer(service, request.question, request.top_k)
     except LLMContextError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except LLMError as exc:
@@ -228,7 +260,7 @@ def chat(request: ChatRequest, service=Depends(get_answer_service)) -> dict[str,
                 "cross_check": {"status": "insufficient_evidence", "supported_count": 0}, "timings_ms": {"total": 0},
                 "context_resolution": resolution}
     try:
-        result = service.answer(resolution["question"], top_k=request.top_k)
+        result = cached_answer(service, resolution["question"], request.top_k)
         result["original_question"] = request.question
         result["context_resolution"] = resolution
         result["retrieval_mode"] = _runtime_state.get("retrieval_mode") or ("full_faiss" if SETTINGS.faiss_index_path.exists() else "lexical_candidates_faiss")

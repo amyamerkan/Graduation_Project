@@ -3,7 +3,7 @@
   "production_ready": true,
   "embedding": {
     "model_name": "intfloat/multilingual-e5-base",
-    "device": "mps",
+    "device": "cpu",
     "batch_size": 32,
     "query_prefix": "query: ",
     "passage_prefix": "passage: ",
@@ -11,23 +11,23 @@
   },
   "metric": "cosine_via_normalized_inner_product",
   "documents": 31949,
-  "vectors": 33169,
+  "vectors": 33177,
   "dimension": 768,
   "chunks_by_domain": {
     "administration": 31496,
-    "tourism": 1673
+    "tourism": 1681
   },
   "chunk_size": 900,
   "overlap": 150,
-  "reused_vectors": 32907,
-  "encoded_vectors": 262,
+  "reused_vectors": 33168,
+  "encoded_vectors": 9,
   "build_signature": {
-    "dataset": "/Users/amyas/HK1 26-27/DATN/artifacts/domain_refresh_2026-10-24/release/data/rag_dataset_final.jsonl",
-    "dataset_sha256": "a41a6545e0b960d780ece8494dbd3ec9ca81ceff08dedf4e9933b73253f3f568",
-    "seed_config_sha256": "cebadd2c4a8ca3c53a5030c57a69b14123ad8b9a63819306a44edd38152715e8",
+    "dataset": "D:\\Graduation_Project\\data\\rag_dataset_final.jsonl",
+    "dataset_sha256": "f55d4c9d2a9dcf036baff8d88bb3b9bb13a190cb15295a4e68c85a1cc72ddc81",
+    "seed_config_sha256": "dbc5b017eb08d8c8b6ec389def6e25445903794c564611ed7f64f984247862e1",
     "embedding": {
       "model_name": "intfloat/multilingual-e5-base",
-      "device": "mps",
+      "device": "cpu",
       "batch_size": 32,
       "query_prefix": "query: ",
       "passage_prefix": "passage: ",

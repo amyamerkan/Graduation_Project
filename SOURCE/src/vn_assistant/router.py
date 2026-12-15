@@ -21,6 +21,12 @@ from .administrative_codes import (recognize_administrative_code, clarification_
 
 
 _TEMPORAL_LITERAL = r"\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{4}|(?:năm|giai đoạn)\s+\d{4}(?:\s*[-–]\s*\d{4})?)\b"
+# "Now" names the latest catalogue, which every name/code KG query already restricts to; it is not an open time constraint.
+_COUNTRY = {"viet nam", "nuoc viet nam", "nuoc ta", "ca nuoc", "dat nuoc", "toan quoc"}
+_PREFIX_WORDS = re.compile(r"^(?:huyện|thành phố|đảo)\s+", re.I)
+_PRESENT_TIME = re.compile(r"\b(?:hiện nay|hiện tại|bây giờ|(?<!mấy )giờ(?! (?:mở|đóng)))\b", re.I)
+# The archipelagos exist in the data only as administrative units (đặc khu); no tourism page describes them.
+_ARCHIPELAGO = re.compile(r"\b(?:Hoàng Sa|Trường Sa)\b", re.I)
 _RELATIVE_TIME_TERMS = ("hôm qua", "hôm nay", "ngày mai", "tuần trước", "tuần sau", "tháng trước", "tháng sau", "năm trước", "năm sau", "năm ngoái", "gần đây", "mới đây", "hiện nay", "hiện tại", "bây giờ")
 
 
@@ -126,7 +132,8 @@ class QuestionRouter:
         lowered = question.casefold()
         names = [name for name in artifact.get("tourism_entities", []) if name.casefold() in lowered]
         for alias, destinations in artifact.get("tourism_aliases", {}).items():
-            if alias.casefold() in lowered:
+            # "Vịnh Hạ Long" named in full must not pull in every other place whose name contains "Hạ Long".
+            if alias.casefold() in lowered and not any(alias.casefold() in name.casefold() for name in names):
                 names.extend(destinations)
         return sorted(set(names))
 
@@ -149,14 +156,18 @@ class QuestionRouter:
             supported = set(self.artifact.get("supported_domains", ("law", "administration", "heritage", "tourism")))
             if rule_domain not in supported:
                 rule_domain = "tourism" if rule_domain == "heritage" and "tourism" in supported else "administration" if rule_domain == "law" and "administration" in supported else None
-            if "tourism" in supported and self.match_tourism_places(question) and not re.search(r"\b(?:phường|xã|mã|sáp nhập)\b", question, re.I):
+            if "tourism" in supported and self.match_tourism_places(question) and not re.search(r"\b(?:phường|xã|mã|sáp nhập|đặc khu)\b", question, re.I):
                 rule_domain = "tourism"
+            if _ARCHIPELAGO.search(question) and "administration" in supported:
+                rule_domain = "administration"
             if rule_route:
                 route, route_conf = rule_route, 0.70
             if rule_domain:
                 domain, domain_conf = rule_domain, 0.70
             return Classification(question, route, domain, route_conf, domain_conf, "tfidf_logistic_regression")
         route, domain = self._rules(question)
+        if _ARCHIPELAGO.search(question):
+            domain = "administration"
         return Classification(question, route or "rag", domain or "tourism", 0.55, 0.55, "rule_fallback")
 
     @staticmethod
@@ -165,7 +176,7 @@ class QuestionRouter:
         law = any(term in lowered for term in ("luật", "điều luật", "quy định", "pháp luật", "thẩm quyền"))
         heritage = any(term in lowered for term in ("di sản", "di tích", "bảo tàng", "unesco", "ca trù", "nhã nhạc", "mỹ sơn", "hội an", "cố đô huế"))
         tourism = any(term in lowered for term in ("du lịch", "tham quan", "điểm đến", "lịch trình", "mùa nào", "tháng mấy"))
-        administration = any(term in lowered for term in ("địa giới", "đơn vị hành chính", "danh mục hành chính", "sáp nhập", "sắp xếp", "phường", "xã", "tỉnh", "huyện", "quận", "mã hành chính", "cư trú", "tạm trú", "dịch vụ công", "thủ tục", "ủy ban nhân dân"))
+        administration = any(term in lowered for term in ("địa giới", "đơn vị hành chính", "danh mục hành chính", "sáp nhập", "sắp xếp", "đặc khu", "phường", "xã", "tỉnh", "huyện", "quận", "mã hành chính", "cư trú", "tạm trú", "dịch vụ công", "thủ tục", "ủy ban nhân dân"))
         administration = administration or bool(re.search(r"\bmã(?:\s+(?:số|hành chính))?\s*[:#]?\s*\d{2,6}\b", lowered))
         domain = "law" if law else "heritage" if heritage else "tourism" if tourism else "administration" if administration else None
         hard_fact = any(term in lowered for term in ("mã ", "thuộc", "nằm ở", "ở đâu", "địa chỉ", "năm nào", "bao nhiêu", "sáp nhập", "sắp xếp", "danh sách", "cơ quan nào", "loại di sản", "điều luật nào", "văn bản nào"))
@@ -184,7 +195,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     code = reference.code
     quoted = re.findall(r'["“](.*?)["”]', question)
     province = _extract_province(question)
-    constraints = _extract_constraints(question)
+    present = bool(_PRESENT_TIME.search(question))
+    constraints = _extract_constraints(_PRESENT_TIME.sub(" ", question) if present else question)
     warnings = list(constraints["unsupported"])
     temporal_plan = _dated_unit_plan(question, code)
     if temporal_plan and not constraints["spatial"]:
@@ -197,35 +209,112 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         return {"route": "kg", "kg": None, "rag": None, "intent": "logical", "constraints": constraints,
                 "warnings": warnings, "scope": "supported", "administrative_code": reference.to_dict(),
                 "clarification": clarification_for_code(reference)}
-    if (code or classification.route in {"kg", "hybrid"}) and not constraints["unsupported"]:
+    # "Hà Nội có những phường nào?" names the province before the verb, which _extract_province does not read.
+    subject = re.match(r"(?:(?:tỉnh|thành phố|tp\.?)\s+)?(.+?)\s+có\s+(?:tổng cộng\s+)?(?:bao nhiêu|mấy|những|các)\b",
+                       clean_text(_PRESENT_TIME.sub(" ", question)), flags=re.I)
+    subject = subject.group(1).strip() if subject else None
+    asks_list = re.search(r"\b(?:danh sách|các|những|nào|bao nhiêu|liệt kê|kể tên|gợi ý|có gì|địa điểm du lịch)\b", lowered)
+    # A province listing must come from the KG even when the classifier guessed "rag", or FAISS returns places from other provinces.
+    tourism_listing = classification.domain == "tourism" and bool(province) and bool(asks_list)
+    province_list = not code and not province and bool(re.search(
+        r"\b(?:danh sách|liệt kê|kể tên)\b.*\btỉnh|^(?:các|những|34)\s+tỉnh(?:\s+thành)?(?:\s+(?:hiện nay|hiện tại|của việt nam|ở việt nam|việt nam|trên cả nước))?\s*[?.!]*$", lowered))
+    # "Cả nước có bao nhiêu tỉnh?" is answered by a count the KG computes, never by the model counting rows.
+    province_count = not code and not province and bool(re.search(r"\b(?:bao nhiêu|mấy|số lượng)\s+(?:đơn vị hành chính cấp\s+)?tỉnh\b", lowered))
+    legacy = re.search(r"\btrước\s+(?:khi\s+)?(?:sáp nhập|sắp xếp)|\btrước đây\b|\bcũ\b", lowered)
+    ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị hành chính cấp xã|phường|xã|đặc khu)\b(\s*(?:/|,|và|hoặc)\s*(?:phường|xã))?", lowered)
+    ward_count = None
+    if ward_kind and not code and not legacy:
+        where = province or subject
+        kind = "" if ward_kind.group(2) or ward_kind.group(1).startswith("đơn vị") else ward_kind.group(1)
+        params = {"kind": f"{kind} " if kind else "", "label": kind or "đơn vị hành chính cấp xã"}
+        if not where or fold_query(where) in _COUNTRY:
+            # "Việt Nam có bao nhiêu xã?", "Có bao nhiêu đặc khu trên cả nước?"
+            ward_count = {"query": "16_ward_count_national", "params": params}
+        else:
+            ward_count = {"query": "13_ward_count_in_province", "params": {"province": where, **params}}
+    extreme = re.search(r"\b(nhiều|ít)\s+(phường|xã|đặc khu|đơn vị hành chính cấp xã)\s+nhất\b", lowered)
+    ward_extreme = None
+    if extreme and not code and re.search(r"\b(?:tỉnh|thành phố|địa phương)\b", lowered):
+        # "Tỉnh nào có nhiều xã nhất?" is ranked by the KG; ties are all returned.
+        kind = "" if extreme.group(2).startswith("đơn vị") else extreme.group(2)
+        ward_extreme = {"query": "17_ward_count_extreme", "params": {
+            "kind": f"{kind} " if kind else "", "label": kind or "đơn vị hành chính cấp xã",
+            "extreme": f"{extreme.group(1)} nhất", "sign": 1 if extreme.group(1) == "nhiều" else -1}}
+    unmerged = not code and bool(re.search(r"\btỉnh\b", lowered)) and bool(
+        re.search(r"\bkhông\s+(?:bị\s+|phải\s+|cần\s+)?(?:sáp nhập|sắp xếp|gộp|hợp nhất)|\bgiữ nguyên\b", lowered))
+    merged_from = None if code or unmerged else _merged_from_plan(question, lowered)
+    ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã)\b", lowered)) and bool(
+        re.search(r"\b(?:danh sách|các|những|liệt kê|kể tên)\b", lowered))
+    structured = bool(code or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
+    # Districts (abolished in 2025) and special zones are administrative units even when the classifier guesses text search.
+    names_unit = not code and bool(re.search(r"^(?:quận|huyện|thị xã)\s+\S|\bđặc khu\b", lowered))
+    if (structured or names_unit or classification.route in {"kg", "hybrid"} or tourism_listing) and not constraints["unsupported"]:
         if temporal_plan:
             kg = temporal_plan
         elif code:
             kg = {"query": "03_unit_by_code", "params": {"code": code}}
-        elif "sáp nhập" in lowered or "sắp xếp" in lowered or "trước đây" in lowered:
+        elif province_count:
+            kg = {"query": "12_legacy_province_count" if legacy else "11_province_count", "params": {}}
+        elif ward_count:
+            kg = ward_count
+        elif ward_extreme:
+            kg = ward_extreme
+        elif unmerged:
+            kg = {"query": "18_unmerged_provinces", "params": {}}
+        elif merged_from:
+            kg = merged_from
+        elif "sáp nhập" in lowered or "sắp xếp" in lowered or "trước đây" in lowered or re.search(r"\bcũ\b", lowered):
             name = quoted[0] if quoted else _extract_entity_keyword(question)
             kg = {"query": "04_merger_history", "params": {"old_name": name}}
-        elif province and re.search(r"\b(?:phường|xã)\b", lowered) and any(t in lowered for t in ("danh sách", "các ", "bao nhiêu")):
-            kg = {"query": "02_wards_in_province", "params": {"province": province}}
-        elif classification.domain == "tourism" and province and any(t in lowered for t in ("danh sách", "các ", "nào", "bao nhiêu")):
+        elif ward_list:
+            # "Hà Nội có những phường nào?" wants the wards only; naming both kinds (or neither) lists every unit.
+            kinds = set(re.findall(r"\b(phường|xã)\b", lowered))
+            kind = kinds.pop() if len(kinds) == 1 else ""
+            kg = {"query": "02_wards_in_province", "params": {"province": province or subject, "kind": f"{kind} " if kind else "", "label": kind or "phường/xã"}}
+        elif tourism_listing:
             kg = {"query": "10_tourism_in_province", "params": {"province": province, "limit": 30}}
-        elif province and any(t in lowered for t in ("di sản", "di tích", "bảo tàng")) and any(t in lowered for t in ("danh sách", "các ", "nào", "bao nhiêu")):
+        elif province and any(t in lowered for t in ("di sản", "di tích", "bảo tàng")) and asks_list:
             kg = {"query": "05_heritage_in_province", "params": {"province": province}}
-        elif "danh sách" in lowered and "tỉnh" in lowered and not province:
+        elif province_list or ("danh sách" in lowered and "tỉnh" in lowered and not province):
             kg = {"query": "01_list_provinces", "params": {}}
         else:
-            keyword = quoted[0] if quoted else _extract_entity_keyword(question)
-            kg = {"query": "08_entity_facts", "params": {"keyword": keyword, "limit": 10}}
+            archipelago = _ARCHIPELAGO.search(question)
+            # "Quần đảo Hoàng Sa có phải của Việt Nam" names the unit, not "Việt Nam không"; the KG unit is "Đặc khu Hoàng Sa".
+            special_zone = re.search(r"\bđặc khu\s+([^?.,]+?)(?:\s+(?:thuộc|là|ở|nằm|của|có|hiện|bây giờ|giờ)\b|\s*[?.,!]|$)|^(.+?)\s+(?:là|thuộc)\s+đặc khu\b", question, flags=re.I)
+            keyword = quoted[0] if quoted else archipelago.group(0) if archipelago else _extract_entity_keyword(question)
+            if special_zone and not quoted and not archipelago:
+                # "Phú Quốc là đặc khu của tỉnh nào?" names "Đặc khu Phú Quốc"; the bare name also matches tourism places.
+                keyword = "Đặc khu " + _PREFIX_WORDS.sub("", (special_zone.group(1) or special_zone.group(2)).strip())
+            # "Thủ đô của Việt Nam" names the country, which matches any entity with "Việt Nam" in its name.
+            generic = fold_query(keyword) in _COUNTRY
+            kg = None if generic else {"query": "08_entity_facts", "params": {"keyword": keyword, "limit": 10}}
     else:
         kg = None
+    kg_fallback = None
+    if kg and kg["query"] == "08_entity_facts" and classification.domain == "administration":
+        # A name gone from the current catalogue ("Hà Giang hiện nay…", "Phường Hàng Trống thuộc tỉnh nào?") is answered by its official conversion record.
+        kg_fallback = {"query": "04_merger_history", "params": {"old_name": kg["params"]["keyword"]}}
+    district = re.match(r"(?:quận|huyện|thị xã)\s+\S", (kg or {}).get("params", {}).get("keyword") or (kg or {}).get("params", {}).get("old_name") or "", flags=re.I)
+    if district and kg["query"] in {"04_merger_history", "08_entity_facts"}:
+        # Districts were abolished in 2025; "Quận 1 bây giờ là phường nào?" is answered by where its wards went.
+        name = kg["params"].get("keyword") or kg["params"]["old_name"]
+        kg_fallback, kg = kg, {"query": "15_district_conversion", "params": {"district": name[0].upper() + name[1:]}}
     route = "rag" if classification.route in {"kg", "hybrid"} and kg is None else classification.route
-    if code and kg:
+    if (structured or names_unit or district) and kg:
         route = "kg"
+    elif kg is None and re.search(r"\b(?:bao nhiêu|mấy|số lượng)\b", lowered) and fold_query(question).count("viet nam") + fold_query(question).count("ca nuoc"):
+        # A nationwide count with no counting query must be refused; text passages would answer it with unrelated facts.
+        route = "kg"
+    elif kg and kg["query"] == "10_tourism_in_province" and route == "rag":
+        route = "hybrid"  # FAISS is then restricted to the province's places
     rag = {"domain": classification.domain, "top_k": 5} if route in {"rag", "hybrid"} and not code else None
     intent = {"kg": "logical", "rag": "textual", "hybrid": "hybrid"}[classification.route]
-    return {"route": route, "kg": kg, "rag": rag, "intent": "logical" if code else intent,
+    plan = {"route": route, "kg": kg, "rag": rag, "intent": "logical" if code else intent,
             "administrative_code": reference.to_dict(), "constraints": constraints, "warnings": warnings,
             "scope": "out_of_scope" if out_of_scope else "supported"}
+    if kg_fallback:
+        plan["kg_fallback"] = kg_fallback
+    return plan
 
 
 def _dated_unit_plan(question: str, code: str | None) -> dict | None:
@@ -251,6 +340,9 @@ def _dated_unit_plan(question: str, code: str | None) -> dict | None:
 
 def _extract_constraints(question: str) -> dict[str, list[str]]:
     lowered = question.lower()
+    if re.search(r"\b(?:sáp nhập|sắp xếp)\b", lowered):
+        # "Sau sắp xếp năm 2025…" names the reform the conversion data records, not an open date to verify.
+        lowered = re.sub(r"\b(?:(?:vào\s+)?năm\s+2025|(?:tháng\s+)?0?7/2025)\b", " ", lowered)
     temporal = re.findall(_TEMPORAL_LITERAL, lowered)
     if any(term in lowered for term in (*_RELATIVE_TIME_TERMS, "vào thời điểm", "tại thời điểm", "trước năm", "sau năm", "trước ngày", "sau ngày", "vào ngày")):
         temporal.append("thời điểm hoặc khoảng thời gian được yêu cầu")
@@ -288,11 +380,34 @@ def _extract_constraints(question: str) -> dict[str, list[str]]:
     return {"temporal": temporal, "spatial": spatial, "unsupported": unsupported}
 
 
+_MERGE_VERB = r"(?:sáp nhập|hợp nhất|sắp xếp|hình thành|thành lập|tạo thành|gộp)"
+_UNIT_WORD = r"(?:tỉnh|thành phố|phường|xã|đơn vị)"
+
+
+def _merged_from_plan(question: str, lowered: str) -> dict[str, Any] | None:
+    """'Tỉnh Tuyên Quang được sáp nhập từ những tỉnh nào?' asks for the old units that formed a current one."""
+    text = clean_text(_PRESENT_TIME.sub(" ", question))
+    # "Những tỉnh nào sáp nhập vào/thành X?" names the new unit after the verb.
+    after = re.search(rf"\b{_UNIT_WORD}\s+nào\b.*?\b{_MERGE_VERB}\s+(?:lại\s+)?(?:vào|thành|với)\s+(.+?)(?:\s+(?:sau|năm|vào năm)\b|[?.!]|$)", text, flags=re.I)
+    # "X được sáp nhập từ …", "X gồm những tỉnh nào", "X hình thành từ tỉnh nào" name it first.
+    before = re.match(rf"(.+?)\s+(?:(?:được|đã|do)\s+)*(?:{_MERGE_VERB}\s+(?:lại\s+)?từ\b|gồm\s+(?:những|các)\s+{_UNIT_WORD}\b|{_MERGE_VERB}\s+(?:lại\s+)?(?:bởi|từ)\s)", text, flags=re.I)
+    if not (after or before):
+        return None
+    name = (after or before).group(1).strip(" \"“”")
+    name = re.sub(r"\s+(?:mới|sau (?:khi\s+)?(?:sáp nhập|sắp xếp))$", "", name, flags=re.I)
+    name = re.sub(r"^(?:trước đây|cho (?:tôi|mình) (?:biết|hỏi)|cho biết)\s+", "", name, flags=re.I).strip()
+    if not name or re.match(rf"{_UNIT_WORD}\s+nào\b", name, flags=re.I):
+        return None
+    level = "province" if re.search(r"\b(?:tỉnh|thành phố)\s+nào\b|\b(?:những|các)\s+(?:tỉnh|thành phố)\b", lowered) else \
+        "ward" if re.search(r"\b(?:phường|xã)\s+nào\b|\b(?:những|các)\s+(?:phường|xã)\b", lowered) else ""
+    return {"query": "14_merged_from", "params": {"new_name": name, "old_level": level}}
+
+
 def _extract_province(question: str) -> str | None:
     match = re.search(r"(?:thuộc|tại|ở|của|trong)\s+(?:(?:tỉnh|thành phố|tp\.?)\s+)?(.+?)(?:[?.!]|$)", question, flags=re.I)
     if not match:
         return None
-    value = re.split(r"\s+(?:và|có|được|trước|sau|năm|để|hiện nay)\b", match.group(1), maxsplit=1, flags=re.I)[0]
+    value = re.split(r"\s+(?:và|có|được|trước|sau|năm|để|hiện nay|là)\b", match.group(1), maxsplit=1, flags=re.I)[0]
     value = value.strip(' \"“”')
     if re.match(r"(?:loại|nhóm|danh mục|phân loại|hạng|mức|diện|hệ|ngành|đối tượng)\b", value, flags=re.I):
         return None
@@ -300,15 +415,15 @@ def _extract_province(question: str) -> str | None:
 
 
 def _extract_entity_keyword(question: str) -> str:
-    question = clean_text(question)
+    question = clean_text(_PRESENT_TIME.sub(" ", question))
     question = re.sub(r"^(?:(?:hãy|vui lòng)\s+)?(?:cho (?:tôi|mình|em) biết|cho biết|giới thiệu|mô tả|thông tin|tóm tắt)\s+(?:về\s+)?", "", question, flags=re.I)
-    patterns = [r"(?:của|về)\s+([^?.,]+)", r"^(.+?)\s+(?:nằm|thuộc|được|có|là|ở đâu|sáp nhập|hiện nay|nay)\b",
+    patterns = [r"(?:của|về)\s+([^?.,]+)", r"^(.+?)\s+(?:nằm|thuộc|được|có|là|ở đâu|sáp nhập|hiện nay|hiện tại|bây giờ|nay)\b",
                 r"((?:thành phố|tỉnh|phường|xã|thị trấn|huyện|quận|di sản|di tích|bảo tàng|vịnh|phố cổ|cố đô|thánh địa)\s+[^?.,]+)"]
     for pattern in patterns:
         match = re.search(pattern, question, flags=re.I)
         if match:
             value = match.group(1)
-            value = re.split(r"\s+(?:hiện nay|là|ở|thuộc|có|được|nằm|năm|mã|sau|trước|nay|sáp nhập|thành|và)\b", value, maxsplit=1, flags=re.I)[0]
+            value = re.split(r"\s+(?:hiện nay|hiện tại|bây giờ|là|ở|thuộc|có|được|nằm|năm|mã|sau|trước|nay|sáp nhập|trở thành|cũ|giờ|và)\b", value, maxsplit=1, flags=re.I)[0]
             value = re.sub(r"^(?:hãy|cho biết|các|danh sách)\s+", "", value, flags=re.I).strip()
             if value:
                 return value

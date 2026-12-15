@@ -33,6 +33,11 @@ def main():
         try:
             page.goto(args.url, wait_until="networkidle", timeout=90000)
             check("greeting_visible", page.locator(".message.assistant").first.is_visible())
+            page.locator("#vn-map .province").first.wait_for()
+            check("map_has_34_provinces", page.locator("#vn-map .province").count() == 34)
+            map_text = page.locator("#vn-map").inner_html()
+            check("map_shows_hoang_sa_truong_sa", "Quần đảo Hoàng Sa" in map_text and "Quần đảo Trường Sa" in map_text
+                  and page.locator("#vn-map .islet").count() > 0)
             page.screenshot(path=str(screenshots / "desktop-welcome.png"), full_page=True)
             field = page.get_by_label("Câu hỏi của bạn")
             send = page.get_by_role("button", name="Gửi câu hỏi", exact=True)
@@ -43,6 +48,8 @@ def main():
             answer = page.locator(".answer-text").last.inner_text()
             check("real_kg_response", "00008" in answer and "Ngọc Hà" in answer and "Hà Nội" in answer and "Mường Ảng" not in answer)
             check("verified_code_badge", page.locator(".answer-status").last.inner_text() == "Đã kiểm tra mã và điều kiện tra cứu")
+            check("answer_postmarked_and_mapped", page.locator(".message.assistant").last.locator(".postmark").count() == 1
+                  and page.locator("#vn-map .province.focus").count() == 1)
             page.locator(".sources summary").last.click()
             check("real_sources_visible", page.locator(".source-card").count() > 0)
             field.fill("Đơn vị đó thuộc tỉnh nào?")
@@ -113,6 +120,11 @@ def main():
             check("new_chat_clears_conversation", page.locator(".message").count() == 1)
             page.reload(wait_until="networkidle")
             check("cleared_chat_stays_cleared", page.locator(".message").count() == 1)
+            page.locator("#province-select").select_option(label="Thành phố Đà Nẵng")
+            page.get_by_role("button", name="Hỏi", exact=True).click()
+            page.locator(".answer-status").first.wait_for(timeout=90000)
+            check("province_list_asks_about_province", "Đà Nẵng" in page.locator(".message.user").last.inner_text()
+                  and "Đà Nẵng" in page.locator(".answer-text").last.inner_text())
             check("no_browser_javascript_errors", not errors)
         except Exception as error:
             report["error"] = {"type": type(error).__name__, "message": str(error), "trace": traceback.format_exc()}

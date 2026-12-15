@@ -1,0 +1,9 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+SELECT DISTINCT ?oldUnit ?oldName ?newUnit ?newName ?newCode ?transitionType WHERE {
+  ?district vn:name "{{district}}" ; a vn:District .
+  ?oldUnit vn:locatedIn ?district ; vn:name ?oldName ; vn:mergedInto|vn:reorganizedInto|vn:partlyMergedInto ?newUnit .
+  ?newUnit vn:name ?newName .
+  BIND(IF(EXISTS { ?oldUnit vn:partlyMergedInto ?newUnit }, "chuyển một phần địa bàn", "liên kết chuyển đổi sau sắp xếp") AS ?transitionType)
+  OPTIONAL { ?newUnit vn:code ?newCode }
+}
+ORDER BY ?newName ?oldName

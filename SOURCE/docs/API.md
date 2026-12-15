@@ -8,7 +8,7 @@
 - Base URL cục bộ: `http://127.0.0.1:8001`.
 - Request/response nghiệp vụ dùng JSON UTF-8; POST có `Content-Type: application/json`.
 - Swagger: `/docs`; ReDoc: `/redoc`; schema: `/openapi.json`.
-- Hiện chưa có xác thực, phân quyền, rate limit hoặc streaming. `LLM_API_KEY` là khóa gọi dịch vụ LLM phía sau, không bảo vệ API Tri Việt.
+- Hiện chưa có xác thực, phân quyền, rate limit hoặc streaming. `LLM_API_KEY` là khóa gọi dịch vụ LLM phía sau, không bảo vệ API VieGo.
 - Các endpoint trả `dict`, chưa khai báo response model Pydantic chi tiết; code và tài liệu này bổ sung cấu trúc mà OpenAPI chưa thể hiện đầy đủ.
 
 ## 2. Request dùng chung

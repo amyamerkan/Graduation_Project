@@ -128,7 +128,8 @@ def _invariants(case, response, processed, before_llm, after_llm):
         checks["answer_and_citations"] = bool(response.get("answer")) and bool(citations) and bool(claims)
         checks["supported_cross_check"] = checked.get("status") in {"supported", "partial"} and checked.get("supported_count", 0) > 0
         referenced = {evidence_id for claim in claims for evidence_id in claim.get("evidence_ids", [])}
-        checks["citation_consistency"] = referenced == {citation.get("evidence_id") for citation in citations}
+        checks["citation_consistency"] = referenced == {evidence_id for citation in citations
+                                                         for evidence_id in citation.get("evidence_ids", [citation.get("evidence_id")])}
     else:
         checks["answer_status"] = response.get("status") == "abstained"
         checks["no_unsupported_claims"] = not citations and not claims and checked.get("supported_count", 0) == 0

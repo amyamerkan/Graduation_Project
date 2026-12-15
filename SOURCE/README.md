@@ -1,6 +1,6 @@
 # VN Hybrid Assistant — KG + FAISS RAG + LLM
 
-Ứng dụng Tri Việt phục vụ hỏi đáp về địa giới hành chính cũ–mới và du lịch Việt Nam. Giao diện đàm thoại kết nối trực tiếp backend: phân tích câu hỏi → KG/FAISS → Qwen → cross-check → trả lời kèm nguồn.
+Ứng dụng VieGo phục vụ hỏi đáp về địa giới hành chính cũ–mới và du lịch Việt Nam. Giao diện đàm thoại kết nối trực tiếp backend: phân tích câu hỏi → KG/FAISS → Qwen → cross-check → trả lời kèm nguồn.
 
 Tài liệu lý thuyết, giải thích từng module, cấu hình, cách kiểm thử và giới hạn nằm trong [docs/GIAI_THICH_BACKEND_3_LOP.md](docs/GIAI_THICH_BACKEND_3_LOP.md). Phần giải thích được giữ ngoài code.
 
@@ -62,7 +62,7 @@ curl -X POST http://127.0.0.1:8001/v1/chat \
 | Endpoint | Chức năng |
 |---|---|
 | `GET /health` | Tệp dữ liệu hiện có và trạng thái dịch vụ đã nạp |
-| `GET /` | Giao diện đàm thoại Tri Việt |
+| `GET /` | Giao diện đàm thoại VieGo |
 | `POST /v1/classify` | Phân loại route/domain, tạo kế hoạch và ràng buộc |
 | `POST /v1/query` | Bước 1–2: truy xuất có bộ lọc, minh chứng, thời gian |
 | `POST /v1/rag/search` | Tìm top-k văn bản theo miền |

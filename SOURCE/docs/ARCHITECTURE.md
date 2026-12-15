@@ -1,9 +1,9 @@
-# Kiến trúc hệ thống Tri Việt
+# Kiến trúc hệ thống VieGo
 
 > Đối chiếu mã nguồn phiên bản ứng dụng `1.2.0` và artifacts đang lưu ngày **25/10/2026**. Các đường dẫn trong nội dung tính từ `DATN/`, trừ khi có chỉ dẫn khác. “Hiện có” mô tả code; “đề xuất” là phần chưa triển khai.
 > Đợt cập nhật dữ liệu và huấn luyện lại: [DATA_REFRESH_2026-10-25.md](DATA_REFRESH_2026-10-25.md).
 
-Tri Việt là trợ lý hỏi đáp tiếng Việt cho hai miền: **địa giới hành chính cũ–mới** và **du lịch Việt Nam**. Backend kết hợp tra cứu dữ kiện bằng Knowledge Graph (KG), tìm văn bản bằng RAG và chọn mệnh đề trả lời bằng LLM. Một câu trả lời có thể bị từ chối nếu không đủ minh chứng hoặc điều kiện truy vấn chưa được hỗ trợ.
+VieGo là trợ lý hỏi đáp tiếng Việt cho hai miền: **địa giới hành chính cũ–mới** và **du lịch Việt Nam**. Backend kết hợp tra cứu dữ kiện bằng Knowledge Graph (KG), tìm văn bản bằng RAG và chọn mệnh đề trả lời bằng LLM. Một câu trả lời có thể bị từ chối nếu không đủ minh chứng hoặc điều kiện truy vấn chưa được hỗ trợ.
 
 ## 1. Sơ đồ tổng thể
 

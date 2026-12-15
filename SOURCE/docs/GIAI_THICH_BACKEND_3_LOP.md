@@ -49,7 +49,7 @@ Ba lớp có trách nhiệm liên thông: lớp tri thức cung cấp dữ kiệ
 | `cross_check.py` | Xác nhận dữ kiện, đoạn trích và nguồn trích dẫn |
 | `api.py`, `cli.py` | Giao diện HTTP và terminal |
 | `dialogue.py` | Giải quyết một số câu hỏi nối tiếp dựa trên câu hỏi trước của người dùng |
-| `static/index.html`, `static/style.css`, `static/app.js` | Giao diện Tri Việt, hội thoại và kết nối API |
+| `static/index.html`, `static/style.css`, `static/app.js` | Giao diện VieGo, hội thoại và kết nối API |
 | `config.py` | Đường dẫn, mô hình, giới hạn và cấu hình từ môi trường |
 | `runtime.py` | Khóa khởi tạo tài nguyên và điều phối thao tác mô hình trong cùng tiến trình |
 
@@ -238,7 +238,7 @@ Lượt hybrid trên đây là lần đầu nạp FAISS/E5 trong tiến trình, 
 
 Backend cũng đã được khởi động trên `127.0.0.1:8001` và kiểm thử bằng HTTP thật: warmup, tra mã, câu hybrid và câu hình học chưa hỗ trợ đều trả HTTP 200 với trạng thái nội dung đúng kỳ vọng. `/health` xác nhận router, KG, FAISS đã nạp và Qwen sẵn sàng trên MPS. Báo cáo HTTP lưu trong `DATN/artifacts/backend/api_smoke_report.json`.
 
-## 9. Giao diện và hội thoại Tri Việt
+## 9. Giao diện và hội thoại VieGo
 
 ### 9.1. Tổ chức giao diện
 

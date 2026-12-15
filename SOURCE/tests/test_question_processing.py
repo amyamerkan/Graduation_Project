@@ -123,14 +123,35 @@ def test_top_k_validation_also_applies_to_kg_queries(tmp_path, top_k):
         processor.process("Phường có mã 00070 là gì?", top_k=top_k)
 
 
-def test_current_time_requires_current_evidence_instead_of_merger_guess(tmp_path):
+def test_now_means_the_current_catalogue_with_official_conversion_as_fallback(tmp_path):
     router = QuestionRouter(tmp_path / "missing")
     question = "Phường Long Biên hiện nay thuộc tỉnh nào?"
     plan = extract_query_plan(question, router.classify(question))
 
-    assert plan["kg"] is None
-    assert plan["constraints"]["temporal"]
-    assert plan["constraints"]["unsupported"]
+    # The entity query only reads the current snapshot, so "hiện nay" adds no unverified time constraint.
+    assert plan["kg"] == {"query": "08_entity_facts", "params": {"keyword": "Phường Long Biên", "limit": 10}}
+    assert not plan["constraints"]["unsupported"]
+    assert plan["kg_fallback"] == {"query": "04_merger_history", "params": {"old_name": "Phường Long Biên"}}
+
+
+@pytest.mark.parametrize("question", ["Phường Long Biên năm ngoái thuộc tỉnh nào?", "Hiện nay mã 00070 trước ngày 2025-07-01 là gì?"])
+def test_other_time_conditions_still_need_verification(tmp_path, question):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] is None and plan["constraints"]["unsupported"]
+
+
+def test_name_gone_from_current_catalogue_uses_official_conversion(tmp_path):
+    class GoneKG(RecordingKG):
+        def execute(self, query, params):
+            self.calls.append((query, params))
+            return [] if query == "08_entity_facts" else [{"oldName": "Tỉnh Hà Giang", "newName": "Tỉnh Tuyên Quang"}]
+
+    kg = GoneKG()
+    result = QuestionProcessor(QuestionRouter(tmp_path / "missing"), kg).process("Tỉnh Hà Giang hiện nay thuộc tỉnh nào?")
+    assert [call[0] for call in kg.calls] == ["08_entity_facts", "04_merger_history"]
+    assert result["plan"]["kg"]["query"] == "04_merger_history"  # the answer step re-confirms this query, not the empty one
+    assert result["kg_results"][0]["newName"] == "Tỉnh Tuyên Quang"
 
 
 def test_descriptive_question_uses_text_without_synthetic_kg_subject(tmp_path):
@@ -191,3 +212,126 @@ def test_heritage_location_list_keeps_actual_province_template(tmp_path):
     plan = extract_query_plan(question, router.classify(question))
 
     assert plan["kg"] == {"query": "05_heritage_in_province", "params": {"province": "Bắc Ninh"}}
+
+
+def test_province_tourism_listing_uses_kg_even_when_classified_as_rag(tmp_path):
+    router = QuestionRouter(tmp_path / "missing")
+    question = "Các địa điểm tham quan du lịch tại Tỉnh Phú Thọ?"
+    classification = router.classify(question)
+    assert classification.route == "rag" and classification.domain == "tourism"
+    plan = extract_query_plan(question, classification)
+
+    assert plan["kg"] == {"query": "10_tourism_in_province", "params": {"province": "Phú Thọ", "limit": 30}}
+    assert plan["route"] == "hybrid" and plan["rag"]  # FAISS is then limited to the province's places
+
+
+@pytest.mark.parametrize("question, keyword", [
+    ("Quần đảo Hoàng Sa có phải của Việt Nam không?", "Hoàng Sa"),
+    ("Đặc khu Trường Sa có mã bao nhiêu?", "Trường Sa"),
+])
+def test_archipelago_questions_use_administrative_facts(tmp_path, question, keyword):
+    router = QuestionRouter(tmp_path / "missing")
+    classification = router.classify(question)
+    assert classification.domain == "administration"
+    plan = extract_query_plan(question, classification)
+    if plan["kg"]:
+        assert plan["kg"] == {"query": "08_entity_facts", "params": {"keyword": keyword, "limit": 10}}
+
+
+@pytest.mark.parametrize("question, query", [
+    ("Việt Nam có bao nhiêu tỉnh?", "11_province_count"),
+    ("Hiện nay cả nước có mấy tỉnh thành?", "11_province_count"),
+    ("Trước sáp nhập có bao nhiêu tỉnh?", "12_legacy_province_count"),
+    ("Trước khi sắp xếp Việt Nam có bao nhiêu tỉnh thành?", "12_legacy_province_count"),
+])
+def test_province_count_questions_use_counting_queries(tmp_path, question, query):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] == {"query": query, "params": {}}
+    assert plan["route"] == "kg"
+
+
+@pytest.mark.parametrize("question, province, kind, label", [
+    ("Hà Nội có bao nhiêu phường?", "Hà Nội", "phường ", "phường"),
+    ("Hiện nay tỉnh Nghệ An có mấy xã?", "Nghệ An", "xã ", "xã"),
+    ("Số xã của tỉnh Lào Cai là bao nhiêu?", "Lào Cai", "xã ", "xã"),
+    ("Thành phố Hồ Chí Minh có bao nhiêu phường, xã?", "Hồ Chí Minh", "", "đơn vị hành chính cấp xã"),
+])
+def test_ward_count_in_a_province_uses_counting_query(tmp_path, question, province, kind, label):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] == {"query": "13_ward_count_in_province", "params": {"province": province, "kind": kind, "label": label}}
+    assert plan["route"] == "kg"
+
+
+def test_ward_count_before_the_merger_is_not_answered_from_the_current_catalogue(tmp_path):
+    router = QuestionRouter(tmp_path / "missing")
+    question = "Trước sáp nhập Hà Nội có bao nhiêu phường?"
+    plan = extract_query_plan(question, router.classify(question))
+    assert not plan["kg"] or plan["kg"]["query"] != "13_ward_count_in_province"
+
+
+def test_tourism_in_a_special_zone_stays_tourism(tmp_path):
+    assert QuestionRouter(tmp_path / "missing").classify("Du lịch đặc khu Phú Quốc có gì?").domain == "tourism"
+
+
+@pytest.mark.parametrize("question, name, level", [
+    ("Tỉnh Tuyên Quang được sáp nhập từ những tỉnh nào?", "Tỉnh Tuyên Quang", "province"),
+    ("Ninh Bình gồm những tỉnh nào?", "Ninh Bình", "province"),
+    ("Tỉnh Ninh Bình mới được hình thành từ tỉnh nào?", "Tỉnh Ninh Bình", "province"),
+    ("Những tỉnh nào sáp nhập vào Tuyên Quang?", "Tuyên Quang", "province"),
+    ("Phường Hoàn Kiếm được sáp nhập từ những phường nào?", "Phường Hoàn Kiếm", "ward"),
+])
+def test_merged_from_questions_ask_for_the_old_units(tmp_path, question, name, level):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] == {"query": "14_merged_from", "params": {"new_name": name, "old_level": level}}
+    assert plan["route"] == "kg"
+
+
+def test_merged_into_questions_still_ask_for_the_new_unit(tmp_path):
+    router = QuestionRouter(tmp_path / "missing")
+    question = "Tỉnh Hà Giang sáp nhập vào tỉnh nào?"
+    assert extract_query_plan(question, router.classify(question))["kg"]["query"] == "04_merger_history"
+
+
+@pytest.mark.parametrize("question, keyword", [
+    ("Hoàng thành Thăng Long nằm ở đâu?", "Hoàng thành Thăng Long"),
+    ("Phường Bến Thành thuộc tỉnh nào?", "Phường Bến Thành"),
+])
+def test_names_containing_thanh_are_not_cut(tmp_path, question, keyword):
+    router = QuestionRouter(tmp_path / "missing")
+    assert extract_query_plan(question, router.classify(question))["kg"]["params"]["keyword"] == keyword
+
+
+def test_the_country_name_is_not_looked_up_as_an_entity(tmp_path):
+    router = QuestionRouter(tmp_path / "missing")
+    question = "Thủ đô của Việt Nam là gì?"
+    assert extract_query_plan(question, router.classify(question))["kg"] is None
+
+
+@pytest.mark.parametrize("question, query, params", [
+    ("Việt Nam có bao nhiêu đặc khu?", "16_ward_count_national", {"kind": "đặc khu ", "label": "đặc khu"}),
+    ("Cả nước có bao nhiêu xã?", "16_ward_count_national", {"kind": "xã ", "label": "xã"}),
+    ("Tỉnh nào có nhiều xã nhất?", "17_ward_count_extreme", {"kind": "xã ", "label": "xã", "extreme": "nhiều nhất", "sign": 1}),
+    ("Tỉnh nào có ít phường nhất?", "17_ward_count_extreme", {"kind": "phường ", "label": "phường", "extreme": "ít nhất", "sign": -1}),
+    ("Những tỉnh nào không bị sáp nhập?", "18_unmerged_provinces", {}),
+    ("Quận 1 bây giờ là phường nào?", "15_district_conversion", {"district": "Quận 1"}),
+    ("Phú Quốc là đặc khu của tỉnh nào?", "08_entity_facts", {"keyword": "Đặc khu Phú Quốc", "limit": 10}),
+    ("Sau sắp xếp năm 2025 cả nước có mấy tỉnh?", "11_province_count", {}),
+])
+def test_nationwide_and_ranking_questions_use_kg_queries_not_text_search(tmp_path, question, query, params):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] == {"query": query, "params": params} and plan["rag"] is None
+
+
+@pytest.mark.parametrize("question, query, params", [
+    ("Liệt kê 34 tỉnh thành hiện nay", "01_list_provinces", {}),
+    ("Các tỉnh thành hiện nay", "01_list_provinces", {}),
+    ("Hà Nội có những phường nào?", "02_wards_in_province", {"province": "Hà Nội", "kind": "phường ", "label": "phường"}),
+    ("Địa điểm du lịch tâm linh ở Ninh Bình", "10_tourism_in_province", {"province": "Ninh Bình", "limit": 30}),
+])
+def test_other_list_phrasings_use_the_list_queries(tmp_path, question, query, params):
+    router = QuestionRouter(tmp_path / "missing")
+    assert extract_query_plan(question, router.classify(question))["kg"] == {"query": query, "params": params}

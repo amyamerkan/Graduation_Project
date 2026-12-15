@@ -1,0 +1,29 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+# Every province tied at the extreme is returned; {{sign}} is 1 for "nhiều nhất" and -1 for "ít nhất".
+SELECT ?type ?count WHERE {
+  {
+    SELECT ?province (COUNT(?ward) AS ?count) WHERE {
+      ?ward vn:isCurrentSnapshot true ; a vn:Ward ; vn:name ?wardName ; vn:locatedIn ?province .
+      FILTER(STRSTARTS(LCASE(STR(?wardName)), LCASE("{{kind}}")))
+    }
+    GROUP BY ?province
+  }
+  {
+    SELECT (?top AS ?best) WHERE {
+      {
+        SELECT ?leader (COUNT(?member) AS ?top) WHERE {
+          ?member vn:isCurrentSnapshot true ; a vn:Ward ; vn:name ?memberName ; vn:locatedIn ?leader .
+          FILTER(STRSTARTS(LCASE(STR(?memberName)), LCASE("{{kind}}")))
+        }
+        GROUP BY ?leader
+        ORDER BY DESC(COUNT(?member) * {{sign}})
+        LIMIT 1
+      }
+    }
+  }
+  FILTER(?count = ?best)
+  # OPTIONAL keeps rdflib from joining every name before the filter (16 s instead of 3 s); every province has a name.
+  OPTIONAL { ?province vn:name ?provinceName }
+  BIND(CONCAT("{{label}}", " thuộc ", STR(?provinceName), ", {{extreme}} cả nước theo danh mục hiện hành") AS ?type)
+}
+ORDER BY ?provinceName
