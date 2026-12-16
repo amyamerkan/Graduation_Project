@@ -188,6 +188,13 @@ class QuestionRouter:
         return route, domain
 
 
+def _ward_filter(kinds):
+    # Only allow catalogue types, never user-supplied regex fragments.
+    selected = list(dict.fromkeys(kinds))
+    return {"kind": "|".join(k + " " for k in selected),
+            "label": " và ".join(selected) or "đơn vị hành chính cấp xã"}
+
+
 def extract_query_plan(question: str, classification: Classification) -> dict[str, Any]:
     question = clean_text(question)
     lowered = question.lower()
@@ -221,12 +228,12 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     # "Cả nước có bao nhiêu tỉnh?" is answered by a count the KG computes, never by the model counting rows.
     province_count = not code and not province and bool(re.search(r"\b(?:bao nhiêu|mấy|số lượng)\s+(?:đơn vị hành chính cấp\s+)?tỉnh\b", lowered))
     legacy = re.search(r"\btrước\s+(?:khi\s+)?(?:sáp nhập|sắp xếp)|\btrước đây\b|\bcũ\b", lowered)
-    ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị hành chính cấp xã|phường|xã|đặc khu)\b(\s*(?:/|,|và|hoặc)\s*(?:phường|xã))?", lowered)
+    ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị (?:hành chính )?cấp xã|(?:phường|xã|đặc khu)(?:\s*(?:/|,|và|hoặc)\s*(?:phường|xã|đặc khu))*)\b", lowered)
     ward_count = None
     if ward_kind and not code and not legacy:
         where = province or subject
-        kind = "" if ward_kind.group(2) or ward_kind.group(1).startswith("đơn vị") else ward_kind.group(1)
-        params = {"kind": f"{kind} " if kind else "", "label": kind or "đơn vị hành chính cấp xã"}
+        kinds = [] if ward_kind[1].startswith("đơn vị") else re.findall(r"phường|xã|đặc khu", ward_kind[1])
+        params = _ward_filter(kinds)
         if not where or fold_query(where) in _COUNTRY:
             # "Việt Nam có bao nhiêu xã?", "Có bao nhiêu đặc khu trên cả nước?"
             ward_count = {"query": "16_ward_count_national", "params": params}
@@ -243,7 +250,7 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     unmerged = not code and bool(re.search(r"\btỉnh\b", lowered)) and bool(
         re.search(r"\bkhông\s+(?:bị\s+|phải\s+|cần\s+)?(?:sáp nhập|sắp xếp|gộp|hợp nhất)|\bgiữ nguyên\b", lowered))
     merged_from = None if code or unmerged else _merged_from_plan(question, lowered)
-    ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã)\b", lowered)) and bool(
+    ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã|đặc khu)\b", lowered)) and bool(
         re.search(r"\b(?:danh sách|các|những|liệt kê|kể tên)\b", lowered))
     structured = bool(code or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
     # Districts (abolished in 2025) and special zones are administrative units even when the classifier guesses text search.
@@ -253,8 +260,13 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             kg = temporal_plan
         elif code:
             kg = {"query": "03_unit_by_code", "params": {"code": code}}
+        elif unmerged and province_count and not legacy:
+            kg = {"query": "18_unmerged_provinces", "params": {"count_only": True}}
         elif province_count:
-            kg = {"query": "12_legacy_province_count" if legacy else "11_province_count", "params": {}}
+            params = {}
+            if not legacy and re.search(r"\b(?:không (?:tính|gồm|bao gồm|kể)|trừ) (?:các )?thành phố\b|\bchỉ (?:tính )?tỉnh\b", lowered):
+                params = {"province_only": True}
+            kg = {"query": "12_legacy_province_count" if legacy else "11_province_count", "params": params}
         elif ward_count:
             kg = ward_count
         elif ward_extreme:
@@ -267,10 +279,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             name = quoted[0] if quoted else _extract_entity_keyword(question)
             kg = {"query": "04_merger_history", "params": {"old_name": name}}
         elif ward_list:
-            # "Hà Nội có những phường nào?" wants the wards only; naming both kinds (or neither) lists every unit.
-            kinds = set(re.findall(r"\b(phường|xã)\b", lowered))
-            kind = kinds.pop() if len(kinds) == 1 else ""
-            kg = {"query": "02_wards_in_province", "params": {"province": province or subject, "kind": f"{kind} " if kind else "", "label": kind or "phường/xã"}}
+            kinds = re.findall(r"\b(phường|xã|đặc khu)\b", lowered)
+            kg = {"query": "02_wards_in_province", "params": {"province": province or subject, **_ward_filter(kinds)}}
         elif tourism_listing:
             kg = {"query": "10_tourism_in_province", "params": {"province": province, "limit": 30}}
         elif province and any(t in lowered for t in ("di sản", "di tích", "bảo tàng")) and asks_list:
@@ -312,6 +322,12 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     plan = {"route": route, "kg": kg, "rag": rag, "intent": "logical" if code else intent,
             "administrative_code": reference.to_dict(), "constraints": constraints, "warnings": warnings,
             "scope": "out_of_scope" if out_of_scope else "supported"}
+    requested = re.search(r"\b(?:liệt kê|kể tên|danh sách|gợi ý)\s+(\d{1,4})\s+(?:xã|phường|đặc khu|tỉnh|thành phố|địa điểm|điểm đến)\b", lowered)
+    if requested:
+        if int(requested[1]):
+            plan["requested_limit"] = int(requested[1])
+        else:
+            plan["clarification"] = "Bạn muốn xem bao nhiêu kết quả? Hãy chọn một số lớn hơn 0."
     if kg_fallback:
         plan["kg_fallback"] = kg_fallback
     return plan

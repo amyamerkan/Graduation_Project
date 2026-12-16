@@ -4,7 +4,7 @@
 
 Chương 3 mô tả cách xây dựng dữ liệu, thiết kế bộ câu hỏi và xác lập các cấu hình so sánh. Chương này trả lời hai câu hỏi về provenance: mỗi bản ghi bắt nguồn từ đâu và có thể hỗ trợ điều kiện nào. Đồng thời, chương phân biệt dữ liệu có sẵn trong dự án với phần mới thu thập để tránh coi việc tải lại một bảng như hàng nghìn sự kiện hành chính mới.
 
-Ký hiệu D0 chỉ corpus hoạt động trước đợt mở rộng, có 31.949 tài liệu. D1 là release nghiên cứu riêng có 38.993 tài liệu. D1 giữ nguyên toàn bộ ID và nội dung D0, thêm đoạn hành chính có nguồn, điểm du lịch mới và các dòng quan sát bảng NSO được gắn ngày riêng. Hai bộ dùng cùng một giao thức truy xuất trong thí nghiệm; ứng dụng local không tự đổi sang D1 sau khi script nghiên cứu hoàn tất.
+Ký hiệu D0 chỉ corpus hoạt động trước đợt mở rộng, có 31.949 tài liệu. D1 là release nghiên cứu riêng có 38.993 tài liệu. D1 giữ nguyên ID và nội dung của D0 tại thời điểm thí nghiệm, thêm đoạn hành chính có nguồn, điểm du lịch mới và các dòng quan sát bảng NSO được gắn ngày riêng. Hai bộ dùng cùng một giao thức truy xuất trong thí nghiệm; ứng dụng local không tự đổi sang D1 sau khi script nghiên cứu hoàn tất.
 
 ## 3.2 Công trình và nguồn dữ liệu liên quan
 

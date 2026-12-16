@@ -10,6 +10,7 @@ from contextlib import closing
 import threading
 import time
 
+from filelock import FileLock
 import numpy as np
 
 from .embedding import EmbeddingConfig, create_encoder
@@ -18,6 +19,12 @@ from .normalization import clean_text
 
 def prepare_lexical_index(metadata_path, output_path) -> dict:
     metadata_path, output_path = Path(metadata_path).resolve(), Path(output_path).resolve()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(output_path) + ".lock", timeout=120):
+        return _prepare_locked(metadata_path, output_path)
+
+
+def _prepare_locked(metadata_path, output_path):
     manifest_path = output_path.with_suffix(".json")
     stat = metadata_path.stat()
     signature = {"metadata_size": stat.st_size, "metadata_mtime_ns": stat.st_mtime_ns, "format": 1}
@@ -25,7 +32,6 @@ def prepare_lexical_index(metadata_path, output_path) -> dict:
         report = json.loads(manifest_path.read_text())
         if report.get("signature") == signature:
             return report
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary = output_path.with_suffix(".building.sqlite3")
     temporary.unlink(missing_ok=True)
     start = time.monotonic()

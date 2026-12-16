@@ -11,20 +11,21 @@ from playwright.sync_api import sync_playwright
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--channel", default=None, help="Ví dụ chrome để dùng Chrome đã cài")
     parser.add_argument("--url", default="http://127.0.0.1:8001")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2] / "artifacts/system_tests")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     screenshots = args.output / "screenshots"
     screenshots.mkdir(exist_ok=True)
-    report = {"created_at": datetime.now(timezone.utc).isoformat(), "scope": "Real Chromium UI and two real backend exchanges; explicit network fault simulation for exception tests.", "checks": []}
+    report = {"created_at": datetime.now(timezone.utc).isoformat(), "scope": "Chromium UI with live lookup, follow-up and map selection; explicit network fault simulation for exception tests.", "checks": []}
     def check(name, condition):
         report["checks"].append({"name": name, "passed": bool(condition)})
         if not condition:
             raise AssertionError(name)
         print(name, "PASS", flush=True)
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(headless=True, channel=args.channel)
         context = browser.new_context(viewport={"width": 1440, "height": 1000}, permissions=["clipboard-read", "clipboard-write"], reduced_motion="reduce")
         page = context.new_page()
         errors = []
@@ -58,8 +59,11 @@ def main():
             check("real_conversational_context", "00008" in page.locator(".answer-text").last.inner_text())
             check("context_resolution_displayed", page.get_by_text("Đã liên kết ngữ cảnh", exact=True).last.is_visible())
             page.screenshot(path=str(screenshots / "desktop-answer.png"), full_page=True)
-            page.set_viewport_size({"width": 390, "height": 844})
-            check("mobile_no_horizontal_overflow", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+            report["mobile_widths"] = {}
+            for width in (320, 360, 375, 412, 430, 768, 390):
+                page.set_viewport_size({"width": width, "height": 844})
+                report["mobile_widths"][width] = page.evaluate("document.documentElement.scrollWidth")
+            check("mobile_no_horizontal_overflow", all(actual <= width for width, actual in report["mobile_widths"].items()))
             check("mobile_send_visible", page.locator("#send").is_visible())
             page.screenshot(path=str(screenshots / "mobile-answer.png"), full_page=True)
             page.set_viewport_size({"width": 1440, "height": 1000})
@@ -89,20 +93,20 @@ def main():
             page.route("**/v1/chat", lambda route: route.fulfill(status=503, content_type="application/json", body='{"detail":"unavailable"}'))
             field.fill("Thử lỗi máy chủ")
             field.press("Enter")
-            page.get_by_text("chưa sẵn sàng").last.wait_for()
+            page.locator(".message.assistant").last.locator(".error-text").filter(has_text="chưa sẵn sàng").wait_for()
             check("server_503_is_explained", "chưa sẵn sàng" in page.locator(".error-text").last.inner_text())
             page.get_by_role("button", name="Thử lại câu hỏi").last.click()
             check("retry_restores_question", field.input_value() == "Thử lỗi máy chủ")
             page.unroute("**/v1/chat")
             page.route("**/v1/chat", lambda route: route.fulfill(status=200, content_type="text/html", body="<html>bad gateway</html>"))
             field.press("Enter")
-            page.get_by_text("chưa đọc được").last.wait_for()
+            page.locator(".message.assistant").last.locator(".error-text").filter(has_text="chưa đọc được").wait_for()
             check("malformed_json_is_explained", "chưa đọc được" in page.locator(".error-text").last.inner_text())
             page.unroute("**/v1/chat")
             context.set_offline(True)
             field.fill("Thử khi mất mạng")
             field.press("Enter")
-            page.get_by_text("Không kết nối được").last.wait_for()
+            page.locator(".message.assistant").last.locator(".error-text").filter(has_text="Không kết nối được").wait_for()
             check("offline_is_explained", "Không kết nối được" in page.locator(".error-text").last.inner_text())
             context.set_offline(False)
             payload = {"status": "answered", "answer": '<img src=x onerror="window.__xss=1"> Hồ Hoàn Kiếm', "citations": [

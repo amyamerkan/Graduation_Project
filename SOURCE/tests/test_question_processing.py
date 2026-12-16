@@ -255,7 +255,7 @@ def test_province_count_questions_use_counting_queries(tmp_path, question, query
     ("Hà Nội có bao nhiêu phường?", "Hà Nội", "phường ", "phường"),
     ("Hiện nay tỉnh Nghệ An có mấy xã?", "Nghệ An", "xã ", "xã"),
     ("Số xã của tỉnh Lào Cai là bao nhiêu?", "Lào Cai", "xã ", "xã"),
-    ("Thành phố Hồ Chí Minh có bao nhiêu phường, xã?", "Hồ Chí Minh", "", "đơn vị hành chính cấp xã"),
+    ("Thành phố Hồ Chí Minh có bao nhiêu phường, xã?", "Hồ Chí Minh", "phường |xã ", "phường và xã"),
 ])
 def test_ward_count_in_a_province_uses_counting_query(tmp_path, question, province, kind, label):
     router = QuestionRouter(tmp_path / "missing")

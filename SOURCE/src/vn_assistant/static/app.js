@@ -329,7 +329,10 @@ function inputState() {
   $("send").disabled = pending || input.value.trim().length < 2;
   $("province-ask").disabled = pending || !$("province-select").value;
 }
-async function connect() {
+let retryTimer;
+async function connect(attempt = 0) {
+  clearTimeout(retryTimer);
+  $("reconnect").hidden = true;
   const label = $("connection-label");
   const set = (text, state) => {
     label.textContent = text;
@@ -342,13 +345,22 @@ async function connect() {
     if (!s.llm?.ready || !s.kg_ready || !s.faiss_ready) {
       set("Đang chuẩn bị mô hình…", "warming");
       res = await fetch("/v1/system/warmup", { method: "POST", signal: AbortSignal.timeout(90000) });
+      if (res.headers.get("X-VieGo-Mode") === "kg") {
+        set("Chỉ tra cứu hành chính · thiếu Qwen", "down");
+        $("reconnect").hidden = false;
+        return;
+      }
       if (!res.ok) throw new Error();
     }
     set("Sẵn sàng", "ready");
   } catch (_) {
     // Loading on a busy CPU can outlast one warmup request; keep trying instead of giving up.
     set("Mô hình chưa sẵn sàng · đang thử lại…", "down");
-    setTimeout(connect, 5000);
+    if (attempt < 3) retryTimer = setTimeout(() => connect(attempt + 1), 5000 * 2 ** attempt);
+    else {
+      set("Chưa nạp được mô hình", "down");
+      $("reconnect").hidden = false;
+    }
   }
 }
 function errorText(status) {
@@ -361,7 +373,7 @@ async function submit(text) {
   text = text.trim();
   if (pending || text.length < 2 || text.length > 2000) return;
   const history = messages
-    .filter((m) => !m.error)
+    .filter((m, i) => !m.error && !(m.role === "user" && messages[i + 1]?.error))
     .slice(-12)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 12000) }));
   messages.push({ role: "user", content: text });
@@ -372,7 +384,7 @@ async function submit(text) {
     const res = await fetch("/v1/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text, top_k: 3, history }),
+      body: JSON.stringify({ question: text, history }),
       signal: AbortSignal.timeout(90000),
     });
     let result;
@@ -449,5 +461,6 @@ $("new-chat").onclick = () => {
 };
 render();
 loadMap();
+$("reconnect").onclick = () => connect();
 connect();
 addEventListener("load", inputState); // re-measure the textarea once fonts/CSS are applied

@@ -17,7 +17,7 @@ from typing import Literal
 from .config import SETTINGS
 from .embedding import EmbeddingConfig
 from .faiss_store import FaissRetriever
-from .llm import LLMConfig, LLMContextError, LLMError, create_generator
+from .llm import LLMConfig, LLMContextError, LLMError, TransformerGenerator, create_generator
 from .normalization import clean_text
 from .question_processing import QuestionProcessor
 from .router import QuestionRouter, extract_query_plan
@@ -39,7 +39,7 @@ _answer_cache_lock = threading.Lock()
 _answer_caches: "weakref.WeakKeyDictionary[Any, OrderedDict]" = weakref.WeakKeyDictionary()
 ANSWER_CACHE_SIZE = 256
 # A KG that could not re-confirm evidence may succeed on retry, so that abstain must not stick.
-_TRANSIENT_ABSTAINS = ("kg_refresh_failed", "kg_service_unavailable", "kg_snapshot_membership_changed", "invalid_refreshed_kg_rows")
+_TRANSIENT_ABSTAINS = ("RAG search failed", "KG query failed", "KG chưa được nạp", "FAISS chưa được lập chỉ mục", "kg_refresh_failed", "kg_service_unavailable", "kg_snapshot_membership_changed", "invalid_refreshed_kg_rows")
 _static_dir = Path(__file__).parent / "static"
 app.mount("/assets", StaticFiles(directory=_static_dir, check_dir=False), name="assets")
 
@@ -51,7 +51,7 @@ def assistant_ui():
 
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=2, max_length=2000)
-    top_k: int = Field(default=5, ge=1, le=20)
+    top_k: int = Field(default=SETTINGS.top_k, ge=1, le=20)
 
     @field_validator("question")
     @classmethod
@@ -91,8 +91,7 @@ def get_kg() -> SparqlService | None:
     return None
 
 
-@single_instance
-def get_faiss() -> FaissRetriever | MetadataFaissRetriever | None:
+def _load_faiss() -> FaissRetriever | MetadataFaissRetriever | None:
     if not SETTINGS.faiss_metadata_path.exists():
         return None
     config = EmbeddingConfig(model_name=SETTINGS.embedding_model, device=SETTINGS.embedding_device)
@@ -169,7 +168,8 @@ def cached_answer(service, question: str, top_k: int) -> dict[str, Any]:
         return result
     result = copy.deepcopy(hit)
     result["cached"] = True
-    result["timings_ms"] = {**result.get("timings_ms", {}), "total": round((perf_counter() - started) * 1000, 3)}
+    result["original_timings_ms"] = result.get("timings_ms", {})
+    result["timings_ms"] = {"total": round((perf_counter() - started) * 1000, 3)}
     return result
 
 
@@ -211,12 +211,22 @@ def classify(request: QuestionRequest, router=Depends(get_router)) -> dict[str, 
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@single_instance
+def get_faiss():
+    try:
+        return _load_faiss()
+    except (RuntimeError, OSError, ValueError, ImportError) as exc:
+        raise HTTPException(503, "Không nạp được chỉ mục hoặc mô hình truy xuất.") from exc
+
+
 @app.post("/v1/rag/search")
 def rag_search(request: RagRequest, retriever=Depends(get_faiss)) -> dict[str, Any]:
     if retriever is None:
         raise HTTPException(status_code=503, detail="FAISS index chưa sẵn sàng")
     try:
         return {"results": retriever.search(request.question, request.top_k, request.domain)}
+    except (RuntimeError, OSError, ImportError) as exc:
+        raise HTTPException(503, "Chưa thể tìm kiếm. Kiểm tra mô hình E5 và dữ liệu truy xuất.") from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -290,6 +300,11 @@ def system_warmup(generator=Depends(get_generator)) -> dict[str, Any]:
         with _warmup_lock:
             if get_kg() is None:
                 raise HTTPException(status_code=503, detail="KG chưa sẵn sàng")
+            if (isinstance(generator, TransformerGenerator) and SETTINGS.llm_backend == "transformers" and SETTINGS.llm_local_files_only
+                    and Path(SETTINGS.llm_model).is_absolute() and not any(Path(SETTINGS.llm_model).glob("*.safetensors"))
+                    and not any(Path(SETTINGS.llm_model).glob("pytorch_model*.bin"))):
+                raise HTTPException(503, "Thiếu trọng số Qwen. Vẫn có thể tra cứu hành chính bằng KG.",
+                                    headers={"X-VieGo-Mode": "kg"})
             retriever = get_faiss()
             if retriever is None:
                 raise HTTPException(status_code=503, detail="Dữ liệu truy xuất chưa sẵn sàng")

@@ -1,8 +1,9 @@
 PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
 SELECT ?type (COUNT(DISTINCT ?unit) AS ?count) WHERE {
-  ?unit a vn:Province .
+  ?unit a vn:Province ; vn:name ?name .
+  FILTER(STRSTARTS(LCASE(STR(?name)), "{{prefix}}"))
   OPTIONAL { ?unit vn:isCurrentSnapshot ?current }
   FILTER(!BOUND(?current) || ?current = true)
-  BIND("tỉnh/thành phố trên cả nước theo danh mục hiện hành" AS ?type)
+  BIND("{{label}} trên cả nước theo danh mục hiện hành" AS ?type)
 }
 GROUP BY ?type

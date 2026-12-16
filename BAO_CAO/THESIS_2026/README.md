@@ -1,4 +1,8 @@
-# Báo cáo tốt nghiệp Tri Việt và hồ sơ đối chứng
+# Báo cáo tốt nghiệp VieGo và hồ sơ đối chứng
+
+Bản cập nhật ngày 16/12/2026 dùng tên VieGo. Tri Việt là tên ở mốc nghiên cứu, được giữ trong tên tệp để các liên kết cũ còn hoạt động. Ưu tiên bản theo mẫu TDTU gồm 62 trang [Word](output/docx/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026_mau_TDTU.docx) và [PDF](output/pdf/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026_mau_TDTU.pdf). Bản thường gồm 57 trang. Xem Phụ lục D để phân biệt D0 tại thời điểm nghiên cứu với bản ứng dụng. Hai bản xuất có mã kiểm tra riêng trong qa_manifest.json.
+
+## Hồ sơ gốc và bản thường
 
 Bản bàn giao ngày 18/11/2026 dựa trên hai PDF người dùng cung cấp, mã nguồn thực tế và artifacts nghiên cứu ngày 30–31/10. Tên đề tài, Nguyễn Anh Kiệt — 52300123, Trần Cao Phong — 52300144 và GVHD **TS. Trần Thanh Phước** đã được người dùng xác nhận.
 
@@ -9,7 +13,7 @@ Bản bàn giao ngày 18/11/2026 dựa trên hai PDF người dùng cung cấp, 
 - [Nghiệm thu D1 và độ trễ](markdown/11_NGHIEM_THU_D1.md).
 - [Bằng chứng chạy D1](../../artifacts/research_validation_2026-11-18/README.md) và [phiếu chấm câu trả lời](../../artifacts/research_validation_2026-11-18/answer_review.csv).
 
-Bản xuất đã kiểm tra có **56 trang**, sáu chương; mỗi chương gồm giới thiệu, công trình liên quan, phương pháp/dữ liệu, thực nghiệm và kết luận. Các chương nguồn ở markdown/CHUONG_01.md đến CHUONG_06.md. Có tóm tắt Việt/Anh, mục lục, danh mục hình/bảng/ký hiệu, tài liệu tham khảo và phụ lục. Word và PDF dùng cùng bản bố cục; qa_manifest.json lưu số trang, hash và kết quả rà soát.
+Bản thường ở mốc tháng 11 có **56 trang**, sáu chương; mỗi chương gồm giới thiệu, công trình liên quan, phương pháp/dữ liệu, thực nghiệm và kết luận. Các chương nguồn ở markdown/CHUONG_01.md đến CHUONG_06.md. Có tóm tắt Việt/Anh, mục lục, danh mục hình/bảng/ký hiệu, tài liệu tham khảo và phụ lục. Word và PDF dùng cùng bản bố cục; qa_manifest.json lưu số trang, hash và kết quả rà soát.
 
 ## Phạm vi kết quả
 
@@ -36,7 +40,9 @@ export FAISS_METADATA_PATH=../artifacts/research_expansion_2026-10-30/artifacts/
 
 Dùng mps/cuda chỉ khi máy hỗ trợ. Không thay output vào server đang hoạt động. Chạy lại benchmark có thể khác nhỏ theo phần cứng và phiên bản; giữ config/hash và báo cáo mới riêng. Hướng dẫn này chưa thay bằng chứng cài mới trên một máy độc lập.
 
-## Dựng lại báo cáo
+## Dựng lại báo cáo lịch sử
+
+Các script dưới đây thuộc đợt bàn giao cũ. Chạy trên bản sao để tránh ghi đè mục lục, ảnh và phụ lục đã cập nhật. Dùng hai tệp Word hiện tại trong output/docx làm bản chỉnh sửa và xuất PDF cùng tên.
 
 Phụ thuộc Python: python-docx, pypdf, pdfplumber, Pillow; matplotlib nếu dựng lại biểu đồ. Chạy từ gốc DATN:
 

@@ -1,5 +1,11 @@
 # Kiểm thử và đánh giá hệ thống
 
+## Bản kiểm tra 16/12/2026
+
+523/523 ca pytest gồm 100 ca mới. KG đạt 17/17. Router đạt 25/26 với bộ nhãn gốc. Câu tra mã kèm mô tả có nhãn hybrid nhưng quy tắc hiện tại chọn KG để tránh suy diễn mã. Chưa thay đổi nhãn đánh giá. Chrome đạt 28/28, kiểm tra 7 chiều rộng. 56/65 ca TestClient đạt khi thiếu mô hình, gồm cả kiểm thử lỗi. Xem [kết quả cục bộ](../../artifacts/qa_2026-12-16/results.json).
+
+## Đối chứng lịch sử
+
 Đợt nghiên cứu 30–31/10/2026 đã bổ sung release riêng: 38.993 tài liệu, 7 cấu hình trên hai corpus, 263 câu silver và 16 câu phát triển thủ công. Xem [RESEARCH_EXPANSION.md](RESEARCH_EXPANSION.md) và [báo cáo số đo](../../artifacts/research_expansion_2026-10-30/RESEARCH_REPORT.md). Có 353 unit test đạt trong đợt này. Đây là kết quả nghiên cứu sơ bộ, không thay các báo cáo lịch sử hoặc bộ dữ liệu ứng dụng đang chạy.
 
 > Đối chiếu code và báo cáo ngày **25/10/2026**. Đợt sửa tra mã đã chạy 350 unit test và bộ HTTP mở rộng 65 ca; UI được chạy lại bằng Chromium với 33 kiểm tra. Kết quả KG/router/retrieval và HTTP của đợt cập nhật corpus trước đó được giữ riêng.

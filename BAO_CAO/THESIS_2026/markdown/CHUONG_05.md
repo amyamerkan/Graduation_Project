@@ -18,7 +18,7 @@ RRF là phương pháp gộp thứ hạng đã được công bố [4]. Thí ngh
 
 ### 5.3.1 Phiên bản và môi trường
 
-D0 dùng 31.949 tài liệu, 33.169 vector và các artifacts đang hoạt động trước mở rộng. D1 dùng 38.993 tài liệu, 41.280 vector và graph xây lại từ dữ liệu candidate. Các mô hình embedding là E5 pretrained, cùng chiều 768 và cùng giao thức query/passage. Không có fine-tune E5 hoặc Qwen trong thí nghiệm này.
+D0 thí nghiệm dùng 31.949 tài liệu, 33.169 vector và các artifacts đang hoạt động trước mở rộng. D1 dùng 38.993 tài liệu, 41.280 vector và graph xây lại từ dữ liệu candidate. Các mô hình embedding là E5 pretrained, cùng chiều 768 và cùng giao thức query/passage. Không có fine-tune E5 hoặc Qwen trong thí nghiệm này.
 
 Máy kiểm kê báo cáo là macOS trên arm64 với bộ nhớ 16 GiB; cấu hình encoding trong artifacts ghi thiết bị MPS và batch size 16 cho các lượt refresh. Thời điểm kiểm kê phần cứng không thay cho một log đo nhiệt độ, mức tải hoặc bộ nhớ cực đại tại từng lượt chạy. Vì vậy, chương không đưa ra kết luận về khả năng mở rộng hạ tầng hoặc tốc độ giữa các phương pháp từ những thông tin chưa được đo.
 

@@ -4,7 +4,7 @@
 
 Việc tra cứu một địa danh Việt Nam ngày càng đòi hỏi xác định cả tên gọi, cấp hành chính và thời điểm mà thông tin được ghi nhận. Cùng một mã đơn vị có thể xuất hiện ở nhiều danh mục lịch sử với tên khác nhau. Một địa chỉ du lịch trong bài giới thiệu cũ có thể vẫn dùng huyện hoặc tỉnh trước sắp xếp, trong khi người dùng hỏi bằng tên tỉnh hiện tại. Nếu hệ thống chỉ tìm những đoạn văn gần nghĩa và để mô hình ngôn ngữ suy diễn phần còn thiếu, câu trả lời có thể trôi chảy nhưng không đáp ứng điều kiện người dùng yêu cầu.
 
-Đồ án nghiên cứu và xây dựng Tri Việt, hệ thống hỏi đáp bằng tiếng Việt về địa giới hành chính cũ và mới cùng thông tin du lịch Việt Nam. Chương này xác định vấn đề, câu hỏi nghiên cứu, phạm vi thực hiện và loại bằng chứng cần có. Việc làm rõ phạm vi ngay từ đầu giúp đánh giá sản phẩm theo khả năng thực tế, thay vì đồng nhất một giao diện trò chuyện hoạt động được với một hệ thống đã giải quyết đầy đủ bài toán không gian và thời gian.
+Đồ án nghiên cứu và xây dựng VieGo, hệ thống hỏi đáp bằng tiếng Việt về địa giới hành chính cũ và mới cùng thông tin du lịch Việt Nam. Chương này xác định vấn đề, câu hỏi nghiên cứu, phạm vi thực hiện và loại bằng chứng cần có. Việc làm rõ phạm vi ngay từ đầu giúp đánh giá sản phẩm theo khả năng thực tế, thay vì đồng nhất một giao diện trò chuyện hoạt động được với một hệ thống đã giải quyết đầy đủ bài toán không gian và thời gian.
 
 Một lỗi thực tế có tính điển hình là câu hỏi “00008 thuộc địa phương nào” từng nhận một địa chỉ điểm du lịch ở Điện Biên. Đoạn địa chỉ đó có nguồn trong corpus nhưng không xác nhận mã 00008. Như vậy, có trích dẫn chưa đủ để chứng minh câu trả lời đúng với câu hỏi. Sau sửa, luồng tra mã bắt buộc lấy bản ghi KG, giữ số 0 đầu, kiểm tra điều kiện và dựng câu trực tiếp. Trên snapshot đang lưu ngày 24/10/2026, mã này gắn với Phường Ngọc Hà, Thành phố Hà Nội. Đây là kết luận trong phạm vi danh mục của ứng dụng, không phải xác nhận pháp lý độc lập cho mọi thời điểm.
 
@@ -36,7 +36,7 @@ RQ4 xác định mức độ đáp ứng kế hoạch triển khai. Một đồ 
 
 Mục tiêu kỹ thuật là xây dựng pipeline thu thập có provenance, biểu diễn các danh mục hành chính theo phiên bản, tạo nhánh tìm kiếm văn bản và tích hợp giao diện hỏi đáp có trích dẫn. Mục tiêu nghiên cứu là thiết lập các baseline, xây dựng dữ liệu mở rộng có thể kiểm kê, thử biến thể lai và trình bày kết quả kèm giới hạn. Hai nhóm mục tiêu liên hệ với nhau nhưng có tiêu chí đánh giá khác nhau: kiểm thử API đo hành vi phần mềm, còn chỉ số truy xuất đo khả năng tìm tài liệu theo nhãn đã biết.
 
-Đóng góp thứ nhất là sản phẩm Tri Việt với đường tra mã theo KG và đường chọn mệnh đề bằng LLM. Đóng góp thứ hai là bộ dữ liệu nghiên cứu mở rộng giữ đồng thời snapshot, liên kết chuyển đổi, dòng đối chiếu có ngày và thông tin điểm tham quan. Đóng góp thứ ba là thực nghiệm bảy cấu hình trên hai phiên bản corpus, có ablation và phân tích theo loại câu hỏi. Những đóng góp này tạo thành kết quả sơ bộ có thể tái kiểm tra; chưa đủ để khẳng định một thuật toán mới có tính tổng quát toàn cầu.
+Đóng góp thứ nhất là sản phẩm VieGo với đường tra mã theo KG và đường chọn mệnh đề bằng LLM. Đóng góp thứ hai là bộ dữ liệu nghiên cứu mở rộng giữ đồng thời snapshot, liên kết chuyển đổi, dòng đối chiếu có ngày và thông tin điểm tham quan. Đóng góp thứ ba là thực nghiệm bảy cấu hình trên hai phiên bản corpus, có ablation và phân tích theo loại câu hỏi. Những đóng góp này tạo thành kết quả sơ bộ có thể tái kiểm tra; chưa đủ để khẳng định một thuật toán mới có tính tổng quát toàn cầu.
 
 ### 1.3.3 Đối tượng sử dụng và phạm vi
 

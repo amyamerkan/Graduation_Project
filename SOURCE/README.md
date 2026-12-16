@@ -41,7 +41,7 @@ Graduation_Project/
 Mở terminal tại `Graduation_Project/SOURCE`:
 
 ```bash
-../.venv/bin/python -m pip install -e '.[dev]'
+../.venv/bin/python -m pip install -e '.[dev,data]'
 ../.venv/bin/python scripts/download_runtime_models.py --models qwen
 bash scripts/run_assistant.sh
 ```
@@ -116,7 +116,7 @@ Chỉ chạy một lượt build FAISS với cùng cấu hình. Tiến độ ở
 ../.venv/bin/python scripts/verify_ui.py
 ```
 
-Hai script cuối dùng server đang chạy ở cổng 8001 với KG, E5 và Qwen thật. Kiểm tra UI có mô phỏng lỗi mạng và phản hồi sai định dạng. Báo cáo ghi rõ thời gian, phạm vi, chế độ truy xuất và các tình huống đạt/trượt tại `Graduation_Project/artifacts/system_tests/`.
+Kiểm thử đầy đủ cần server ở cổng 8001 với KG, E5 và Qwen. Giao diện có thể kiểm tra riêng khi chỉ có KG bằng `python scripts/verify_ui.py --channel chrome`. Kiểm tra UI có mô phỏng lỗi mạng và phản hồi sai định dạng. Báo cáo ghi rõ thời gian, phạm vi, chế độ truy xuất và các tình huống đạt/trượt tại `Graduation_Project/artifacts/system_tests/`.
 
 Bộ khóa đồng bộ tải/sử dụng E5 và Qwen giảm lỗi tranh chấp MPS. Chi tiết dấu vết SIGSEGV và cách sửa nằm trong mục 10.6 của file giải thích. Khi thử khởi tạo đồng thời, dùng `scripts/verify_concurrent_startup.py` với một server mới khởi động.
 

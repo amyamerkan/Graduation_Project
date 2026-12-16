@@ -22,9 +22,9 @@
 | Trường | Kiểu | Bắt buộc | Ràng buộc |
 |---|---|---|---|
 | `question` | string | Có | 2–2.000 ký tự; chuẩn hóa Unicode NFC, khoảng trắng, bỏ NUL; ít nhất 2 ký tự sau chuẩn hóa |
-| `top_k` | integer | Không | Mặc định 5; từ 1 đến 20 ở HTTP API |
+| `top_k` | integer | Không | Theo TOP_K, mặc định 5, từ 1 đến 20 ở HTTP API |
 
-`top_k` giới hạn số kết quả RAG, không phải số dòng SPARQL hay số mệnh đề trả lời. Biến môi trường `TOP_K` được CLI sử dụng; mặc định request HTTP vẫn là 5 theo Pydantic.
+`top_k` giới hạn số kết quả RAG, không phải số dòng SPARQL hay số mệnh đề trả lời. CLI, API và web cùng dùng `TOP_K` (1–20, mặc định 5). Tham số trong yêu cầu được ưu tiên. Số mục liệt kê do câu hỏi quyết định, tối đa 15 mục mỗi lượt, riêng danh mục tỉnh có thể liệt kê toàn bộ.
 
 ### `RagRequest`
 
@@ -198,7 +198,11 @@ Response từ chối rút gọn:
 
 `partial` có thể do tên khớp nhiều thực thể (`ambiguous_entity`), thiếu trường được hỏi, mệnh đề bị loại hoặc danh sách bị rút gọn (`evidence_truncated`). Client cần hiển thị cảnh báo, không chỉ đọc `answer`.
 
+Khi `cached=true`, `timings_ms.total` đo lượt đọc hiện tại. Số đo lúc tạo câu trả lời nằm ở `original_timings_ms`. Kết quả mang cảnh báo lỗi truy xuất tạm thời không được lưu đệm.
+
 ## 7. Health và warmup
+
+Nếu thiếu trọng số Qwen tại thư mục cục bộ mặc định, warmup trả HTTP 503 với header `X-VieGo-Mode: kg` sau khi KG nạp thành công. Web giữ chức năng tra cứu hành chính và nút thử lại. Với các lỗi khởi động khác, web thử lại sau 5, 10 và 20 giây. Tìm kiếm RAG trả 503 khi không nạp được encoder hoặc chỉ mục.
 
 `GET /health` trả `status`, `router_ready`, `kg_ready`, `faiss_ready`, `artifacts_present`, `llm`, `retrieval_mode`, `capabilities`. Tên mode là `full_faiss`, `lexical_candidates_faiss` hoặc `unavailable`.
 

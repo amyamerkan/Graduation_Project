@@ -3,6 +3,7 @@ SELECT ?unit ?name ?code WHERE {
   ?unit a vn:Province ; vn:name ?name .
   OPTIONAL { ?unit vn:isCurrentSnapshot ?current }
   FILTER(!BOUND(?current) || ?current = true)
+  FILTER("{{exact_name}}" = "" || STR(?name) = "{{exact_name}}")
   OPTIONAL { ?unit vn:code ?code }
 }
 ORDER BY ?name

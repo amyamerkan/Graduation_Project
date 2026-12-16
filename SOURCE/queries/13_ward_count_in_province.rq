@@ -1,11 +1,11 @@
 PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
 SELECT ?type (COUNT(DISTINCT ?ward) AS ?count) WHERE {
-  ?ward a vn:Ward ; vn:name ?wardName ; vn:locatedIn ?province .
-  OPTIONAL { ?ward vn:isCurrentSnapshot ?current }
-  FILTER(!BOUND(?current) || ?current = true)
-  FILTER(STRSTARTS(LCASE(STR(?wardName)), LCASE("{{kind}}")))
   ?province a vn:Province ; vn:name ?provinceName .
   FILTER(CONTAINS(LCASE(STR(?provinceName)), LCASE("{{province}}")))
-  BIND(CONCAT("{{label}}", " thuộc ", STR(?provinceName), " theo danh mục hiện hành") AS ?type)
+  BIND(CONCAT("{{label}} thuộc ", STR(?provinceName), " theo danh mục hiện hành") AS ?type)
+  OPTIONAL {
+    ?ward a vn:Ward ; vn:name ?wardName ; vn:locatedIn ?province ; vn:isCurrentSnapshot true .
+    FILTER(REGEX(STR(?wardName), "^({{kind}})", "i"))
+  }
 }
 GROUP BY ?type

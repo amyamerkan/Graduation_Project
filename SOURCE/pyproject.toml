@@ -8,6 +8,7 @@ version = "1.2.0"
 description = "Knowledge Graph + FAISS RAG + LLM with evidence cross-check for Vietnamese administrative geography and tourism"
 requires-python = ">=3.10"
 dependencies = [
+  "filelock>=3.13,<4",
   "rdflib>=7.1,<8",
   "ijson>=3.3,<4",
   "numpy>=1.26,<3",
@@ -28,7 +29,7 @@ dependencies = [
 vn-assistant = "vn_assistant.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3,<10", "httpx>=0.27,<1", "playwright>=1.55,<2"]
+dev = ["beautifulsoup4>=4.13,<5", "requests>=2.32,<3", "vietnam-provinces==2026.9.0; python_version >= '3.12'", "pytest>=8.3,<10", "httpx>=0.27,<1", "playwright>=1.55,<2"]
 data = ["requests>=2.32,<3", "beautifulsoup4>=4.13,<5", "vietnam-provinces==2026.9.0; python_version >= '3.12'"]
 
 [tool.setuptools]
@@ -38,7 +39,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-vn_assistant = ["prompt_templates/*.txt", "static/*.html", "static/*.css", "static/*.js", "static/*.svg"]
+vn_assistant = ["prompt_templates/*.txt", "static/*.html", "static/*.css", "static/*.js", "static/*.svg", "static/*.json", "static/fonts/*.woff2", "static/fonts/LICENSE.txt"]
+
+[tool.setuptools.data-files]
+"share/vn_assistant/queries" = ["queries/*.rq"]
+"share/vn_assistant/ontology" = ["ontology/*.ttl"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

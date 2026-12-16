@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,6 +22,10 @@ def main() -> None:
     parser.add_argument("--models", choices=["qwen", "e5", "all"], default="all")
     args = parser.parse_args()
     names = list(MODELS) if args.models == "all" else [args.models]
+    # Reserve space for the temporary recovery vectors and the operating system.
+    needed = sum({"qwen": 1300, "e5": 1150}[name] for name in names) + 1400
+    if shutil.disk_usage(WORKSPACE_ROOT).free < needed * 1024**2:
+        raise SystemExit(f"Cần khoảng {needed} MiB trống cho lần tải này và phần dự phòng. Hãy giải phóng dung lượng trước.")
     for name in names:
         model, revision = MODELS[name]
         folder = WORKSPACE_ROOT / "models/Qwen3-0.6B" if name == "qwen" else None

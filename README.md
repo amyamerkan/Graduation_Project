@@ -58,7 +58,7 @@ Graduation_Project/
 
 ## Cài đặt và chạy
 
-Cần Python 3.10 trở lên và khoảng 4 GB RAM trống. Chạy được trên CPU.
+Dùng Python 3.12 trở lên cho bộ kiểm thử dữ liệu đầy đủ. Ứng dụng cần Python 3.10 trở lên và khoảng 4 GB RAM trống. Chạy được trên CPU.
 
 Git không chứa trọng số mô hình (`*.safetensors`) và file chỉ mục FAISS (`vn.index`). Lần đầu chạy cần tải mô hình và dựng lại chỉ mục.
 
@@ -66,7 +66,7 @@ Git không chứa trọng số mô hình (`*.safetensors`) và file chỉ mục 
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -e "SOURCE[dev]"
+.\.venv\Scripts\python -m pip install -e "SOURCE[dev,data]"
 Set-Location SOURCE
 $env:PYTHONPATH = "src"; $env:PYTHONUTF8 = "1"
 ..\.venv\Scripts\python scripts\download_runtime_models.py --models all
@@ -78,7 +78,7 @@ $env:PYTHONPATH = "src"; $env:PYTHONUTF8 = "1"
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -e 'SOURCE[dev]'
+.venv/bin/python -m pip install -e 'SOURCE[dev,data]'
 cd SOURCE
 ../.venv/bin/python scripts/download_runtime_models.py --models all
 ../.venv/bin/python scripts/rebuild_index_from_metadata.py --device cpu   # Mac Apple Silicon: --device mps
@@ -126,11 +126,17 @@ python scripts/verify_ui.py                  # 28 kiểm tra giao diện (cần 
 python scripts/probe_questions.py out.json   # 47 câu hỏi ngoài tập huấn luyện
 ```
 
-Kết quả gần nhất, tháng 12/2026:
+### Kiểm tra cục bộ ngày 16/12/2026
+
+Đã chạy 523/523 ca pytest, 17/17 ca KG, 25/26 ca router và 28/28 bước Chrome. Bộ chat qua TestClient đạt 56/65 khi không có trọng số Qwen, E5 và chỉ mục đầy đủ. Chi tiết và giới hạn ở [nhật ký sửa lỗi](SUA_LOI_1612.txt).
+
+Khi chỉ cần tra hành chính, có thể chạy server sau khi cài thư viện, trước bước tải mô hình. Giao diện báo chế độ giới hạn khi thiếu Qwen. Tra cứu mã trên bản đồ, đếm và liệt kê theo KG vẫn hoạt động. Để kiểm tra đường RAG/LLM đầy đủ, tải cả hai mô hình và dựng chỉ mục như hướng dẫn ở trên. Nếu máy có Chrome, chạy `python scripts/verify_ui.py --channel chrome` từ SOURCE. Nếu dùng Chromium của Playwright, cài bằng `python -m playwright install chromium`.
+
+### Kết quả lịch sử trước bản sửa tháng 12/2026
 
 | Bộ kiểm thử | Kết quả |
 |---|---|
-| Unit test | 418 đạt; 5 test cập nhật dữ liệu cần gói `vietnam-provinces` (Python ≥ 3.12, extra `data`) |
+| Unit test | 418 đạt trong môi trường cũ. 5 test cập nhật dữ liệu cần gói `vietnam-provinces` (Python ≥ 3.12, extra `data`) |
 | Truy vấn KG mẫu | 17/17 |
 | Router | 25/26 (0,96) |
 | Ca HTTP hệ thống | 65/65 |

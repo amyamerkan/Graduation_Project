@@ -104,6 +104,8 @@ def render_kg_fact(field: str, value: Any, entity_name: str = "") -> str:
     rendered = _value(value)
     if field == "count" and not re.fullmatch(r"\d+", rendered):
         raise ValueError("Số lượng KG phải là số nguyên không âm")
+    if field in {"name", "wardName"} and rendered.startswith("xã "):
+        return "X" + rendered[1:]
     if field == "type":
         local_name = rendered.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
         rendered = _CLASS_LABELS.get(local_name, rendered)
@@ -122,6 +124,8 @@ def _vn_date(value: str) -> str:
 
 def _shown(field: str, value: Any) -> str:
     rendered = _value(value)
+    if field in {"name", "wardName"} and rendered.startswith("xã "):
+        return "X" + rendered[1:]
     if field == "type":
         local_name = rendered.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
         return _CLASS_LABELS.get(local_name, rendered)

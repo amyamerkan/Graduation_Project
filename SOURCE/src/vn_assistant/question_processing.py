@@ -14,7 +14,7 @@ from .question_normalization import _PREFIX, build_name_index, normalize_questio
 VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 # The KG is the whole answer for these; text search must not fill an empty result with unrelated passages.
 # Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
-_KG_AUTHORITATIVE = {"01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
+_KG_AUTHORITATIVE = {"13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
                      "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces"}
 _PROVINCE_LISTS = {"02_wards_in_province", "05_heritage_in_province", "10_tourism_in_province", "13_ward_count_in_province"}
 _HERITAGE_TYPES = {"Heritage", "HeritageSite", "WorldHeritage", "IntangibleHeritage", "TangibleHeritage", "Museum"}
@@ -65,6 +65,13 @@ class QuestionProcessor:
             if old:
                 # "Bình Dương giờ thuộc tỉnh nào?" names a province that no longer exists; its conversion record is the answer.
                 plan["kg"] = {"query": "04_merger_history", "params": {"old_name": old}}
+                plan.pop("kg_fallback", None)
+        # The map already supplies a unique current province. Resolve its exact name without an LLM.
+        named_code = re.fullmatch(r"(.+?) có mã hành chính là gì[?!.]*", classification.question, re.I)
+        if index and named_code and not plan.get("constraints", {}).get("unsupported"):
+            name = index.provinces.get(fold_query(_PREFIX.sub("", named_code[1])))
+            if name:
+                plan.update(route="kg", kg={"query": "01_list_provinces", "params": {"exact_name": name}}, rag=None)
                 plan.pop("kg_fallback", None)
         match_places = getattr(self.router, "match_tourism_places", lambda question: [])
         named_places = match_places(classification.question) if classification.domain == "tourism" else []

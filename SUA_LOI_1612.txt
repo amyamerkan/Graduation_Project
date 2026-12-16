@@ -1,0 +1,172 @@
+VIEGO — NHẬT KÝ SỬA LỖI VÀ KIỂM THỬ
+16/12/2026 | Graduation_Project | Mốc gốc 55f20a5
+
+Sửa trực tiếp trên máy, nhánh main. Không tạo nhánh, không commit, không push.
+Các đường dẫn bên dưới tính từ thư mục Graduation_Project.
+Phạm vi báo cáo là hai bản xuất của BAO_CAO/THESIS_2026. Giữ nguyên mẫu trường,
+các tài liệu tham khảo như BAO_CAO/Đồ Án.docx, dữ liệu gốc và số đo lịch sử.
+
+1. KẾT QUẢ SAU SỬA
+
+• pytest đạt 523/523, gồm 100 ca mới. Có một cảnh báo FastAPI/Starlette
+  về httpx trong TestClient. Lần chạy cuối kéo dài 12,42 giây.
+• KG đạt 17/17. Router đạt 25/26 với nhãn gốc, đúng miền 26/26.
+• Chrome đạt 28/28 ở hai lượt chạy lại sau khi sửa bài thử mất mạng.
+  Không tràn ngang tại 320, 360, 375, 390, 412, 430 và 768 px.
+• 56/65 ca chat đạt qua FastAPI TestClient với cùng payload và điều kiện
+  chấm của verify_system.py, bỏ điều kiện warmup thành công. Sáu ca trả
+  503 khi thiếu Qwen, ba ca từ chối khi E5 không khả dụng. Lượt hỏi lặp
+  warm_repeat_b không còn lấy câu từ chối do lỗi từ cache.
+• Hai tiến trình dựng chung chỉ mục từ vựng trên bản sao metadata, cùng
+  trả về 33.177 đoạn. SQLite PRAGMA integrity_check trả ok.
+• Đã build và mở wheel kiểm tra 18 tệp .rq, bản đồ, 9 phông WOFF2 và ontology.
+• Hệ thử dùng macOS, Python 3.13.7, Transformers 5.17.0 cài sẵn nằm ngoài
+  khoảng 4.51 đến dưới 5 của dự án. Thư viện thử bổ sung nằm ngoài dự án.
+• Kết quả chi tiết tại artifacts/qa_2026-12-16/results.json.
+  Các tệp artifacts/system_tests và research_validation cũ vẫn giữ nguyên.
+
+2. ĐỐI CHIẾU 31 MỤC TRONG BÁO CÁO KIỂM THỬ
+
+Các số lượng là kết quả trên danh mục current của dự án, mốc 24/10/2026.
+Không dùng các số này để xác nhận pháp lý hoặc tình hình ngoài dữ liệu.
+
+QA-01  Đếm các đơn vị không sáp nhập bằng chính tập mã của truy vấn 18.
+       Kết quả 11 tỉnh/thành, trước đây trả 34.
+QA-02  Lọc hợp các loại được hỏi. Xã và phường cả nước có 3.308,
+       Đà Nẵng có 93. Không cộng đặc khu nếu không được yêu cầu.
+QA-03  Nhận diện đặc khu ở các vị trí trong danh sách loại đơn vị.
+       Toàn quốc có 2.612 xã và đặc khu theo dữ liệu.
+QA-04  Tách câu hỏi loại trừ thành phố khỏi đếm toàn cấp tỉnh.
+       Trả 25 tỉnh khi loại thành phố và 34 khi tính toàn bộ cấp tỉnh.
+QA-05  Xếp hạng từ danh sách tỉnh, giữ cả giá trị 0 và mọi trường hợp
+       đồng hạng. Không cắt kết quả theo giới hạn mặc định của bằng chứng.
+QA-06  Dùng OPTIONAL để đếm 0 với tỉnh có thật. Hà Nội có 0 đặc khu.
+       Nếu không tìm được tỉnh thì không kết luận số lượng bằng 0.
+QA-07  Đọc số lượng sau yêu cầu liệt kê. Hỏi 5 phường trả 5, giới hạn
+       thông thường 15. Nêu rõ khi chỉ trả một phần hoặc không đủ bản ghi.
+QA-08  Nhận diện chủ đề thiếu dữ liệu trong câu nhiều ý, trả partial
+       và nêu phần thiếu. Ví dụ trả 51 phường Hà Nội, chưa có dân số.
+       Chưa phải bộ phân tích mọi câu ghép tiếng Việt.
+QA-09  Hỗ trợ “đơn vị cấp xã”, “đơn vị hành chính cấp xã” và bổ sung
+       từ không dấu. Cả hai cách hỏi ở Hà Nội đều trả 126.
+QA-10  Bỏ lưu cache khi KG hoặc RAG lỗi tạm thời, cho truy vấn lại.
+QA-11  Chuẩn hóa lỗi thiếu encoder hoặc chỉ mục tại /v1/rag/search
+       thành 503. Phân biệt với lỗi dữ liệu đầu vào.
+QA-12  Tách original_timings_ms của lần đầu khỏi timings_ms của lần cache.
+QA-13  API và web dùng chung TOP_K với CLI, mặc định 5, miền 1–20.
+       Giá trị top_k được truyền rõ trong yêu cầu được ưu tiên.
+QA-14  Cho thanh đầu trang co giãn, tách trạng thái xuống hàng riêng,
+       giữ nút tạo hội thoại trong màn hình hẹp.
+QA-15  Bổ sung thư viện thu thập dữ liệu cho nhóm dev và requirements.
+       Hướng dẫn dùng Python từ 3.12 cho bộ đầy đủ.
+QA-16  Đóng gói tài nguyên web, truy vấn và ontology. Bổ sung đường dẫn
+       share/vn_assistant khi không có thư mục nguồn tương ứng.
+       Wheel không chứa corpus, trọng số, KG hay chỉ mục ứng dụng.
+QA-17  Dùng VieGo trong luận văn, ghi nhận tên nghiên cứu Tri Việt.
+       Hình 4.2 dùng ảnh Chrome mới. Giữ tên tệp cũ để bảo toàn liên kết.
+QA-18  Cập nhật 18 mẫu SPARQL trong chương 4, 6 và phân biệt mốc cũ 10 mẫu.
+QA-19  Phân biệt D0 thí nghiệm 33.169 vector với 33.177 đoạn hiện tại.
+       Hồ sơ Vịnh Hạ Long có cùng ID nhưng văn bản khác nhau. D1 có 276
+       ký tự, D0 hiện tại có 6.118. Không thay số đo gốc hoặc khẳng định
+       đã tái dựng được nguyên trạng D0 lịch sử.
+QA-20  Phân tách các mốc 353, 423, 523 ca và các bộ UI, HTTP theo phiên bản.
+       Không ghi đè hash kiểm thử nghiệm thu tháng 11.
+QA-21  Ưu tiên bản _mau_TDTU theo mẫu trường. Word và PDF tương ứng
+       62 trang khi xuất bằng LibreOffice. Bản thường 57 trang. Đã cập nhật
+       số trang mục lục, hình, bảng, bố cục phụ lục và qa_manifest.json.
+       Khi mở bằng Word khác máy có thể cần cập nhật trường và kiểm tra lại.
+QA-22  Phụ lục D ghi rõ tên hai tệp D1 và SHA-256 từng tệp.
+QA-23  Thu gọn bố cục bản đồ, ẩn bản đồ mini ở màn rất hẹp.
+QA-24  Dừng tự thử khi thiếu trọng số Qwen cục bộ và KG đã nạp được.
+       Với lỗi khác, thử lại sau 5, 10, 20 giây rồi chuyển sang nút thủ công.
+QA-25  Đã thêm kiểm tra dung lượng khi tải và cho phép tra cứu KG từ
+       bản đồ không cần Qwen. Chưa tải trọng số, chưa dựng vn.index và
+       chưa nghiệm thu đủ mô hình. Máy chỉ còn khoảng 3,5 GiB khi kiểm tra.
+QA-26  Đã đối chiếu câu mã 00070 ngày 30/06/2025 kèm mô tả. Hệ thống dùng
+       KG theo nguyên tắc tra mã, nhãn hiện là hybrid. Giữ nguyên nhãn gốc
+       để tránh làm tăng điểm giả tạo. Cần duyệt tiêu chí cho câu hỗn hợp.
+QA-27  Khi gửi lịch sử, loại cả câu hỏi có phản hồi lỗi và thông báo lỗi.
+       Người dùng vẫn có thể chọn thử lại câu đã thất bại.
+QA-28  Cảnh báo khi chưa xác minh loại điểm đến như bãi biển, chùa, bảo tàng.
+       Không suy diễn tổng từ một trang truy vấn đã chạm giới hạn. Chưa bổ sung
+       bộ nhãn loại điểm đến hoặc kiểm định riêng chất lượng gợi ý du lịch.
+QA-29  Thêm khóa tệp liên tiến trình trước khi dựng SQLite từ vựng.
+       Đã kiểm thử hai tiến trình cùng đích, chưa đo tải dài hạn.
+QA-30  Ghi rõ giới hạn của điểm truy xuất và bộ kiểm thử phát triển.
+       Chưa có người chấm độc lập, chưa có kết quả mới trên tập mù.
+QA-31  Chuẩn hóa tiền tố “xã” khi hiển thị tên, giữ dữ kiện gốc để đối chiếu.
+       Số đếm không phân biệt hoa thường. Chưa xác nhận với cơ quan nguồn.
+
+3. BỔ SUNG KỸ THUẬT VÀ CÁCH KIỂM TRA LẠI
+
+Đã sửa kỳ vọng cũ coi “phường, xã” là mọi loại đơn vị cấp xã. Bộ hồi quy
+kiểm tra đủ 34 lựa chọn bản đồ, tổ hợp loại, giới hạn danh sách, số 0,
+đồng hạng, câu nhiều ý, lỗi truy xuất và cache. Script verify_ui.py có
+tham số --channel chrome, đo 7 chiều rộng và chờ lỗi của tin nhắn mới nhất.
+Đã đồng bộ README, tài liệu API, đánh giá và phần nguồn Markdown liên quan.
+Không thay đổi kiến trúc ba lớp, không huấn luyện lại mô hình.
+
+Từ gốc dự án, trong môi trường Python 3.12 trở lên đã kích hoạt trên macOS:
+  python -m pip install -e 'SOURCE[dev,data]'
+  cd SOURCE
+  python -m pytest -q tests
+  python -m vn_assistant.cli serve --port 8001
+Từ cửa sổ khác, cùng môi trường và thư mục SOURCE:
+  python scripts/verify_ui.py --channel chrome --output ../artifacts/ui_retest
+
+Sau khi có đủ dung lượng và kết nối tới kho mô hình, dừng server trước khi
+dựng lại chỉ mục. Các lệnh chuẩn trong SOURCE dành cho lần cài thiếu vn.index:
+  python scripts/download_runtime_models.py --models all
+  python scripts/rebuild_index_from_metadata.py --device cpu
+  python -m vn_assistant.cli serve --port 8001
+Xác nhận POST /v1/system/warmup trả 200, /health cho full_faiss và llm.ready.
+Sau đó chạy từ cửa sổ khác:
+  python scripts/verify_system.py --output ../artifacts/backend_retest.json
+Không thay kết quả nghiệm thu cũ bằng lượt thử thiếu mô hình.
+
+4. DANH SÁCH TỆP ĐÃ CHỈNH SỬA HOẶC TẠO
+BAO_CAO/THESIS_2026/README.md
+BAO_CAO/THESIS_2026/assets/ui_code_lookup.png
+BAO_CAO/THESIS_2026/markdown/BAO_CAO_DO_AN_TOT_NGHIEP.md
+BAO_CAO/THESIS_2026/markdown/CHUONG_01.md
+BAO_CAO/THESIS_2026/markdown/CHUONG_03.md
+BAO_CAO/THESIS_2026/markdown/CHUONG_04.md
+BAO_CAO/THESIS_2026/markdown/CHUONG_05.md
+BAO_CAO/THESIS_2026/markdown/CHUONG_06.md
+BAO_CAO/THESIS_2026/output/docx/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026.docx
+BAO_CAO/THESIS_2026/output/docx/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026_mau_TDTU.docx
+BAO_CAO/THESIS_2026/output/pdf/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026.pdf
+BAO_CAO/THESIS_2026/output/pdf/Bao_cao_Do_an_Tot_nghiep_Tri_Viet_2026_mau_TDTU.pdf
+BAO_CAO/THESIS_2026/pagination_map.json
+BAO_CAO/THESIS_2026/qa_manifest.json
+README.md
+SOURCE/README.md
+SOURCE/docs/API.md
+SOURCE/docs/EVALUATION.md
+SOURCE/pyproject.toml
+SOURCE/queries/01_list_provinces.rq
+SOURCE/queries/02_wards_in_province.rq
+SOURCE/queries/11_province_count.rq
+SOURCE/queries/13_ward_count_in_province.rq
+SOURCE/queries/16_ward_count_national.rq
+SOURCE/queries/17_ward_count_extreme.rq
+SOURCE/requirements.txt
+SOURCE/scripts/download_runtime_models.py
+SOURCE/scripts/verify_ui.py
+SOURCE/src/vn_assistant/api.py
+SOURCE/src/vn_assistant/config.py
+SOURCE/src/vn_assistant/cross_check.py
+SOURCE/src/vn_assistant/evidence.py
+SOURCE/src/vn_assistant/generation.py
+SOURCE/src/vn_assistant/metadata_retriever.py
+SOURCE/src/vn_assistant/question_normalization.py
+SOURCE/src/vn_assistant/question_processing.py
+SOURCE/src/vn_assistant/router.py
+SOURCE/src/vn_assistant/sparql_service.py
+SOURCE/src/vn_assistant/static/app.js
+SOURCE/src/vn_assistant/static/index.html
+SOURCE/src/vn_assistant/static/style.css
+SOURCE/tests/test_question_processing.py
+SOURCE/tests/test_viego_regression.py
+artifacts/qa_2026-12-16/results.json
+SUA_LOI_1612.txt

@@ -22,7 +22,7 @@ Frontend sử dụng HTML, CSS và JavaScript thuần, được FastAPI phục v
 
 ![Hình 4.1 Kiến trúc thực thi và nhánh nghiên cứu](../assets/architecture.png)
 
-KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ mười mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
+KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ 18 mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
 
 Các dịch vụ được tái sử dụng trong một process qua cơ chế single_instance. Khóa thực thi mô hình tuần tự hóa công việc E5/Qwen trong process để hạn chế tranh chấp tài nguyên, nhất là khi sử dụng MPS. Khóa này không phải cơ chế điều phối nhiều worker hoặc nhiều máy. Vì vậy, hướng dẫn vận hành local ưu tiên một process và không suy ra năng lực phục vụ tải lớn từ việc demo hoạt động được.
 
@@ -64,7 +64,7 @@ Có ba giới hạn cần nêu. Một trích đoạn đúng nguyên văn có th�
 
 Bộ giải quyết tham chiếu dùng các lượt user để tìm chủ đề; không dùng mã hoặc địa danh do assistant bịa trong lịch sử làm bằng chứng. Câu tiếp nối có thể giữ mã và ngày qua nhiều lượt. Nếu người dùng nêu mã mới rõ ràng, mã đó được ưu tiên. Lịch sử mơ hồ hoặc chỉ có một loại mã khác sẽ dẫn tới yêu cầu làm rõ thay vì đoán từ một lượt cũ không liên quan.
 
-Giao diện được rút gọn thành một khung chatbot đơn giản: tiêu đề kèm trạng thái kết nối, nút bắt đầu cuộc trò chuyện mới, danh sách tin nhắn dạng bong bóng và ô nhập câu hỏi. Bot mở đầu bằng một lời chào nêu phạm vi hỏi đáp kèm các câu hỏi gợi ý bấm nhanh; lời chào, cảm ơn được trả lời ngay mà không qua truy xuất. Trong lúc chờ, giao diện hiển thị hiệu ứng đang xử lý và số giây đã trôi qua. Mỗi câu trả lời được diễn đạt thành câu tiếng Việt tự nhiên từ dữ kiện KG (ngày theo dạng dd/mm/yyyy), nhiều đoạn trích được liệt kê theo dòng và các đoạn cùng một trang nguồn dùng chung số trích dẫn; kèm theo là nhãn trạng thái, dấu hiệu đã liên kết ngữ cảnh, thời gian xử lý, nút sao chép và danh sách nguồn minh chứng có thể mở rộng; lỗi mạng, lỗi máy chủ hoặc phản hồi không đọc được được giải thích kèm nút thử lại. Thanh danh sách nhiều cuộc trò chuyện, thẻ câu hỏi gợi ý và hộp thoại phạm vi của bản trước được lược bỏ để người dùng tập trung vào hội thoại. Một cuộc trò chuyện được lưu tại localStorage (tối đa 60 tin nhắn); mỗi lượt gửi kèm tối đa 12 lượt gần nhất làm ngữ cảnh. Nội dung từ máy chủ luôn được hiển thị dưới dạng văn bản và chỉ liên kết nguồn http/https được mở. Trong khi chờ phản hồi, nút gửi bị khóa để tránh gửi trùng; yêu cầu tự hủy sau 90 giây.
+Giao diện VieGo gồm bản đồ, bộ chọn tỉnh/thành và khung hội thoại. Người dùng có thể tra mã từ bản đồ ngay cả khi chưa nạp Qwen. Giao diện hiển thị tình trạng mô hình, cho phép thử lại và phân biệt câu trả lời đầy đủ, trả lời một phần với trường hợp thiếu minh chứng. Mỗi câu trả lời có căn cứ đi kèm nguồn để tra cứu. Trình duyệt lưu tối đa 60 tin nhắn và gửi tối đa 12 tin gần nhất sau khi loại các cặp yêu cầu bị lỗi. Thời gian chờ mỗi lượt hỏi là 90 giây.
 
 ![Hình 4.2 Giao diện chatbot: tra mã và hỏi tiếp nối](../assets/ui_code_lookup.png)
 

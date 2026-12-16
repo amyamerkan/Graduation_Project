@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,7 +20,10 @@ except ImportError:
 def _path(name: str, default: str) -> Path:
     value = os.getenv(name)
     if value is None:
-        return WORKSPACE_ROOT / default if default.startswith(("data/", "artifacts/", "models/")) else PROJECT_ROOT / default
+        if default.startswith(("data/", "artifacts/", "models/")):
+            return WORKSPACE_ROOT / default
+        local = PROJECT_ROOT / default
+        return local if local.exists() else Path(sys.prefix) / "share" / "vn_assistant" / default
     path = Path(value)
     return path if path.is_absolute() else PROJECT_ROOT / path
 
@@ -46,6 +50,8 @@ class Settings:
     embedding_model: str = os.getenv("EMBEDDING_MODEL", "intfloat/multilingual-e5-base")
     embedding_device: str = os.getenv("EMBEDDING_DEVICE", "cpu")
     top_k: int = int(os.getenv("TOP_K", "5"))
+    if not 1 <= top_k <= 20:
+        raise ValueError("TOP_K phải nằm trong khoảng 1–20")
     neo4j_uri: str = os.getenv("NEO4J_URI", "bolt://localhost:7687")
     neo4j_user: str = os.getenv("NEO4J_USER", "neo4j")
     neo4j_password: str = os.getenv("NEO4J_PASSWORD", "change-me")

@@ -1,7 +1,7 @@
 PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
 SELECT ?type (COUNT(DISTINCT ?ward) AS ?count) WHERE {
   ?ward vn:isCurrentSnapshot true ; a vn:Ward ; vn:name ?wardName .
-  FILTER(STRSTARTS(LCASE(STR(?wardName)), LCASE("{{kind}}")))
+  FILTER(REGEX(STR(?wardName), "^({{kind}})", "i"))
   BIND(CONCAT("{{label}}", " trên cả nước theo danh mục hiện hành") AS ?type)
 }
 GROUP BY ?type

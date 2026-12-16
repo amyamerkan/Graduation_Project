@@ -13,6 +13,7 @@ VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 _PREFIX = re.compile(r"^(?:tỉnh|thành phố|phường|xã|thị trấn|đặc khu|quận|huyện|thị xã)\s+", re.I)
 # Question words typed without accents. Only words whose accented form is unambiguous in this domain.
 _WORDS = {
+    "cap xa": "cấp xã", "khong bi": "không bị", "khong tinh": "không tính", "dan so": "dân số", "dien tich": "diện tích",
     "bao nhieu": "bao nhiêu", "may": "mấy", "thuoc": "thuộc", "tinh": "tỉnh", "thanh pho": "thành phố", "phuong": "phường",
     "xa": "xã", "nao": "nào", "co": "có", "la": "là", "gi": "gì", "sap nhap": "sáp nhập", "sap xep": "sắp xếp",
     "o dau": "ở đâu", "dau": "đâu", "o": "ở", "danh sach": "danh sách", "cac": "các", "nhung": "những",

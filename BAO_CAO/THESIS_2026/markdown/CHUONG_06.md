@@ -26,7 +26,7 @@ Vì Qwen3-0.6B chủ yếu chọn mệnh đề, sản phẩm ưu tiên khả nă
 
 ### 6.3.2 Sản phẩm phần mềm
 
-Tri Việt có pipeline dữ liệu, ontology và graph RDF, mười mẫu SPARQL, chỉ mục vector cùng metadata, router, bộ giải quyết hội thoại, dịch vụ trả lời và giao diện local. Đường tra mã không dùng RAG fallback khi thiếu KG và không cần gọi LLM. Đường mô tả có trích dẫn và kiểm tra mệnh đề trong phạm vi cho phép.
+VieGo có pipeline dữ liệu, ontology và graph RDF, 18 mẫu SPARQL, chỉ mục vector cùng metadata, router, bộ giải quyết hội thoại, dịch vụ trả lời và giao diện local. Đường tra mã không dùng RAG fallback khi thiếu KG và không cần gọi LLM. Đường mô tả có trích dẫn và kiểm tra mệnh đề trong phạm vi cho phép.
 
 Bản nghiên cứu mới được giữ riêng với các artifact huấn luyện, chỉ mục, câu hỏi, kết quả chi tiết, phiếu duyệt nhãn và script tái lập. Việc tách release giúp kiểm tra mà không làm thay dữ liệu app đang được sử dụng. Đưa D1 và phương pháp nghiên cứu vào ứng dụng cần một bước tích hợp, kiểm thử end-to-end và kiểm soát rollback riêng.
 

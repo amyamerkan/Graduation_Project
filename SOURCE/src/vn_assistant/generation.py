@@ -36,6 +36,9 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         return head + (f" ({shown} trong {total} bản ghi)" if shown < total else "") + ":\n"
     if total <= 1:
         return ""
+    # A capped page cannot prove the size of the complete catalogue.
+    if query == "10_tourism_in_province" and len(rows) >= kg_plan.get("params", {}).get("limit", len(rows) + 1):
+        return f"Truy vấn tại {where} đã chạm giới hạn. Dưới đây là {shown} địa điểm trong phần dữ liệu đã lấy.\n"
     head = {
         "18_unmerged_provinces": f"Có {total} tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025",
         "01_list_provinces": f"Danh mục hiện hành có {total} tỉnh/thành phố",
@@ -349,6 +352,10 @@ class AnswerService:
             # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" / "X sáp nhập từ tỉnh nào?" are answered by the unit names themselves.
             requested_fields.pop("provinceName", None)
         missing_fields = {field: label for field, label in requested_fields.items() if field not in supported_fields}
+        if topic:
+            missing_fields["unavailable_topic"] = topic
+        if planned_kg.get("query") == "10_tourism_in_province" and re.search(r"\b(bãi biển|chùa|bảo tàng|tâm linh|thác nước)\b", query_text):
+            missing_fields["category"] = "loại địa điểm yêu cầu (danh sách chỉ lọc theo tỉnh)"
         if structured_code and reference.descriptive:
             missing_fields["description"] = "phần mô tả hoặc thông tin mở rộng ngoài tra cứu mã"
         if structured_code and missing_fields:
@@ -400,7 +407,9 @@ class AnswerService:
             warnings.append("ambiguous_entity")
             warnings.append("Tên được hỏi khớp với nhiều thực thể; cần thêm địa phương hoặc mã để xác định thực thể mong muốn.")
         referenced_kg = {item["evidence_id"] for item in citations if item["kind"] == "kg"}
-        if kg_plan.get("query") in _LIST_QUERIES and len(referenced_kg) < list_size(processed.get("kg_results", [])):
+        available = list_size(processed.get("kg_results", []))
+        requested = processed.get("plan", {}).get("requested_limit", available)
+        if kg_plan.get("query") in _LIST_QUERIES and len(referenced_kg) < requested:
             partial = True
             warnings.append("Câu trả lời chỉ trình bày các bản ghi đã chọn; chưa phải danh sách đầy đủ.")
             warnings.append("evidence_truncated")
@@ -420,6 +429,12 @@ class AnswerService:
         if kg_plan.get("query") in _LIST_QUERIES and not ambiguous:
             introduction = _list_intro(kg_plan, processed.get("kg_results", []), len(referenced_kg))
         introduction = "".join(note + "\n" for note in processed.get("plan", {}).get("notes", [])) + introduction
+        capped = kg_plan.get("query") == "10_tourism_in_province" and len(processed.get("kg_results", [])) >= kg_plan.get("params", {}).get("limit", float("inf"))
+        if capped:
+            partial = True
+            warnings.append("tourism_query_limit")
+        if requested > available and kg_plan.get("query") in _LIST_QUERIES and not capped:
+            introduction = f"Dữ liệu chỉ có {available} kết quả trong số {requested} bạn yêu cầu.\n" + introduction
         if missing_fields:
             introduction = "Mình chưa xác nhận được " + ", ".join(missing_fields.values()) + " từ dữ liệu. Đây là phần đã kiểm tra được:\n" + introduction
         body = rendered[0] if len(rendered) == 1 else "\n".join("• " + line for line in rendered)

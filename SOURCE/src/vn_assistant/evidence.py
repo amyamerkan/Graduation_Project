@@ -98,6 +98,10 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             min((rank[doc] for doc in row.get("source_record_ids", []) if doc in rank), default=len(rag_rows))))
     # The province catalogue is short and asked for whole ("Liệt kê 34 tỉnh thành").
     kg_limit = (len(kg_rows) if kg_plan.get("query") == "01_list_provinces" else LIST_SHOWN) if listing else max(1, max_evidence // 2) if rag_rows else max_evidence
+    if kg_plan.get("query") == "17_ward_count_extreme":
+        kg_limit = len(kg_rows)
+    if listing:
+        kg_limit = min(kg_limit, processed.get("plan", {}).get("requested_limit", kg_limit))
     records: list[dict[str, Any]] = []
     seen = set()
     for row in kg_rows:

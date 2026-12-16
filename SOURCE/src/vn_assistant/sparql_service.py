@@ -44,6 +44,16 @@ class SparqlService:
             raise KeyError(f"Không có query: {safe_name}")
         template = path.read_text(encoding="utf-8")
         params = params or {}
+        if query_name == "01_list_provinces":
+            params = {"exact_name": "", **params}
+        if query_name == "11_province_count":
+            only = params.get("province_only") is True
+            params = {"prefix": "tỉnh " if only else "", "label": "tỉnh (không tính thành phố)" if only else "tỉnh/thành phố"}
+        if query_name == "18_unmerged_provinces" and params.get("count_only"):
+            prefix, body = template.split("\n", 1)
+            template = prefix + '\nSELECT (COUNT(DISTINCT ?unit) AS ?count) ("tỉnh/thành phố không sáp nhập" AS ?type) WHERE { { ' + body + ' } }'
+        if "kind" in params and any(k not in {"", "xã ", "phường ", "đặc khu "} for k in params["kind"].split("|")):
+            raise ValueError("Loại đơn vị không hợp lệ")
         missing = set(PLACEHOLDER.findall(template)) - set(params)
         if missing:
             raise ValueError(f"Thiếu tham số: {sorted(missing)}")
@@ -76,6 +86,8 @@ class SparqlService:
         with self._query_lock:
             result = self.graph.query(self._prepare(query))
             rows = [{str(name): str(value) for name, value in row.asdict().items() if value is not None} for row in result]
+        if query_name == "17_ward_count_extreme" and rows:
+            rows = [row for row in rows if row["count"] == rows[0]["count"]]
         if province:
             rows = [row for row in rows if province_matches(province, row.get("provinceName") or
                     (row.get("name", "") if row.get("type", "").rsplit("#", 1)[-1] in {"Province", "HistoricalProvince"} else ""))]

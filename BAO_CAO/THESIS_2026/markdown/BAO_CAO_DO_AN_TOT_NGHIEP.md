@@ -8,7 +8,7 @@ Nguyễn Anh Kiệt - 52300123; Trần Cao Phong - 52300144. GVHD: TS. Trần Th
 
 Nhóm tác giả trân trọng cảm ơn giảng viên hướng dẫn TS. Trần Thanh Phước và Khoa Công nghệ thông tin, Trường Đại học Tôn Đức Thắng. Những yêu cầu về dữ liệu, đối chứng phương pháp và thực nghiệm giúp nhóm định hướng việc xây dựng sản phẩm gắn với bằng chứng có thể kiểm tra. Nhóm cũng ghi nhận đóng góp của các tác giả công trình, thư viện và nguồn dữ liệu được dẫn trong báo cáo.
 
-Báo cáo trình bày các kết quả của hệ thống Tri Việt và những giới hạn còn cần hoàn thiện. Các ý kiến phản biện về chất lượng nhãn, nguồn hành chính và khả năng ứng dụng là cơ sở để nhóm tiếp tục cải thiện đồ án.
+Báo cáo trình bày các kết quả của hệ thống VieGo và những giới hạn còn cần hoàn thiện. Các ý kiến phản biện về chất lượng nhãn, nguồn hành chính và khả năng ứng dụng là cơ sở để nhóm tiếp tục cải thiện đồ án.
 
 # CAM ĐOAN VỀ NGUỒN VÀ KẾT QUẢ
 
@@ -20,7 +20,7 @@ Nguyễn Anh Kiệt                         Trần Cao Phong
 
 # TÓM TẮT
 
-Đồ án xây dựng Tri Việt, hệ thống hỏi đáp văn bản về địa giới hành chính cũ–mới và du lịch Việt Nam theo kiến trúc KG, RAG và mô hình ngôn ngữ. Sản phẩm sử dụng RDFLib/SPARQL cho dữ kiện có cấu trúc, multilingual E5 và FAISS cho truy xuất, Qwen3-0.6B qua Transformers để chọn mệnh đề có minh chứng. Câu hỏi mã hành chính được kiểm tra theo mã, tỉnh và snapshot rồi trả theo mẫu không cần LLM.
+Đồ án xây dựng VieGo (tên nghiên cứu là Tri Việt), hệ thống hỏi đáp văn bản về địa giới hành chính cũ–mới và du lịch Việt Nam theo kiến trúc KG, RAG và mô hình ngôn ngữ. Sản phẩm sử dụng RDFLib/SPARQL cho dữ kiện có cấu trúc, multilingual E5 và FAISS cho truy xuất, Qwen3-0.6B qua Transformers để chọn mệnh đề có minh chứng. Câu hỏi mã hành chính được kiểm tra theo mã, tỉnh và snapshot rồi trả theo mẫu không cần LLM.
 
 Nghiên cứu so sánh bảy cấu hình trên D0 gồm 31.949 tài liệu và D1 gồm 38.993. D1 bổ sung 3.351 đoạn hành chính riêng biệt, 372 điểm du lịch và 3.321 dòng quan sát đối chiếu có ngày; tổng số điểm du lịch là 825. Tập silver có 263 câu, trong đó 211 test gồm 188 câu dương và 23 ca không có snapshot; 16 câu thủ công được giữ riêng. Trên D1 silver test, tổ hợp mã/ngày/tỉnh đạt MRR@10 0,9297, so với E5 0,6181 và RRF 0,6127. Trên bộ thủ công, RRF đạt 0,8854, cao hơn tổ hợp 0,8125. Kết quả hỗ trợ lợi ích có điều kiện, chưa chứng minh ưu thế tổng quát.
 
@@ -30,7 +30,7 @@ Từ khóa: địa giới hành chính; hỏi đáp; Knowledge Graph; RAG; truy 
 
 # ABSTRACT
 
-This thesis develops Tri Viet, a Vietnamese text question answering assistant for administrative changes and tourism. The system combines RDFLib and SPARQL, multilingual E5 embeddings with FAISS, and Qwen3-0.6B through Transformers for selecting evidence-backed claims. Simple administrative-code queries use a structured lookup and deterministic rendering with code, province and snapshot checks.
+This thesis develops VieGo, a Vietnamese text question answering assistant for administrative changes and tourism. The system combines RDFLib and SPARQL, multilingual E5 embeddings with FAISS, and Qwen3-0.6B through Transformers for selecting evidence-backed claims. Simple administrative-code queries use a structured lookup and deterministic rendering with code, province and snapshot checks.
 
 Seven retrieval configurations are compared on the existing corpus D0 with 31,949 documents and the expanded corpus D1 with 38,993 documents. The source-derived silver set contains 263 questions, including a 211-question test split with 188 answerable cases and 23 unsupported-date cases. A previous set of 16 manually authored development questions is reported separately. On D1 silver test, the constrained hybrid achieves MRR@10 of 0.9297, compared with 0.6181 for E5 and 0.6127 for RRF. On the manual development set, ordinary RRF achieves 0.8854 and exceeds the constrained method at 0.8125. These findings support task-specific benefits rather than universal superiority.
 
@@ -45,7 +45,7 @@ Keywords: administrative geography; question answering; knowledge graph; retriev
 
 Việc tra cứu một địa danh Việt Nam ngày càng đòi hỏi xác định cả tên gọi, cấp hành chính và thời điểm mà thông tin được ghi nhận. Cùng một mã đơn vị có thể xuất hiện ở nhiều danh mục lịch sử với tên khác nhau. Một địa chỉ du lịch trong bài giới thiệu cũ có thể vẫn dùng huyện hoặc tỉnh trước sắp xếp, trong khi người dùng hỏi bằng tên tỉnh hiện tại. Nếu hệ thống chỉ tìm những đoạn văn gần nghĩa và để mô hình ngôn ngữ suy diễn phần còn thiếu, câu trả lời có thể trôi chảy nhưng không đáp ứng điều kiện người dùng yêu cầu.
 
-Đồ án nghiên cứu và xây dựng Tri Việt, hệ thống hỏi đáp bằng tiếng Việt về địa giới hành chính cũ và mới cùng thông tin du lịch Việt Nam. Chương này xác định vấn đề, câu hỏi nghiên cứu, phạm vi thực hiện và loại bằng chứng cần có. Việc làm rõ phạm vi ngay từ đầu giúp đánh giá sản phẩm theo khả năng thực tế, thay vì đồng nhất một giao diện trò chuyện hoạt động được với một hệ thống đã giải quyết đầy đủ bài toán không gian và thời gian.
+Đồ án nghiên cứu và xây dựng VieGo, hệ thống hỏi đáp bằng tiếng Việt về địa giới hành chính cũ và mới cùng thông tin du lịch Việt Nam. Chương này xác định vấn đề, câu hỏi nghiên cứu, phạm vi thực hiện và loại bằng chứng cần có. Việc làm rõ phạm vi ngay từ đầu giúp đánh giá sản phẩm theo khả năng thực tế, thay vì đồng nhất một giao diện trò chuyện hoạt động được với một hệ thống đã giải quyết đầy đủ bài toán không gian và thời gian.
 
 Một lỗi thực tế có tính điển hình là câu hỏi “00008 thuộc địa phương nào” từng nhận một địa chỉ điểm du lịch ở Điện Biên. Đoạn địa chỉ đó có nguồn trong corpus nhưng không xác nhận mã 00008. Như vậy, có trích dẫn chưa đủ để chứng minh câu trả lời đúng với câu hỏi. Sau sửa, luồng tra mã bắt buộc lấy bản ghi KG, giữ số 0 đầu, kiểm tra điều kiện và dựng câu trực tiếp. Trên snapshot đang lưu ngày 24/10/2026, mã này gắn với Phường Ngọc Hà, Thành phố Hà Nội. Đây là kết luận trong phạm vi danh mục của ứng dụng, không phải xác nhận pháp lý độc lập cho mọi thời điểm.
 
@@ -77,7 +77,7 @@ RQ4 xác định mức độ đáp ứng kế hoạch triển khai. Một đồ 
 
 Mục tiêu kỹ thuật là xây dựng pipeline thu thập có provenance, biểu diễn các danh mục hành chính theo phiên bản, tạo nhánh tìm kiếm văn bản và tích hợp giao diện hỏi đáp có trích dẫn. Mục tiêu nghiên cứu là thiết lập các baseline, xây dựng dữ liệu mở rộng có thể kiểm kê, thử biến thể lai và trình bày kết quả kèm giới hạn. Hai nhóm mục tiêu liên hệ với nhau nhưng có tiêu chí đánh giá khác nhau: kiểm thử API đo hành vi phần mềm, còn chỉ số truy xuất đo khả năng tìm tài liệu theo nhãn đã biết.
 
-Đóng góp thứ nhất là sản phẩm Tri Việt với đường tra mã theo KG và đường chọn mệnh đề bằng LLM. Đóng góp thứ hai là bộ dữ liệu nghiên cứu mở rộng giữ đồng thời snapshot, liên kết chuyển đổi, dòng đối chiếu có ngày và thông tin điểm tham quan. Đóng góp thứ ba là thực nghiệm bảy cấu hình trên hai phiên bản corpus, có ablation và phân tích theo loại câu hỏi. Những đóng góp này tạo thành kết quả sơ bộ có thể tái kiểm tra; chưa đủ để khẳng định một thuật toán mới có tính tổng quát toàn cầu.
+Đóng góp thứ nhất là sản phẩm VieGo với đường tra mã theo KG và đường chọn mệnh đề bằng LLM. Đóng góp thứ hai là bộ dữ liệu nghiên cứu mở rộng giữ đồng thời snapshot, liên kết chuyển đổi, dòng đối chiếu có ngày và thông tin điểm tham quan. Đóng góp thứ ba là thực nghiệm bảy cấu hình trên hai phiên bản corpus, có ablation và phân tích theo loại câu hỏi. Những đóng góp này tạo thành kết quả sơ bộ có thể tái kiểm tra; chưa đủ để khẳng định một thuật toán mới có tính tổng quát toàn cầu.
 
 ### 1.3.3 Đối tượng sử dụng và phạm vi
 
@@ -201,7 +201,7 @@ Chương 2 cung cấp các khái niệm để diễn giải kết quả ở đú
 
 Chương 3 mô tả cách xây dựng dữ liệu, thiết kế bộ câu hỏi và xác lập các cấu hình so sánh. Chương này trả lời hai câu hỏi về provenance: mỗi bản ghi bắt nguồn từ đâu và có thể hỗ trợ điều kiện nào. Đồng thời, chương phân biệt dữ liệu có sẵn trong dự án với phần mới thu thập để tránh coi việc tải lại một bảng như hàng nghìn sự kiện hành chính mới.
 
-Ký hiệu D0 chỉ corpus hoạt động trước đợt mở rộng, có 31.949 tài liệu. D1 là release nghiên cứu riêng có 38.993 tài liệu. D1 giữ nguyên toàn bộ ID và nội dung D0, thêm đoạn hành chính có nguồn, điểm du lịch mới và các dòng quan sát bảng NSO được gắn ngày riêng. Hai bộ dùng cùng một giao thức truy xuất trong thí nghiệm; ứng dụng local không tự đổi sang D1 sau khi script nghiên cứu hoàn tất.
+Ký hiệu D0 chỉ corpus hoạt động trước đợt mở rộng, có 31.949 tài liệu. D1 là release nghiên cứu riêng có 38.993 tài liệu. D1 giữ nguyên ID và nội dung của D0 tại thời điểm thí nghiệm, thêm đoạn hành chính có nguồn, điểm du lịch mới và các dòng quan sát bảng NSO được gắn ngày riêng. Hai bộ dùng cùng một giao thức truy xuất trong thí nghiệm; ứng dụng local không tự đổi sang D1 sau khi script nghiên cứu hoàn tất.
 
 ## 3.2 Công trình và nguồn dữ liệu liên quan
 
@@ -316,7 +316,7 @@ Frontend sử dụng HTML, CSS và JavaScript thuần, được FastAPI phục v
 
 ![Hình 4.1 Kiến trúc thực thi và nhánh nghiên cứu](../assets/architecture.png)
 
-KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ mười mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
+KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ 18 mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
 
 Các dịch vụ được tái sử dụng trong một process qua cơ chế single_instance. Khóa thực thi mô hình tuần tự hóa công việc E5/Qwen trong process để hạn chế tranh chấp tài nguyên, nhất là khi sử dụng MPS. Khóa này không phải cơ chế điều phối nhiều worker hoặc nhiều máy. Vì vậy, hướng dẫn vận hành local ưu tiên một process và không suy ra năng lực phục vụ tải lớn từ việc demo hoạt động được.
 
@@ -358,7 +358,7 @@ Có ba giới hạn cần nêu. Một trích đoạn đúng nguyên văn có th�
 
 Bộ giải quyết tham chiếu dùng các lượt user để tìm chủ đề; không dùng mã hoặc địa danh do assistant bịa trong lịch sử làm bằng chứng. Câu tiếp nối có thể giữ mã và ngày qua nhiều lượt. Nếu người dùng nêu mã mới rõ ràng, mã đó được ưu tiên. Lịch sử mơ hồ hoặc chỉ có một loại mã khác sẽ dẫn tới yêu cầu làm rõ thay vì đoán từ một lượt cũ không liên quan.
 
-Giao diện được rút gọn thành một khung chatbot đơn giản: tiêu đề kèm trạng thái kết nối, nút bắt đầu cuộc trò chuyện mới, danh sách tin nhắn dạng bong bóng và ô nhập câu hỏi. Bot mở đầu bằng một lời chào nêu phạm vi hỏi đáp kèm các câu hỏi gợi ý bấm nhanh; lời chào, cảm ơn được trả lời ngay mà không qua truy xuất. Trong lúc chờ, giao diện hiển thị hiệu ứng đang xử lý và số giây đã trôi qua. Mỗi câu trả lời được diễn đạt thành câu tiếng Việt tự nhiên từ dữ kiện KG (ngày theo dạng dd/mm/yyyy), nhiều đoạn trích được liệt kê theo dòng và các đoạn cùng một trang nguồn dùng chung số trích dẫn; kèm theo là nhãn trạng thái, dấu hiệu đã liên kết ngữ cảnh, thời gian xử lý, nút sao chép và danh sách nguồn minh chứng có thể mở rộng; lỗi mạng, lỗi máy chủ hoặc phản hồi không đọc được được giải thích kèm nút thử lại. Thanh danh sách nhiều cuộc trò chuyện, thẻ câu hỏi gợi ý và hộp thoại phạm vi của bản trước được lược bỏ để người dùng tập trung vào hội thoại. Một cuộc trò chuyện được lưu tại localStorage (tối đa 60 tin nhắn); mỗi lượt gửi kèm tối đa 12 lượt gần nhất làm ngữ cảnh. Nội dung từ máy chủ luôn được hiển thị dưới dạng văn bản và chỉ liên kết nguồn http/https được mở. Trong khi chờ phản hồi, nút gửi bị khóa để tránh gửi trùng; yêu cầu tự hủy sau 90 giây.
+Giao diện VieGo gồm bản đồ, bộ chọn tỉnh/thành và khung hội thoại. Người dùng có thể tra mã từ bản đồ ngay cả khi chưa nạp Qwen. Giao diện hiển thị tình trạng mô hình, cho phép thử lại và phân biệt câu trả lời đầy đủ, trả lời một phần với trường hợp thiếu minh chứng. Mỗi câu trả lời có căn cứ đi kèm nguồn để tra cứu. Trình duyệt lưu tối đa 60 tin nhắn và gửi tối đa 12 tin gần nhất sau khi loại các cặp yêu cầu bị lỗi. Thời gian chờ mỗi lượt hỏi là 90 giây.
 
 ![Hình 4.2 Giao diện chatbot: tra mã và hỏi tiếp nối](../assets/ui_code_lookup.png)
 
@@ -405,7 +405,7 @@ RRF là phương pháp gộp thứ hạng đã được công bố [4]. Thí ngh
 
 ### 5.3.1 Phiên bản và môi trường
 
-D0 dùng 31.949 tài liệu, 33.169 vector và các artifacts đang hoạt động trước mở rộng. D1 dùng 38.993 tài liệu, 41.280 vector và graph xây lại từ dữ liệu candidate. Các mô hình embedding là E5 pretrained, cùng chiều 768 và cùng giao thức query/passage. Không có fine-tune E5 hoặc Qwen trong thí nghiệm này.
+D0 thí nghiệm dùng 31.949 tài liệu, 33.169 vector và các artifacts đang hoạt động trước mở rộng. D1 dùng 38.993 tài liệu, 41.280 vector và graph xây lại từ dữ liệu candidate. Các mô hình embedding là E5 pretrained, cùng chiều 768 và cùng giao thức query/passage. Không có fine-tune E5 hoặc Qwen trong thí nghiệm này.
 
 Máy kiểm kê báo cáo là macOS trên arm64 với bộ nhớ 16 GiB; cấu hình encoding trong artifacts ghi thiết bị MPS và batch size 16 cho các lượt refresh. Thời điểm kiểm kê phần cứng không thay cho một log đo nhiệt độ, mức tải hoặc bộ nhớ cực đại tại từng lượt chạy. Vì vậy, chương không đưa ra kết luận về khả năng mở rộng hạ tầng hoặc tốc độ giữa các phương pháp từ những thông tin chưa được đo.
 
@@ -586,7 +586,7 @@ Vì Qwen3-0.6B chủ yếu chọn mệnh đề, sản phẩm ưu tiên khả nă
 
 ### 6.3.2 Sản phẩm phần mềm
 
-Tri Việt có pipeline dữ liệu, ontology và graph RDF, mười mẫu SPARQL, chỉ mục vector cùng metadata, router, bộ giải quyết hội thoại, dịch vụ trả lời và giao diện local. Đường tra mã không dùng RAG fallback khi thiếu KG và không cần gọi LLM. Đường mô tả có trích dẫn và kiểm tra mệnh đề trong phạm vi cho phép.
+VieGo có pipeline dữ liệu, ontology và graph RDF, 18 mẫu SPARQL, chỉ mục vector cùng metadata, router, bộ giải quyết hội thoại, dịch vụ trả lời và giao diện local. Đường tra mã không dùng RAG fallback khi thiếu KG và không cần gọi LLM. Đường mô tả có trích dẫn và kiểm tra mệnh đề trong phạm vi cho phép.
 
 Bản nghiên cứu mới được giữ riêng với các artifact huấn luyện, chỉ mục, câu hỏi, kết quả chi tiết, phiếu duyệt nhãn và script tái lập. Việc tách release giúp kiểm tra mà không làm thay dữ liệu app đang được sử dụng. Đưa D1 và phương pháp nghiên cứu vào ứng dụng cần một bước tích hợp, kiểm thử end-to-end và kiểm soát rollback riêng.
 
@@ -754,6 +754,15 @@ Thang trên là giao thức đề xuất, chưa có tổng điểm thực nghi�
 
 # PHỤ LỤC D KHẢ NĂNG TRUY NGUYÊN
 
-Corpus candidate có SHA256 c2a1c9fc5cded0dbf5e66bf91dfdec99f3140e596006fd61c9873301411d4bca. Báo cáo corpus_audit.json ghi preservation=true và active_data_unchanged=true. reproducibility_manifest.json giữ phiên bản thư viện, Git HEAD và hash script; working tree có thể chưa commit nên cần giữ cả các tệp nguồn tương ứng. Các chỉ số của Chương 5 được lấy từ experiment_report.json; chi tiết từng câu nằm ở hai file existing/expanded_experiment_details.json.
+Tệp structured_records.jsonl của D1 có SHA-256 c2a1c9fc5cded0dbf5e66bf91dfdec99f3140e596006fd61c9873301411d4bca. Báo cáo corpus_audit.json ghi preservation=true và active_data_unchanged=true. reproducibility_manifest.json giữ phiên bản thư viện, Git HEAD và hash script; working tree có thể chưa commit nên cần giữ cả các tệp nguồn tương ứng. Các chỉ số của Chương 5 được lấy từ experiment_report.json; chi tiết từng câu nằm ở hai file existing/expanded_experiment_details.json.
 
 Bản raw ở data/raw/2026-10-30-research giữ cache và manifest. Dòng cached là tái sử dụng bản tải trước, không phải lần tải mới. Không có căn cứ xem thời điểm xử lý cache là hiệu lực pháp lý mới. Dữ liệu source trong quá trình thu thập không được coi như chỉ thị thay đổi logic hệ thống.
+
+
+### Đối chiếu bản bàn giao ngày 16/12/2026
+
+Bản ứng dụng D0 có 31.949 tài liệu và 33.177 đoạn trong SQLite. Bản D0 dùng cho thí nghiệm ở Chương 5 có 33.169 vector. Khi so với D1, toàn bộ ID của D0 hiện tại vẫn có mặt, nhưng văn bản Vịnh Hạ Long đã đổi từ 276 thành 6.118 ký tự. Các chỉ số nghiên cứu trong luận văn được giữ theo lần đo gốc.
+
+Tệp rag_dataset_final.jsonl của D1 có SHA-256 56a3dff9d56eaea82dac0995b4b2698ff60bd39095091c4dc38f9efaf0daeea8. Hai mã kiểm tra của D1 được lưu trong validation_manifest.json ngày 18/11/2026.
+
+Bản bàn giao có 18 mẫu SPARQL, so với 10 mẫu ở mốc nghiên cứu. Kiểm tra cục bộ đạt 523/523 ca pytest, 17/17 ca KG, 25/26 ca phân tuyến và 28/28 bước giao diện Chrome. Ca khác nhãn liên quan đến yêu cầu mô tả kèm mã hành chính. Chính sách tra mã ưu tiên KG. Các kết quả này không đo độ đúng độc lập của câu trả lời. Máy thử thiếu trọng số E5, Qwen và chỉ mục FAISS đầy đủ.
