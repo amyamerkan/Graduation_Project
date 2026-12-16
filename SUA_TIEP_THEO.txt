@@ -17,13 +17,13 @@ MỐC ĐỐI CHIẾU
 
 01. P1 | HOÀN THIỆN MÔI TRƯỜNG VÀ CHẠY LẠI 65 CA HTTP
 
-[ ] Kiểm tra dung lượng. Lần kiểm tra trước còn khoảng 3,5 GiB. Khuyến nghị
+[x] Kiểm tra dung lượng. Lần kiểm tra trước còn khoảng 3,5 GiB. Khuyến nghị
     có khoảng 10 GB trống cho mô hình, thư viện, chỉ mục và tệp tạm.
 [ ] Tạo môi trường Python 3.12 riêng. Transformers 5.17.0 cài sẵn nằm ngoài
     khoảng dự án khai báo (từ 4.51 đến dưới 5). Ghi phiên bản sau cài đặt.
-[ ] Tải E5 và Qwen theo phiên bản cố định trong script. Khi thiếu vn.index,
+[x] Tải E5 và Qwen theo phiên bản cố định trong script. Khi thiếu vn.index,
     dừng server rồi dựng lại từ metadata. Không ghi đè chỉ mục đang dùng.
-[ ] Đối chiếu số vector với số dòng chunks, chiều vector với encoder và
+[x] Đối chiếu số vector với số dòng chunks, chiều vector với encoder và
     doc_id với corpus. Kiểm tra các tệp cùng thuộc bản dữ liệu định chạy.
 
 Lệnh tham khảo trên macOS, bắt đầu từ thư mục gốc dự án, dùng tên môi trường
@@ -59,12 +59,12 @@ Câu cần duyệt
 
 Nhãn kỳ vọng là hybrid. Quy tắc hiện tại chọn KG để bảo vệ kết quả tra mã.
 
-[ ] Xác định “mô tả dữ liệu” cần trường nào. Nếu chưa rõ, hỏi lại người dùng.
-[ ] Dùng KG xác nhận mã, đơn vị, tỉnh và ngày. Chỉ truy xuất mô tả bằng RAG
+[x] Xác định “mô tả dữ liệu” cần trường nào. Nếu chưa rõ, hỏi lại người dùng.
+[x] Dùng KG xác nhận mã, đơn vị, tỉnh và ngày. Chỉ truy xuất mô tả bằng RAG
     khi có tài liệu khớp thực thể và mốc thời gian đã xác nhận.
-[ ] Nếu chỉ có bằng chứng tra mã, trả partial và nêu rõ phần mô tả còn thiếu.
+[x] Nếu chỉ có bằng chứng tra mã, trả partial và nêu rõ phần mô tả còn thiếu.
     Không dùng RAG để đoán mã khi KG không xác nhận được.
-[ ] Thêm ca mã có số 0 đầu, ngày chuyển tiếp, sai tỉnh và thiếu mô tả.
+[x] Thêm ca mã có số 0 đầu, ngày chuyển tiếp, sai tỉnh và thiếu mô tả.
     Kiểm tra router.py, question_processing.py và generation.py trong
     SOURCE/src/vn_assistant. Đối chiếu SOURCE/evaluation/router_test.csv.
 
@@ -75,9 +75,9 @@ Giữ điểm 25/26 của bộ gốc. Nếu đổi nhãn, ghi lý do và báo đ
 
 [ ] Tách ý định, danh sách thực thể, loại đơn vị, phép toán, điều kiện loại
     trừ, số lượng yêu cầu và thời điểm trước khi chọn truy vấn.
-[ ] Áp dụng bộ lọc trước phép đếm hoặc xếp hạng. Xác định cách xử lý đồng
+[x] Áp dụng bộ lọc trước phép đếm hoặc xếp hạng. Xác định cách xử lý đồng
     hạng. Nếu thiếu dữ liệu một vế, không tự tính hiệu từ giá trị giả định.
-[ ] Kiểm tra từng câu sau trên cùng phiên bản danh mục.
+[x] Kiểm tra từng câu sau trên cùng phiên bản danh mục.
 
     “Hà Nội và Đà Nẵng có bao nhiêu phường?”
     Trả riêng từng thành phố.
@@ -104,9 +104,9 @@ Với yêu cầu chưa hỗ trợ, giải thích giới hạn hoặc hỏi lại
 
 [ ] Kiểm tra đúng thực thể, mã và cấp hành chính.
 [ ] Kiểm tra ngày hiệu lực, tách ngày thu thập khỏi ngày áp dụng.
-[ ] Kiểm tra điều kiện lọc, phủ định, loại trừ và số lượng.
+[x] Kiểm tra điều kiện lọc, phủ định, loại trừ và số lượng.
 [ ] Đối chiếu từng mệnh đề với minh chứng và nguồn được trích dẫn.
-[ ] So khớp từng ý người dùng yêu cầu với phần đã trả lời.
+[x] So khớp từng ý người dùng yêu cầu với phần đã trả lời.
 
 Ví dụ “Hà Nội có bao nhiêu phường và dân số bao nhiêu?” đã được sửa để trả
 51 phường theo dữ liệu dự án, nêu thiếu dân số và gắn partial. Cần tổng quát
@@ -210,3 +210,39 @@ THỨ TỰ THỰC HIỆN VÀ ƯỚC LƯỢNG
 Thời gian chỉ là ước lượng, phụ thuộc phần cứng, nguồn dữ liệu và người chấm.
 Bắt đầu với mục 01. Khi đã chạy đủ mô hình, phân loại lại các ca còn trượt
 trước khi quyết định thay đổi thuật toán hoặc huấn luyện lại.
+
+KẾT QUẢ ĐỢT SỬA TIẾP THEO 16/12/2026 (Windows, chưa commit)
+
+Môi trường: Windows 11, Python 3.11.9, Transformers 4.57.6 (trong khoảng 4.51 đến dưới 5),
+torch 2.15.0+cpu, chạy CPU. Ổ D còn 265 GB, ổ C còn 33 GB. Chưa tạo môi trường 3.12 riêng,
+nên 5 test cập nhật dữ liệu cần gói vietnam-provinces vẫn báo lỗi thiếu module.
+
+01. Đủ mô hình: warmup 200, retrieval_mode full_faiss, llm.ready true. HTTP 65/65, giao diện
+    28/28 (Chrome). Log: artifacts/qa_2026-12-16/backend_retest_full_models.json và
+    artifacts/qa_2026-12-16/ui_retest/. FAISS 33.177 vector = 33.177 dòng chunks, chiều 768
+    khớp E5-base, 31.949 doc_id khớp corpus, SHA-256 corpus khớp build_signature.
+    Không dựng lại vn.index.
+02. Câu 00070 kèm mô tả: KG xác nhận mã, đơn vị, tỉnh, ngày; trả partial và nêu thiếu mô tả.
+    Câu “mã X thuộc tỉnh Y không?” với Y sai vẫn từ chối như đặc tả. Thêm test mã có số 0
+    đầu, mã thiếu số 0 không bị đoán, sai tỉnh, tên tỉnh không tồn tại. Ngày chuyển tiếp
+    đã có trong evaluation/system_queries.json. Chưa đổi nhãn router, vẫn 25/26.
+    Người dùng quyết định ngày 16/12/2026: giữ partial, chỉ trả phần tra mã và nêu thiếu mô tả.
+03. Truy vấn mới queries/19_ward_count_by_province.rq đếm từng tỉnh, lọc trong
+    SparqlService trước khi cắt hạng: danh sách tỉnh, chênh lệch hai tỉnh (nêu đúng chiều),
+    top N giữ đồng hạng, ngưỡng trên/dưới/từ/tối đa, loại trừ. Ngưỡng không có tỉnh nào
+    trả “Không có tỉnh/thành nào …” thay vì từ chối. Tên tỉnh không có trong danh mục được
+    báo riêng, gắn partial, không tính là 0. Câu “Hà Nội trước và sau sáp nhập” trả
+    “vẫn giữ tên (mã 01)” vì Hà Nội không sáp nhập.
+04. Tách câu ghép theo “và”, dấu phẩy, “còn”; mỗi ý có từ hỏi phải được một mệnh đề đã
+    kiểm chứng trả lời, nếu không gắn partial và nêu ý còn thiếu. Ví dụ “Hà Nội có bao
+    nhiêu phường và bao nhiêu xã?” trước đây gắn answered dù chỉ trả số phường.
+
+Bổ sung sau: câu “Hà Giang sáp nhập vào đâu và có bao nhiêu xã?” trả phần sáp nhập, gắn
+    partial cho ý đếm (trước đây từ chối cả câu). Câu đếm nhắc tỉnh cũ như “Hà Nội, Huế và
+    Hà Giang có bao nhiêu xã?” ghi Hà Giang đã sắp xếp vào Tuyên Quang, không cộng số liệu thay.
+
+Kiểm thử: pytest 539 đạt (thêm 21 ca trong tests/test_multi_condition.py), 5 lỗi thiếu
+vietnam-provinces. KG 17/17. Router 25/26.
+
+Chưa làm: mục 05–09 và phần còn lại của 01, 03, 07. Các mục này cần môi trường 3.12, nguồn
+dữ liệu chính thức, người chấm độc lập, tập mù hoặc sửa luận văn.

@@ -1,0 +1,13 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+# One count per current province, zero kept. SparqlService applies the
+# names / exclude / threshold / top-N filters so the cross-check re-runs them.
+SELECT ?provinceName ?type (COUNT(DISTINCT ?ward) AS ?count) WHERE {
+  ?province a vn:Province ; vn:name ?provinceName ; vn:isCurrentSnapshot true .
+  BIND(CONCAT("{{label}} thuộc ", STR(?provinceName), " theo danh mục hiện hành") AS ?type)
+  OPTIONAL {
+    ?ward vn:locatedIn ?province ; a vn:Ward ; vn:isCurrentSnapshot true ; vn:name ?wardName .
+    FILTER(REGEX(STR(?wardName), "^({{kind}})", "i"))
+  }
+}
+GROUP BY ?provinceName ?type
+ORDER BY DESC(COUNT(DISTINCT ?ward) * {{sign}}) ?provinceName

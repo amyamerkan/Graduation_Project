@@ -98,7 +98,7 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             min((rank[doc] for doc in row.get("source_record_ids", []) if doc in rank), default=len(rag_rows))))
     # The province catalogue is short and asked for whole ("Liệt kê 34 tỉnh thành").
     kg_limit = (len(kg_rows) if kg_plan.get("query") == "01_list_provinces" else LIST_SHOWN) if listing else max(1, max_evidence // 2) if rag_rows else max_evidence
-    if kg_plan.get("query") == "17_ward_count_extreme":
+    if kg_plan.get("query") in {"17_ward_count_extreme", "19_ward_count_by_province"}:
         kg_limit = len(kg_rows)
     if listing:
         kg_limit = min(kg_limit, processed.get("plan", {}).get("requested_limit", kg_limit))
@@ -112,6 +112,8 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
         fields = _fact_fields(row, question)
         if kg_plan.get("query") == "14_merged_from":
             fields = [field for field in ("oldName", "transitionType") if row.get(field)]
+        elif kg_plan.get("query") == "19_ward_count_by_province":
+            fields = ["count", "type"]  # the type already names the province
         elif kg_plan.get("query") == "15_district_conversion":
             fields = [field for field in ("oldName", "newName", "newCode", "transitionType") if row.get(field)]
         elif listing and "count" not in fields:

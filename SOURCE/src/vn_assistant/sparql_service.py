@@ -19,6 +19,24 @@ def _escape_literal(value: Any) -> str:
     return str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ").replace("\r", " ")
 
 
+def _filter_province_counts(rows: list[dict[str, str]], params: dict[str, Any]) -> list[dict[str, str]]:
+    """Filters run before the ranking cut, so "trừ Hà Nội" or "trên 100" never pick from the wrong set."""
+    names = params.get("names") or []
+    if names:
+        # Keep the order the user named the provinces in; unknown names simply match nothing.
+        rows = [row for name in names for row in rows if province_matches(name, row["provinceName"])]
+    rows = [row for row in rows if not any(province_matches(name, row["provinceName"]) for name in params.get("exclude") or [])]
+    if params.get("gt") is not None:
+        rows = [row for row in rows if int(row["count"]) > int(params["gt"])]
+    if params.get("lt") is not None:
+        rows = [row for row in rows if int(row["count"]) < int(params["lt"])]
+    top = int(params.get("top") or 0)
+    if top and len(rows) > top:
+        # Rows arrive ranked; everything tied with the N-th place stays.
+        rows = [row for index, row in enumerate(rows) if index < top or row["count"] == rows[top - 1]["count"]]
+    return rows
+
+
 class SparqlService:
     def __init__(self, graph_path: str | Path, query_dir: str | Path):
         self.graph_path = Path(graph_path)
@@ -88,6 +106,8 @@ class SparqlService:
             rows = [{str(name): str(value) for name, value in row.asdict().items() if value is not None} for row in result]
         if query_name == "17_ward_count_extreme" and rows:
             rows = [row for row in rows if row["count"] == rows[0]["count"]]
+        if query_name == "19_ward_count_by_province":
+            rows = _filter_province_counts(rows, params or {})
         if province:
             rows = [row for row in rows if province_matches(province, row.get("provinceName") or
                     (row.get("name", "") if row.get("type", "").rsplit("#", 1)[-1] in {"Province", "HistoricalProvince"} else ""))]

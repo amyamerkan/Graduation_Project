@@ -195,6 +195,48 @@ def _ward_filter(kinds):
             "label": " và ".join(selected) or "đơn vị hành chính cấp xã"}
 
 
+_KIND = r"(phường|xã|đặc khu|đơn vị (?:hành chính )?cấp xã)"
+_PLACE = r"(?:tỉnh(?:\s+thành)?|thành phố|địa phương)"
+_UNIT_PREFIX = r"(?:(?:tỉnh|thành phố|tp\.?)\s+)?"
+_NUMBER_WORDS = {"hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8, "chín": 9, "mười": 10}
+
+
+def _province_count_plan(lowered: str, subject: str | None) -> dict[str, Any] | None:
+    """Counts over several named provinces, a difference, a top-N, a threshold or an exclusion (query 19)."""
+    def plan(kind_text, **extra):
+        kinds = [] if kind_text.startswith("đơn vị") else [kind_text]
+        filters = _ward_filter(kinds)
+        return {"query": "19_ward_count_by_province", "params": {**filters, "sign": 1, **extra}}
+
+    def names(text):
+        parts = re.split(r"\s*(?:,|\bvà\b|\bvới\b)\s*", text)
+        # The plan is read from the lowered question; title case only restores the display form.
+        return [re.sub(r"^" + _UNIT_PREFIX, "", part).strip().title() for part in parts if part.strip()]
+
+    compare = re.match(_UNIT_PREFIX + r"(.+?)\s+(nhiều|ít)\s+hơn\s+" + _UNIT_PREFIX + r"(.+?)\s+(?:bao nhiêu|mấy)\s+" + _KIND, lowered)
+    if compare:
+        return plan(compare[4], names=names(compare[1]) + names(compare[3]), compare=compare[2])
+    many = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+" + _KIND, lowered)
+    if many and subject and len(names(subject)) > 1:
+        return plan(many[1], names=names(subject))
+    extreme = re.search(r"\b(nhiều|ít)\s+" + _KIND + r"\s+nhất\b", lowered)
+    sign = 1 if extreme and extreme[1] == "nhiều" else -1
+    excluded = re.search(r"\b(?:ngoại trừ|trừ|không tính|ngoài)\s+" + _UNIT_PREFIX + r"(?!các\b)(.+?)\s*(?:,|\bra\b|\bthì\b)", lowered)
+    if extreme and excluded and re.search(r"\b" + _PLACE + r"\b", lowered):
+        return plan(extreme[2], sign=sign, exclude=names(excluded[1]), top=1, extreme=extreme[1])
+    top = re.search(r"\b(\d+|" + "|".join(_NUMBER_WORDS) + r")\s+" + _PLACE + r"\b", lowered)
+    if extreme and top and top[1] not in {"1", "một"}:
+        count = int(top[1]) if top[1].isdigit() else _NUMBER_WORDS[top[1]]
+        return plan(extreme[2], sign=sign, top=count, extreme=extreme[1])
+    threshold = re.search(r"\b(trên|hơn|nhiều hơn|dưới|ít hơn|từ|ít nhất|tối thiểu|tối đa|không quá)\s+(\d+)\s+" + _KIND, lowered)
+    if threshold and re.search(r"\b" + _PLACE + r"\b", lowered):
+        word, value = threshold[1], int(threshold[2])
+        bound = {"trên": {"gt": value}, "hơn": {"gt": value}, "nhiều hơn": {"gt": value}, "dưới": {"lt": value},
+                 "ít hơn": {"lt": value}, "tối đa": {"lt": value + 1}, "không quá": {"lt": value + 1}}.get(word, {"gt": value - 1})
+        return plan(threshold[3], threshold=f"{word} {value}", **bound)
+    return None
+
+
 def extract_query_plan(question: str, classification: Classification) -> dict[str, Any]:
     question = clean_text(question)
     lowered = question.lower()
@@ -220,6 +262,10 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     subject = re.match(r"(?:(?:tỉnh|thành phố|tp\.?)\s+)?(.+?)\s+có\s+(?:tổng cộng\s+)?(?:bao nhiêu|mấy|những|các)\b",
                        clean_text(_PRESENT_TIME.sub(" ", question)), flags=re.I)
     subject = subject.group(1).strip() if subject else None
+    # "Hà Giang sáp nhập vào đâu và có bao nhiêu xã?": the merger is the first question and the count has no place of its own.
+    merger_first = bool(subject and re.search(r"\s(?:sáp nhập|sắp xếp|hợp nhất|gộp)\b", subject, flags=re.I))
+    if merger_first:
+        subject = None
     asks_list = re.search(r"\b(?:danh sách|các|những|nào|bao nhiêu|liệt kê|kể tên|gợi ý|có gì|địa điểm du lịch)\b", lowered)
     # A province listing must come from the KG even when the classifier guessed "rag", or FAISS returns places from other provinces.
     tourism_listing = classification.domain == "tourism" and bool(province) and bool(asks_list)
@@ -230,7 +276,7 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     legacy = re.search(r"\btrước\s+(?:khi\s+)?(?:sáp nhập|sắp xếp)|\btrước đây\b|\bcũ\b", lowered)
     ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị (?:hành chính )?cấp xã|(?:phường|xã|đặc khu)(?:\s*(?:/|,|và|hoặc)\s*(?:phường|xã|đặc khu))*)\b", lowered)
     ward_count = None
-    if ward_kind and not code and not legacy:
+    if ward_kind and not code and not legacy and not merger_first:
         where = province or subject
         kinds = [] if ward_kind[1].startswith("đơn vị") else re.findall(r"phường|xã|đặc khu", ward_kind[1])
         params = _ward_filter(kinds)
@@ -252,7 +298,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     merged_from = None if code or unmerged else _merged_from_plan(question, lowered)
     ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã|đặc khu)\b", lowered)) and bool(
         re.search(r"\b(?:danh sách|các|những|liệt kê|kể tên)\b", lowered))
-    structured = bool(code or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
+    province_counts = None if code or legacy or merger_first else _province_count_plan(lowered, subject)
+    structured = bool(code or province_counts or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
     # Districts (abolished in 2025) and special zones are administrative units even when the classifier guesses text search.
     names_unit = not code and bool(re.search(r"^(?:quận|huyện|thị xã)\s+\S|\bđặc khu\b", lowered))
     if (structured or names_unit or classification.route in {"kg", "hybrid"} or tourism_listing) and not constraints["unsupported"]:
@@ -267,6 +314,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             if not legacy and re.search(r"\b(?:không (?:tính|gồm|bao gồm|kể)|trừ) (?:các )?thành phố\b|\bchỉ (?:tính )?tỉnh\b", lowered):
                 params = {"province_only": True}
             kg = {"query": "12_legacy_province_count" if legacy else "11_province_count", "params": params}
+        elif province_counts:
+            kg = province_counts
         elif ward_count:
             kg = ward_count
         elif ward_extreme:

@@ -7,7 +7,7 @@ from typing import Any
 from rdflib import Namespace, URIRef
 
 from .router import QuestionRouter, extract_query_plan
-from .administrative_codes import fold_query, validate_code_facts
+from .administrative_codes import fold_query, province_matches, validate_code_facts
 from .question_normalization import _PREFIX, build_name_index, normalize_question
 
 
@@ -15,7 +15,8 @@ VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 # The KG is the whole answer for these; text search must not fill an empty result with unrelated passages.
 # Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
 _KG_AUTHORITATIVE = {"13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
-                     "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces"}
+                     "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces",
+                     "19_ward_count_by_province"}
 _PROVINCE_LISTS = {"02_wards_in_province", "05_heritage_in_province", "10_tourism_in_province", "13_ward_count_in_province"}
 _HERITAGE_TYPES = {"Heritage", "HeritageSite", "WorldHeritage", "IntangibleHeritage", "TangibleHeritage", "Museum"}
 _DOMAIN_TYPES = {
@@ -113,6 +114,16 @@ class QuestionProcessor:
                             plan["kg"]["params"]["province"] = moved[1]
                             plan["notes"] = [f"{moved[0]} đã được sắp xếp vào {moved[1]} từ năm 2025; dưới đây là thông tin của {moved[1]}."]
                             kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
+                    if plan["kg"]["query"] == "19_ward_count_by_province":
+                        # A province merged in 2025 has no count of its own; name its successor instead of reporting it as unknown.
+                        for name in plan["kg"]["params"].get("names", []):
+                            if any(province_matches(name, row.get("provinceName", "")) for row in kg_results):
+                                continue
+                            moved = self._province_successor(name)
+                            if moved:
+                                plan.setdefault("legacy_names", {})[name] = moved[1]
+                                plan.setdefault("notes", []).append(
+                                    f"{moved[0]} đã được sắp xếp vào {moved[1]} từ năm 2025 nên không còn số liệu riêng; bạn có thể hỏi số liệu của {moved[1]}.")
                     if plan["kg"]["query"] in {"03_unit_by_code", "09_unit_at_time"}:
                         accepted = [row for row in kg_results if not validate_code_facts(row, plan["kg"]["params"])]
                         if len(accepted) != len(kg_results):

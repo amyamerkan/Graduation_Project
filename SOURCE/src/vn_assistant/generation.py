@@ -8,7 +8,7 @@ from time import perf_counter
 from urllib.parse import urlsplit
 
 from .cross_check import CrossChecker, render_administrative_lookup
-from .administrative_codes import recognize_administrative_code, validate_code_facts, clarification_for_code
+from .administrative_codes import recognize_administrative_code, validate_code_facts, clarification_for_code, province_matches
 from .evidence import LIST_QUERIES as _LIST_QUERIES, build_evidence, list_size
 from .prompts import build_messages
 
@@ -16,7 +16,7 @@ from .prompts import build_messages
 _IDENTITY_FIELDS = ("entity", "unit", "ward", "heritage", "oldUnit", "newUnit", "province", "type")
 # Every KG row of these queries is part of the answer, so the model has nothing to choose.
 _KG_ONLY_QUERIES = _LIST_QUERIES | {"11_province_count", "12_legacy_province_count", "13_ward_count_in_province",
-                                     "16_ward_count_national", "17_ward_count_extreme"}
+                                     "16_ward_count_national", "17_ward_count_extreme", "19_ward_count_by_province"}
 
 
 def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
@@ -53,6 +53,38 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
     if shown < total:
         head += f"; dưới đây là {shown} " + ("địa điểm phù hợp nhất với câu hỏi" if query == "10_tourism_in_province" else "kết quả đầu tiên")
     return head + ":\n"
+
+
+def _unknown_provinces(kg_plan: dict, rows: list, known: dict | None = None) -> list[str]:
+    """Names with no count; `known` maps pre-2025 provinces to their successor and only drops them from the "not found" line."""
+    return [name for name in kg_plan.get("params", {}).get("names", [])
+            if not any(province_matches(name, row.get("provinceName", "")) for row in rows) and name not in (known or {})]
+
+
+def _count_intro(kg_plan: dict, rows: list, legacy: dict | None = None) -> str:
+    """Opening line for query 19. Every number in it comes from the verified rows listed below it."""
+    params = kg_plan.get("params", {})
+    label = params.get("label", "đơn vị hành chính cấp xã")
+    unknown = _unknown_provinces(kg_plan, rows, legacy)
+    head = f"Không tìm thấy {', '.join(unknown)} trong danh mục tỉnh/thành hiện hành.\n" if unknown else ""
+    if params.get("compare"):
+        if len(rows) != 2:
+            return head + "Chưa đủ số liệu của cả hai địa phương nên mình không tính chênh lệch.\n"
+        first, second = rows
+        diff = int(first["count"]) - int(second["count"])
+        if not diff:
+            return head + f"{first['provinceName']} và {second['provinceName']} có cùng số {label} ({first['count']}):\n"
+        more = "nhiều" if diff > 0 else "ít"
+        note = "" if more == params["compare"] else f" (không phải {params['compare']} hơn như câu hỏi giả định)"
+        return head + f"{first['provinceName']} {more} hơn {second['provinceName']} {abs(diff)} {label}{note}:\n"
+    if params.get("exclude"):
+        return head + f"Không tính {', '.join(params['exclude'])}, địa phương có {params.get('extreme', '')} {label} nhất là:\n"
+    if params.get("top"):
+        ties = f"; có {len(rows)} kết quả vì đồng hạng ở vị trí thứ {params['top']}" if len(rows) > int(params["top"]) else ""
+        return head + f"{params['top']} tỉnh/thành có {params.get('extreme', '')} {label} nhất{ties}:\n"
+    if params.get("threshold"):
+        return head + f"Có {len(rows)} tỉnh/thành có {params['threshold']} {label} theo danh mục hiện hành:\n"
+    return head
 
 
 def _identity(row: dict) -> tuple:
@@ -149,6 +181,65 @@ _MISSING_TOPICS = [("dân số", "dân số"), ("diện tích", "diện tích"),
 def _missing_topic(question: str) -> str | None:
     question = question.casefold()
     return next((label for pattern, label in _MISSING_TOPICS if re.search(rf"\b(?:{pattern})\b", question)), None)
+
+
+_CLAUSE_CUE = re.compile(r"\b(?:bao nhiêu|mấy|gì|nào|đâu|không)\b")
+_COUNT_QUERIES = {"11_province_count": "tỉnh", "12_legacy_province_count": "tỉnh", "13_ward_count_in_province": None,
+                  "16_ward_count_national": None, "17_ward_count_extreme": None, "19_ward_count_by_province": None}
+
+
+def _clause_aspect(clause: str):
+    count = re.search(r"\b(?:bao nhiêu|mấy|số lượng)\s+(tỉnh|phường|xã|đặc khu|đơn vị)", clause)
+    if count:
+        return ("count", count[1])
+    if re.search(r"\bmã\b", clause):
+        return ("code",)
+    if re.search(r"\b(?:sáp nhập|sắp xếp|trước đây|cũ)\b", clause):
+        return ("merger",)
+    if re.search(r"\b(?:du lịch|tham quan|địa điểm|di sản|di tích)\b", clause):
+        return ("tourism",)
+    if re.search(r"\bthuộc\s+(?:tỉnh|thành phố)?\s*(?:nào|đâu)\b", clause):
+        return ("province",)
+    return None
+
+
+def _asked_clauses(question: str) -> list[str]:
+    clauses = [part.strip(" ?.!") for part in re.split(r"\s*(?:,|;|\bvà\b|\bcòn\b)\s*", question.casefold())]
+    return [part for part in clauses if _CLAUSE_CUE.search(part)]
+
+
+def _count_required(question: str, kg_plan: dict) -> bool:
+    """A compound question answered by a non-count query ("sáp nhập vào đâu và có bao nhiêu xã") is checked clause by clause instead."""
+    if kg_plan.get("query") == "07_kg_statistics":
+        return True
+    return _asks_count(question) and (kg_plan.get("query") in _COUNT_QUERIES or len(_asked_clauses(question)) < 2)
+
+
+def _uncovered_clauses(question: str, kg_plan: dict, supported_fields: set, supported: list) -> list[str]:
+    """Each asked part of "X có bao nhiêu phường và bao nhiêu xã?" must be backed by a checked claim."""
+    asked = [(part, _clause_aspect(part)) for part in _asked_clauses(question)]
+    if len(asked) < 2:
+        return []
+    query, params = kg_plan.get("query"), kg_plan.get("params", {})
+    kinds = str(params.get("kind", ""))
+    rag_used = any(claim.get("mode") != "fact" for claim in supported)
+
+    def covered(aspect) -> bool:
+        if aspect[0] == "count":
+            if query not in _COUNT_QUERIES or "count" not in supported_fields:
+                return False
+            if _COUNT_QUERIES[query] or aspect[1] == "tỉnh":
+                return _COUNT_QUERIES[query] == aspect[1]
+            return not kinds or aspect[1] == "đơn vị" or f"{aspect[1]} " in kinds.split("|")
+        if aspect[0] == "code":
+            return bool({"code", "newCode"} & supported_fields)
+        if aspect[0] == "merger":
+            return query in {"04_merger_history", "14_merged_from", "15_district_conversion", "18_unmerged_provinces"} or {"oldName", "newName"} <= supported_fields
+        if aspect[0] == "tourism":
+            return query in {"05_heritage_in_province", "10_tourism_in_province"} or rag_used
+        return "provinceName" in supported_fields or query in {"03_unit_by_code", "09_unit_at_time", "04_merger_history", "14_merged_from"}
+
+    return [part for part, aspect in asked if aspect and not covered(aspect)]
 
 
 class AnswerService:
@@ -263,7 +354,15 @@ class AnswerService:
                 result = abstain("ambiguous_code_records")
                 result.update(status="needs_clarification", answer="Mã này khớp nhiều bản ghi hành chính. Bạn hãy thêm ngày cụ thể và tỉnh/thành phố cần tra để xác định đúng đơn vị.")
                 return result
-        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or _asks_count(question)):
+        ranking = planned_kg.get("query") == "19_ward_count_by_province"
+        if ranking and not processed.get("kg_results") and planned_kg.get("params", {}).get("threshold") \
+                and not any(str(w).startswith("KG") for w in warnings):
+            # The KG counted every province, so an empty filter result is itself the answer.
+            params = planned_kg["params"]
+            result = abstain("empty_filtered_count", check_status="checked_empty")
+            result.update(status="answered", answer=f"Không có tỉnh/thành nào có {params['threshold']} {params.get('label', '')} theo danh mục hiện hành.")
+            return result
+        if planned_kg and _count_required(question, planned_kg):
             if not any(isinstance(row, dict) and str(row.get("count", "")).isdigit() for row in processed.get("kg_results", [])):
                 return abstain("missing_verified_count")
         evidence_input = {**processed, "rag_results": []} if structured_code else processed
@@ -335,7 +434,7 @@ class AnswerService:
             for check in claim.get("fact_checks", []) if isinstance(check, dict)
         ):
             return abstain("missing_requested_fact(code)")
-        if planned_kg and (planned_kg.get("query") == "07_kg_statistics" or _asks_count(question)):
+        if planned_kg and _count_required(question, planned_kg):
             if "count" not in supported_fields:
                 return abstain("missing_requested_fact(count)")
         query_text = question.casefold()
@@ -348,12 +447,15 @@ class AnswerService:
             requested_fields["validFrom"] = "mốc bắt đầu hiệu lực"
         if any(term in query_text for term in ("hết hiệu lực", "kết thúc hiệu lực", "hiệu lực đến")):
             requested_fields["validTo"] = "mốc kết thúc hiệu lực"
-        if {"oldName", "newName"} <= supported_fields or planned_kg.get("query") in {"14_merged_from", "17_ward_count_extreme", "18_unmerged_provinces"}:
+        if {"oldName", "newName"} <= supported_fields or planned_kg.get("query") in {"14_merged_from", "17_ward_count_extreme", "18_unmerged_provinces", "19_ward_count_by_province"}:
             # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" / "X sáp nhập từ tỉnh nào?" are answered by the unit names themselves.
             requested_fields.pop("provinceName", None)
         missing_fields = {field: label for field, label in requested_fields.items() if field not in supported_fields}
         if topic:
             missing_fields["unavailable_topic"] = topic
+        uncovered = [] if topic else _uncovered_clauses(question, planned_kg, supported_fields, supported)
+        if uncovered:
+            missing_fields["clause"] = "ý " + ", ".join(f"“{part}”" for part in uncovered)
         if planned_kg.get("query") == "10_tourism_in_province" and re.search(r"\b(bãi biển|chùa|bảo tàng|tâm linh|thác nước)\b", query_text):
             missing_fields["category"] = "loại địa điểm yêu cầu (danh sách chỉ lọc theo tỉnh)"
         if structured_code and reference.descriptive:
@@ -428,6 +530,12 @@ class AnswerService:
         introduction = "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n" if ambiguous else ""
         if kg_plan.get("query") in _LIST_QUERIES and not ambiguous:
             introduction = _list_intro(kg_plan, processed.get("kg_results", []), len(referenced_kg))
+        elif kg_plan.get("query") == "19_ward_count_by_province":
+            legacy = processed.get("plan", {}).get("legacy_names", {})
+            introduction = _count_intro(kg_plan, processed.get("kg_results", []), legacy)
+            if _unknown_provinces(kg_plan, processed.get("kg_results", [])):
+                partial = True
+                warnings.append("unknown_province")
         introduction = "".join(note + "\n" for note in processed.get("plan", {}).get("notes", [])) + introduction
         capped = kg_plan.get("query") == "10_tourism_in_province" and len(processed.get("kg_results", [])) >= kg_plan.get("params", {}).get("limit", float("inf"))
         if capped:
