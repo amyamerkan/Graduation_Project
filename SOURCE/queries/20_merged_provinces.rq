@@ -1,0 +1,19 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+# Pre-2025 provinces whose successor was formed from more than one province (the complement of query 18).
+# SparqlService wraps it in a COUNT over ?oldUnit or ?newUnit when count_only is set.
+SELECT ?oldUnit ?oldName ?newUnit ?newName ?newCode WHERE {
+  {
+    SELECT ?newUnit WHERE {
+      ?source ?t ?newUnit ; a vn:HistoricalProvince .
+      VALUES ?t { vn:mergedInto vn:reorganizedInto vn:partlyMergedInto }
+      ?newUnit a vn:Province .
+    }
+    GROUP BY ?newUnit
+    HAVING (COUNT(DISTINCT ?source) > 1)
+  }
+  ?oldUnit ?transition ?newUnit ; a vn:HistoricalProvince ; vn:name ?oldName .
+  VALUES ?transition { vn:mergedInto vn:reorganizedInto vn:partlyMergedInto }
+  ?newUnit vn:name ?newName .
+  OPTIONAL { ?newUnit vn:code ?newCode }
+}
+ORDER BY ?newName ?oldName

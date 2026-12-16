@@ -39,6 +39,7 @@ class NameIndex:
     phrases: dict[str, str] = field(default_factory=dict)  # folded phrase -> accented phrase
     legacy_provinces: dict[str, str] = field(default_factory=dict)  # folded core name -> full old province name
     provinces: dict[str, str] = field(default_factory=dict)  # folded core name -> full current province name
+    historical_provinces: dict[str, str] = field(default_factory=dict)  # folded core name -> full pre-2025 province name
     longest: int = 1
 
 
@@ -69,6 +70,7 @@ def build_name_index(graph) -> NameIndex:
     index.longest = max(len(key.split()) for key in index.phrases)
     index.legacy_provinces = {core: name for core, name in historical.items() if core not in current}
     index.provinces = current
+    index.historical_provinces = historical
     return index
 
 

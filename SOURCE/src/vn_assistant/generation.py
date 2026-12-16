@@ -34,6 +34,10 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         head = (f"{district} không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của {district} nay thuộc "
                 f"{len(new_names)} đơn vị: {', '.join(sorted(new_names))}. Chi tiết chuyển đổi")
         return head + (f" ({shown} trong {total} bản ghi)" if shown < total else "") + ":\n"
+    if query == "20_merged_provinces" and total > 1:
+        olds, news = {row.get("oldName") for row in rows}, {row.get("newName") for row in rows}
+        head = f"Có {len(olds)} tỉnh/thành phố cũ đã sáp nhập thành {len(news)} tỉnh/thành phố mới trong đợt sắp xếp năm 2025"
+        return head + (f"; dưới đây là {shown} trong {total} chuyển đổi" if shown < total else "") + ":\n"
     if total <= 1:
         return ""
     # A capped page cannot prove the size of the complete catalogue.
@@ -48,7 +52,9 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
     }.get(query)
     old_names = {row.get("oldName") for row in rows}
     if query == "04_merger_history" and len(old_names) == 1:
-        head = f"{old_names.pop()} được chuyển về {total} đơn vị sau sắp xếp"
+        units = len({row.get("oldUnit") for row in rows})
+        # Two communes can share a name; they are different units, not one unit split in two.
+        head = f"{old_names.pop()} được chuyển về {total} đơn vị sau sắp xếp" if units == 1 else f"Có {units} đơn vị cũ cùng tên {old_names.pop()}"
     head = head or f"Tìm thấy {total} kết quả"
     if shown < total:
         head += f"; dưới đây là {shown} " + ("địa điểm phù hợp nhất với câu hỏi" if query == "10_tourism_in_province" else "kết quả đầu tiên")
@@ -338,7 +344,16 @@ class AnswerService:
             return result
         if processed.get("status") == "out_of_scope":
             return abstain("out_of_scope")
-        if processed.get("status") == "unsupported_constraints" or processed.get("plan", {}).get("constraints", {}).get("unsupported"):
+        unsupported = processed.get("plan", {}).get("constraints", {}).get("unsupported") or []
+        unread = [item.split(": ", 1)[1] for item in unsupported if str(item).startswith("điều kiện chưa hỗ trợ: ")] \
+            if isinstance(unsupported, list) else []
+        if unread:
+            result = abstain("unsupported_condition")
+            result["answer"] = (f"Mình chưa hiểu điều kiện “{unread[0]}” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. "
+                                "Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, "
+                                "và số phường/xã/đặc khu.")
+            return result
+        if processed.get("status") == "unsupported_constraints" or unsupported:
             return abstain("unsupported_constraints")
         planned_kg = processed.get("plan", {}).get("kg") or {}
         structured_code = planned_kg.get("query") in {"03_unit_by_code", "09_unit_at_time"}
@@ -441,13 +456,17 @@ class AnswerService:
         requested_fields = {}
         if re.search(r"\bloại\s+di\s+sản\b", query_text):
             requested_fields["type"] = "loại di sản"
-        if any(term in query_text for term in ("thuộc tỉnh", "thuộc thành phố", "tỉnh nào", "thành phố nào")):
+        # "Tỉnh có mã 01 là tỉnh nào?": a two-digit code names the province itself, so its name is the answer.
+        names_province = len(str(requested_code or "")) == 2 and any(
+            check.get("field") == "name" and re.match(r"(?:Tỉnh|Thành phố) ", str(check.get("value", "")))
+            for claim in supported if claim.get("mode") == "fact" for check in claim.get("fact_checks", []) if isinstance(check, dict))
+        if not names_province and any(term in query_text for term in ("thuộc tỉnh", "thuộc thành phố", "tỉnh nào", "thành phố nào")):
             requested_fields["provinceName"] = "tỉnh/thành phố trực thuộc"
         if any(term in query_text for term in ("hiệu lực từ", "bắt đầu hiệu lực", "ngày có hiệu lực")):
             requested_fields["validFrom"] = "mốc bắt đầu hiệu lực"
         if any(term in query_text for term in ("hết hiệu lực", "kết thúc hiệu lực", "hiệu lực đến")):
             requested_fields["validTo"] = "mốc kết thúc hiệu lực"
-        if {"oldName", "newName"} <= supported_fields or planned_kg.get("query") in {"14_merged_from", "17_ward_count_extreme", "18_unmerged_provinces", "19_ward_count_by_province"}:
+        if {"oldName", "newName"} <= supported_fields or planned_kg.get("query") in {"14_merged_from", "17_ward_count_extreme", "18_unmerged_provinces", "19_ward_count_by_province", "20_merged_provinces"}:
             # "Tỉnh X sau sáp nhập thuộc tỉnh nào?" / "X sáp nhập từ tỉnh nào?" are answered by the unit names themselves.
             requested_fields.pop("provinceName", None)
         missing_fields = {field: label for field, label in requested_fields.items() if field not in supported_fields}

@@ -17,6 +17,7 @@ _FIELD_LABELS = {
     "newName": "Tên đơn vị sau sắp xếp",
     "code": "Mã",
     "newCode": "Mã của đơn vị sau sắp xếp",
+    "mergedWith": "Hợp nhất cùng",
     "provinceName": "Tỉnh/thành phố trực thuộc",
     "validFrom": "Mốc bắt đầu hiệu lực được ghi trong KG",
     "validTo": "Mốc kết thúc hiệu lực được ghi trong KG",
@@ -162,10 +163,15 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
         v["newName"] = f"{v['newName']} (mã {v.pop('newCode')})"
     if "oldName" in v and "newName" in v:
         # The transition kind is said in the sentence itself, not as a separate "Hình thức chuyển đổi" label.
+        merged = v.pop("mergedWith", "")
         if v.pop("transitionType", "") == "chuyển một phần địa bàn":
             sentences.append(f"{v['oldName']} chuyển một phần địa bàn về {v['newName']}")
+        elif merged:
+            sentences.append(f"Sau sắp xếp, {v['oldName']} hợp nhất với {merged} thành {v['newName']}")
         elif v["newName"].split(" (mã ")[0] == v["oldName"]:
-            sentences.append(f"Sau sắp xếp, {v['oldName']} vẫn giữ tên{v['newName'][len(v['oldName']):]}")
+            # Query 04 lists every province partner, so an empty list on a province means it was not merged.
+            alone = " không sáp nhập với tỉnh/thành phố nào," if re.match(r"(?:Tỉnh|Thành phố) ", v["oldName"]) else ""
+            sentences.append(f"Sau sắp xếp, {v['oldName']}{alone} vẫn giữ tên{v['newName'][len(v['oldName']):]}")
         else:
             sentences.append(f"Sau sắp xếp, {v['oldName']} trở thành {v['newName']}")
     elif "oldName" in v and "transitionType" in v:

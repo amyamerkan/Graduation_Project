@@ -65,11 +65,18 @@ class SparqlService:
         if query_name == "01_list_provinces":
             params = {"exact_name": "", **params}
         if query_name == "11_province_count":
-            only = params.get("province_only") is True
-            params = {"prefix": "tỉnh " if only else "", "label": "tỉnh (không tính thành phố)" if only else "tỉnh/thành phố"}
+            only, cities = params.get("province_only") is True, params.get("city_only") is True
+            params = {"prefix": "tỉnh " if only else "thành phố " if cities else "",
+                      "label": "tỉnh (không tính thành phố)" if only else "thành phố trực thuộc trung ương" if cities else "tỉnh/thành phố"}
         if query_name == "18_unmerged_provinces" and params.get("count_only"):
             prefix, body = template.split("\n", 1)
             template = prefix + '\nSELECT (COUNT(DISTINCT ?unit) AS ?count) ("tỉnh/thành phố không sáp nhập" AS ?type) WHERE { { ' + body + ' } }'
+        if query_name == "20_merged_provinces" and params.get("count_only"):
+            # "Bao nhiêu tỉnh bị sáp nhập" counts the old provinces; "bao nhiêu tỉnh mới hình thành" counts their successors.
+            new = params.get("side") == "new"
+            label = ("tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh" if new else "tỉnh/thành phố cũ đã sáp nhập với tỉnh khác") + " trong đợt sắp xếp năm 2025"
+            prefix, body = template.split("\n", 1)
+            template = prefix + f'\nSELECT (COUNT(DISTINCT ?{"newUnit" if new else "oldUnit"}) AS ?count) ("{label}" AS ?type) WHERE {{ {{ ' + body + ' } }'
         if "kind" in params and any(k not in {"", "xã ", "phường ", "đặc khu "} for k in params["kind"].split("|")):
             raise ValueError("Loại đơn vị không hợp lệ")
         missing = set(PLACEHOLDER.findall(template)) - set(params)

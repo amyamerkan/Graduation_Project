@@ -195,6 +195,12 @@ def _ward_filter(kinds):
             "label": " và ".join(selected) or "đơn vị hành chính cấp xã"}
 
 
+_NATIONAL_QUERIES = {"01_list_provinces", "11_province_count", "12_legacy_province_count", "16_ward_count_national", "18_unmerged_provinces", "20_merged_provinces"}
+_NATIONAL_WORDS = set("""co bao nhieu may so luong tong cong la gi nao nhung cac danh sach liet ke ke ten cho biet hay vui long minh toi em ban
+    duoc khong a vay the nhi oi giup voi ca nuoc da dang se roi lai nua het tat thi viet nam ta dat toan quoc tren hien nay tai bay gio theo danh muc hanh chinh don vi cap
+    tinh thanh pho tp xa phuong dac khu truc thuoc trung uong sau truoc khi sap nhap sap xep hop nhat gop bi chua phai can tu tung he
+    giu nguyen van thay doi rieng doc lap moi cu day hinh nhieu hoac va gom bao ke tru chi con lai ra o cua trong dot nam thang hien hanh
+    voi khac nhau dia gioi""".split())
 _KIND = r"(phường|xã|đặc khu|đơn vị (?:hành chính )?cấp xã)"
 _PLACE = r"(?:tỉnh(?:\s+thành)?|thành phố|địa phương)"
 _UNIT_PREFIX = r"(?:(?:tỉnh|thành phố|tp\.?)\s+)?"
@@ -272,9 +278,16 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     province_list = not code and not province and bool(re.search(
         r"\b(?:danh sách|liệt kê|kể tên)\b.*\btỉnh|^(?:các|những|34)\s+tỉnh(?:\s+thành)?(?:\s+(?:hiện nay|hiện tại|của việt nam|ở việt nam|việt nam|trên cả nước))?\s*[?.!]*$", lowered))
     # "Cả nước có bao nhiêu tỉnh?" is answered by a count the KG computes, never by the model counting rows.
-    province_count = not code and not province and bool(re.search(r"\b(?:bao nhiêu|mấy|số lượng)\s+(?:đơn vị hành chính cấp\s+)?tỉnh\b", lowered))
-    legacy = re.search(r"\btrước\s+(?:khi\s+)?(?:sáp nhập|sắp xếp)|\btrước đây\b|\bcũ\b", lowered)
-    ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị (?:hành chính )?cấp xã|(?:phường|xã|đặc khu)(?:\s*(?:/|,|và|hoặc)\s*(?:phường|xã|đặc khu))*)\b", lowered)
+    folded = fold_query(lowered)
+    # Folded "tinh" also matches "Hà Tĩnh"; trust it only when the whole question is written without accents.
+    has_tinh = bool(re.search(r"\btỉnh\b", lowered) or (lowered.isascii() and re.search(r"\btinh\b", folded)))
+    province_count = has_tinh and not code and not province and not re.search(r"\bmã\b", lowered) and bool(re.search(
+        r"\b(?:bao nhieu|may|so luong)\s+(?:don vi hanh chinh cap\s+)?tinh\b|\btinh\b.*\b(?:bao nhieu|may)\s*[?.!]*$", fold_query(lowered)))
+    # "Cả nước có bao nhiêu thành phố (trực thuộc trung ương)?" counts the province-level cities only.
+    city_count = not code and not province and (not subject or fold_query(subject) in _COUNTRY) and bool(
+        re.search(r"\b(?:bao nhiêu|mấy|số lượng)\s+thành phố\b", lowered))
+    legacy = re.search(r"\btrước\s+(?:khi\s+)?(?:(?:được|bị)\s+)?(?:sáp nhập|sắp xếp|gộp|hợp nhất)|\btrước\s+(?:năm\s+)?2025\b|\btrước đây\b|\bcũ\b", lowered)
+    ward_kind = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+(đơn vị (?:hành chính )?cấp xã|(?:phường|xã|đặc khu)(?:\s*(?:/|,|và|hoặc)\s*(?:phường|xã|đặc khu)|\s+(?:phường|xã|đặc khu))*)\b", lowered)
     ward_count = None
     if ward_kind and not code and not legacy and not merger_first:
         where = province or subject
@@ -293,13 +306,22 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         ward_extreme = {"query": "17_ward_count_extreme", "params": {
             "kind": f"{kind} " if kind else "", "label": kind or "đơn vị hành chính cấp xã",
             "extreme": f"{extreme.group(1)} nhất", "sign": 1 if extreme.group(1) == "nhiều" else -1}}
-    unmerged = not code and bool(re.search(r"\btỉnh\b", lowered)) and bool(
-        re.search(r"\bkhông\s+(?:bị\s+|phải\s+|cần\s+)?(?:sáp nhập|sắp xếp|gộp|hợp nhất)|\bgiữ nguyên\b", lowered))
+    # Matched without accents so "chua duoc sap nhap" (11 unmerged) is never read as "được sáp nhập" (52 merged).
+    unmerged = not code and has_tinh and bool(
+        re.search(r"\b(?:khong|chua)\s+(?:(?:bi|phai|can|duoc|tung|he|co)\s+)*(?:sap nhap|sap xep|gop|hop nhat|thay doi)"
+                  r"|\bgiu nguyen\b|\bvan giu\b|\bdung rieng\b|\bdoc lap\b", folded))
     merged_from = None if code or unmerged else _merged_from_plan(question, lowered)
+    # "Có bao nhiêu tỉnh bị sáp nhập?" asks about every merged province, not the 34 current ones (query 20).
+    merged_all = None
+    if not (code or unmerged or merged_from or province) and not re.search(r"\btruoc\b", folded) and has_tinh and re.search(
+            r"\b(?:bi|da|duoc)\s+(?:(?:bi|duoc)\s+)?(?:sap nhap|gop|hop nhat)\b|\bhinh thanh tu\b|\bhop nhat tu\b|\bsap nhap tu\s+(?:nhieu|hai|ba|\d)", folded):
+        side = "new" if re.search(r"\btinh(?:\s+thanh)?(?:\s+pho)?\s+moi\b|\bhinh thanh\b|\bhop nhat tu\b|\btu\s+(?:nhieu|hai|ba|\d)", folded) else "old"
+        counting = bool(re.search(r"\b(?:bao nhieu|may|so luong)\b", folded))
+        merged_all = {"query": "20_merged_provinces", "params": {"side": side, **({"count_only": True} if counting else {})}}
     ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã|đặc khu)\b", lowered)) and bool(
         re.search(r"\b(?:danh sách|các|những|liệt kê|kể tên)\b", lowered))
     province_counts = None if code or legacy or merger_first else _province_count_plan(lowered, subject)
-    structured = bool(code or province_counts or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
+    structured = bool(code or city_count or merged_all or province_counts or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
     # Districts (abolished in 2025) and special zones are administrative units even when the classifier guesses text search.
     names_unit = not code and bool(re.search(r"^(?:quận|huyện|thị xã)\s+\S|\bđặc khu\b", lowered))
     if (structured or names_unit or classification.route in {"kg", "hybrid"} or tourism_listing) and not constraints["unsupported"]:
@@ -307,8 +329,12 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             kg = temporal_plan
         elif code:
             kg = {"query": "03_unit_by_code", "params": {"code": code}}
+        elif merged_all:
+            kg = merged_all
         elif unmerged and province_count and not legacy:
             kg = {"query": "18_unmerged_provinces", "params": {"count_only": True}}
+        elif city_count and not legacy:
+            kg = {"query": "11_province_count", "params": {"city_only": True}}
         elif province_count:
             params = {}
             if not legacy and re.search(r"\b(?:không (?:tính|gồm|bao gồm|kể)|trừ) (?:các )?thành phố\b|\bchỉ (?:tính )?tỉnh\b", lowered):
@@ -358,6 +384,15 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         # Districts were abolished in 2025; "Quận 1 bây giờ là phường nào?" is answered by where its wards went.
         name = kg["params"].get("keyword") or kg["params"]["old_name"]
         kg_fallback, kg = kg, {"query": "15_district_conversion", "params": {"district": name[0].upper() + name[1:]}}
+    if kg and kg["query"] in _NATIONAL_QUERIES and not kg["params"].get("exact_name"):
+        # A nationwide count or list must not silently drop a condition it cannot read ("tỉnh ven biển", "miền Bắc").
+        # shortcut: only nationwide queries are guarded; per-province counts (13, 19) carry place names this list cannot tell apart.
+        words = [word.strip("?.,!:;\"“”") for word in question.replace("/", " ").split()]
+        unread = [word for word in words if word and fold_query(word) not in _NATIONAL_WORDS and not word.isdigit()]
+        if unread:
+            constraints["unsupported"].append("điều kiện chưa hỗ trợ: " + " ".join(unread))
+            warnings = list(constraints["unsupported"])
+            kg = None
     route = "rag" if classification.route in {"kg", "hybrid"} and kg is None else classification.route
     if (structured or names_unit or district) and kg:
         route = "kg"
@@ -408,6 +443,8 @@ def _extract_constraints(question: str) -> dict[str, list[str]]:
     if re.search(r"\b(?:sáp nhập|sắp xếp)\b", lowered):
         # "Sau sắp xếp năm 2025…" names the reform the conversion data records, not an open date to verify.
         lowered = re.sub(r"\b(?:(?:vào\s+)?năm\s+2025|(?:tháng\s+)?0?7/2025)\b", " ", lowered)
+    # "Trước/sau năm 2025" is the before/after of the 2025 reform, which the two catalogue snapshots record.
+    lowered = re.sub(r"\b(?:trước|sau)\s+(?:năm\s+)?2025\b", " ", lowered)
     temporal = re.findall(_TEMPORAL_LITERAL, lowered)
     if any(term in lowered for term in (*_RELATIVE_TIME_TERMS, "vào thời điểm", "tại thời điểm", "trước năm", "sau năm", "trước ngày", "sau ngày", "vào ngày")):
         temporal.append("thời điểm hoặc khoảng thời gian được yêu cầu")
@@ -461,7 +498,8 @@ def _merged_from_plan(question: str, lowered: str) -> dict[str, Any] | None:
     name = (after or before).group(1).strip(" \"“”")
     name = re.sub(r"\s+(?:mới|sau (?:khi\s+)?(?:sáp nhập|sắp xếp))$", "", name, flags=re.I)
     name = re.sub(r"^(?:trước đây|cho (?:tôi|mình) (?:biết|hỏi)|cho biết)\s+", "", name, flags=re.I).strip()
-    if not name or re.match(rf"{_UNIT_WORD}\s+nào\b", name, flags=re.I):
+    # "Có bao nhiêu tỉnh mới được hình thành từ…" asks about all merged provinces, not one named unit.
+    if not name or re.match(rf"{_UNIT_WORD}\s+nào\b", name, flags=re.I) or re.search(r"\b(?:bao nhiêu|mấy)\b", name, flags=re.I):
         return None
     level = "province" if re.search(r"\b(?:tỉnh|thành phố)\s+nào\b|\b(?:những|các)\s+(?:tỉnh|thành phố)\b", lowered) else \
         "ward" if re.search(r"\b(?:phường|xã)\s+nào\b|\b(?:những|các)\s+(?:phường|xã)\b", lowered) else ""
@@ -476,7 +514,7 @@ def _extract_province(question: str) -> str | None:
     value = value.strip(' \"“”')
     if re.match(r"(?:loại|nhóm|danh mục|phân loại|hạng|mức|diện|hệ|ngành|đối tượng)\b", value, flags=re.I):
         return None
-    return value if value and not re.match(r"(?:(?:dia phuong|don vi|tinh thanh|tinh|thanh pho)\s+)?(?:dau|nao|gi|bao nhieu)\b", fold_query(value)) else None
+    return value if value and not re.match(r"(?:(?:dia phuong|don vi|tinh thanh|tinh|thanh pho)\s+)?(?:dau|nao|gi|bao nhieu)\b|trung uong\b", fold_query(value)) else None
 
 
 def _extract_entity_keyword(question: str) -> str:

@@ -1,5 +1,8 @@
 PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
-SELECT DISTINCT ?oldUnit ?oldName ?newUnit ?newName ?newCode ?validFrom ?transitionType WHERE {
+# mergedWith names the other pre-2025 provinces folded into the same successor, so "X có bị sáp nhập không?" is answered in full.
+# shortcut: partners are listed for provinces only; ward successors can have dozens of sources.
+SELECT ?oldUnit ?oldName ?newUnit ?newName ?newCode ?validFrom ?transitionType
+       (GROUP_CONCAT(DISTINCT COALESCE(?partnerName, ""); separator=", ") AS ?mergedWith) WHERE {
   ?oldUnit vn:name ?oldName ; ?transition ?newUnit .
   VALUES ?transition { vn:mergedInto vn:reorganizedInto vn:partlyMergedInto }
   BIND(IF(?transition = vn:partlyMergedInto, "chuyển một phần địa bàn", "liên kết chuyển đổi sau sắp xếp") AS ?transitionType)
@@ -7,6 +10,12 @@ SELECT DISTINCT ?oldUnit ?oldName ?newUnit ?newName ?newCode ?validFrom ?transit
   FILTER(CONTAINS(LCASE(STR(?oldName)), LCASE("{{old_name}}")))
   OPTIONAL { ?newUnit vn:code ?newCode }
   OPTIONAL { ?newUnit vn:validFrom ?validFrom }
+  OPTIONAL {
+    ?oldUnit a vn:HistoricalProvince .
+    ?partner ?partnerTransition ?newUnit ; a vn:HistoricalProvince ; vn:name ?partnerName .
+    VALUES ?partnerTransition { vn:mergedInto vn:reorganizedInto vn:partlyMergedInto }
+    FILTER(?partner != ?oldUnit)
+  }
 }
+GROUP BY ?oldUnit ?oldName ?newUnit ?newName ?newCode ?validFrom ?transitionType
 ORDER BY ?newName
-

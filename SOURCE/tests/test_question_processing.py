@@ -319,6 +319,23 @@ def test_the_country_name_is_not_looked_up_as_an_entity(tmp_path):
     ("Quận 1 bây giờ là phường nào?", "15_district_conversion", {"district": "Quận 1"}),
     ("Phú Quốc là đặc khu của tỉnh nào?", "08_entity_facts", {"keyword": "Đặc khu Phú Quốc", "limit": 10}),
     ("Sau sắp xếp năm 2025 cả nước có mấy tỉnh?", "11_province_count", {}),
+    # "không/chưa" sáp nhập (11 provinces) and "bị/đã" sáp nhập (52 old, 23 new) are opposite questions.
+    ("bao nhiêu tỉnh thành chưa được sáp nhập?", "18_unmerged_provinces", {"count_only": True}),
+    ("Có bao nhiêu tỉnh không bị sáp nhập?", "18_unmerged_provinces", {"count_only": True}),
+    ("Số tỉnh giữ nguyên sau sắp xếp là bao nhiêu?", "18_unmerged_provinces", {"count_only": True}),
+    ("Có bao nhiêu tỉnh bị sáp nhập?", "20_merged_provinces", {"side": "old", "count_only": True}),
+    ("Có bao nhiêu tỉnh đã được sáp nhập?", "20_merged_provinces", {"side": "old", "count_only": True}),
+    ("Có bao nhiêu tỉnh mới được hình thành từ sáp nhập?", "20_merged_provinces", {"side": "new", "count_only": True}),
+    ("Những tỉnh nào đã bị sáp nhập?", "20_merged_provinces", {"side": "old"}),
+    ("bao nhieu tinh chua duoc sap nhap?", "18_unmerged_provinces", {"count_only": True}),
+    ("bao nhieu tinh bi sap nhap?", "20_merged_provinces", {"side": "old", "count_only": True}),
+    ("Bao nhiêu tỉnh cũ đã sáp nhập?", "20_merged_provinces", {"side": "old", "count_only": True}),
+    ("Trước khi được sáp nhập có bao nhiêu tỉnh?", "12_legacy_province_count", {}),
+    ("Trước năm 2025 có bao nhiêu tỉnh?", "12_legacy_province_count", {}),
+    ("Hà Tĩnh có bị sáp nhập không?", "04_merger_history", {"old_name": "Hà Tĩnh"}),
+    ("Tỉnh không bị sáp nhập có bao nhiêu?", "18_unmerged_provinces", {"count_only": True}),
+    ("Có bao nhiêu thành phố trực thuộc trung ương?", "11_province_count", {"city_only": True}),
+    ("Cả nước có bao nhiêu tỉnh, không tính thành phố trực thuộc trung ương?", "11_province_count", {"province_only": True}),
 ])
 def test_nationwide_and_ranking_questions_use_kg_queries_not_text_search(tmp_path, question, query, params):
     router = QuestionRouter(tmp_path / "missing")
@@ -335,3 +352,10 @@ def test_nationwide_and_ranking_questions_use_kg_queries_not_text_search(tmp_pat
 def test_other_list_phrasings_use_the_list_queries(tmp_path, question, query, params):
     router = QuestionRouter(tmp_path / "missing")
     assert extract_query_plan(question, router.classify(question))["kg"] == {"query": query, "params": params}
+
+
+@pytest.mark.parametrize("question", ["Có bao nhiêu tỉnh ven biển?", "Danh sách các tỉnh miền Bắc", "Có bao nhiêu tỉnh giáp Lào?"])
+def test_nationwide_counts_refuse_a_condition_they_cannot_read(tmp_path, question):
+    router = QuestionRouter(tmp_path / "missing")
+    plan = extract_query_plan(question, router.classify(question))
+    assert plan["kg"] is None and any("điều kiện chưa hỗ trợ" in item for item in plan["constraints"]["unsupported"])

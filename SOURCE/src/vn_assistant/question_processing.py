@@ -16,7 +16,9 @@ VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 # Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
 _KG_AUTHORITATIVE = {"13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
                      "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces",
-                     "19_ward_count_by_province"}
+                     "19_ward_count_by_province", "20_merged_provinces"}
+_ASKS_SUCCESSOR = re.compile(r"\b(?:giờ|bây giờ|hiện nay|hiện tại|nay)\s+(?:là|thuộc)\b|\bthuộc\s+(?:tỉnh|thành phố)\s+nào\b|\bsáp nhập\b|\bsắp xếp\b|\btrở thành\b|\bthành\s+tỉnh\s+nào\b", re.I)
+_ASKS_PROVINCE_CODE = re.compile(r"^(?!.*\b(?:phường|xã|đặc khu|quận|huyện)\b).*\bmã\b(?:\s+(?:số|hành chính|tỉnh|thành phố|của))*.*?(?:là gì|bao nhiêu|là số mấy|số mấy|là mấy)", re.I)
 _PROVINCE_LISTS = {"02_wards_in_province", "05_heritage_in_province", "10_tourism_in_province", "13_ward_count_in_province"}
 _HERITAGE_TYPES = {"Heritage", "HeritageSite", "WorldHeritage", "IntangibleHeritage", "TangibleHeritage", "Museum"}
 _DOMAIN_TYPES = {
@@ -61,8 +63,15 @@ class QuestionProcessor:
         plan = extract_query_plan(classification.question, classification)
         index = self._names()
         kg_plan = plan.get("kg") or {}
-        if index and kg_plan.get("query") == "08_entity_facts" and classification.domain == "administration":
-            old = index.legacy_provinces.get(fold_query(_PREFIX.sub("", kg_plan["params"]["keyword"])))
+        # "Hà Giang có bị sáp nhập không?" means the province unless a ward word is used; a bare name also matches communes.
+        ward_word = re.search(r"\b(?:xã|phường|thị trấn|đặc khu|quận|huyện|thị xã)\b", classification.question, re.I)
+        if index and kg_plan.get("query") in {"08_entity_facts", "04_merger_history"} and classification.domain == "administration" \
+                and not (ward_word and kg_plan["query"] == "04_merger_history"):
+            core = fold_query(_PREFIX.sub("", kg_plan["params"].get("keyword") or kg_plan["params"].get("old_name", "")))
+            old = index.legacy_provinces.get(core)
+            # "Đắk Lắk giờ thuộc tỉnh nào?" names a pre-2025 province whose successor kept the name; the conversion record still answers it.
+            if not old and _ASKS_SUCCESSOR.search(classification.question):
+                old = getattr(index, "historical_provinces", {}).get(core)
             if old:
                 # "Bình Dương giờ thuộc tỉnh nào?" names a province that no longer exists; its conversion record is the answer.
                 plan["kg"] = {"query": "04_merger_history", "params": {"old_name": old}}
@@ -71,9 +80,19 @@ class QuestionProcessor:
         named_code = re.fullmatch(r"(.+?) có mã hành chính là gì[?!.]*", classification.question, re.I)
         if index and named_code and not plan.get("constraints", {}).get("unsupported"):
             name = index.provinces.get(fold_query(_PREFIX.sub("", named_code[1])))
-            if name:
-                plan.update(route="kg", kg={"query": "01_list_provinces", "params": {"exact_name": name}}, rag=None)
-                plan.pop("kg_fallback", None)
+        elif index and _ASKS_PROVINCE_CODE.search(classification.question) and not plan.get("constraints", {}).get("unsupported") \
+                and (plan.get("kg") or {}).get("query") in {None, "08_entity_facts", "01_list_provinces"}:
+            # "Mã tỉnh của Huế là gì?", "Đà Nẵng mã bao nhiêu?": exactly one current province named, no ward words.
+            # Leftmost-longest match, so "Lạng Sơn là gì" is not also read as "Sơn La".
+            names = "|".join(sorted(map(re.escape, index.provinces), key=len, reverse=True))
+            folded = re.sub(r"\W+", " ", fold_query(classification.question))
+            hits = {index.provinces[core] for core in re.findall(rf"(?<!\w)(?:{names})(?!\w)", folded)}
+            name = hits.pop() if len(hits) == 1 else None
+        else:
+            name = None
+        if name:
+            plan.update(route="kg", kg={"query": "01_list_provinces", "params": {"exact_name": name}}, rag=None)
+            plan.pop("kg_fallback", None)
         match_places = getattr(self.router, "match_tourism_places", lambda question: [])
         named_places = match_places(classification.question) if classification.domain == "tourism" else []
         if len(named_places) == 1 and (plan.get("kg") or {}).get("query") == "08_entity_facts":

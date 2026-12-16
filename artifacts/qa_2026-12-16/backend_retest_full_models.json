@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-16T14:41:31.331021+00:00",
+  "created_at": "2026-12-16T15:40:41.314060+00:00",
   "python": "3.11.9",
   "scope": "Real HTTP, full KG, Qwen and E5 weights; retrieval mode explicitly reported. Query development suite, not independent factual-accuracy benchmark.",
   "cases": [
@@ -7,7 +7,7 @@
       "id": "code_00070",
       "question": "Đơn vị có mã 00070 là gì?",
       "http_status": 200,
-      "latency_ms": 1740.486,
+      "latency_ms": 1000.212,
       "checks": {
         "http_status": true,
         "status": true,
@@ -182,11 +182,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 1432.564,
+          "question_processing": 816.279,
           "generation": 0.0,
-          "kg_refresh": 12.425,
-          "cross_check": 1.068,
-          "total": 1449.555
+          "kg_refresh": 6.089,
+          "cross_check": 0.517,
+          "total": 824.891
         },
         "original_question": "Đơn vị có mã 00070 là gì?",
         "context_resolution": {
@@ -201,7 +201,7 @@
       "id": "province_lookup",
       "question": "Đơn vị mã 00070 thuộc tỉnh thành nào?",
       "http_status": 200,
-      "latency_ms": 30.764,
+      "latency_ms": 43.944,
       "checks": {
         "http_status": true,
         "status": true,
@@ -376,11 +376,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 13.66,
+          "question_processing": 10.866,
           "generation": 0.0,
-          "kg_refresh": 9.96,
-          "cross_check": 1.253,
-          "total": 25.468
+          "kg_refresh": 5.401,
+          "cross_check": 0.514,
+          "total": 17.204
         },
         "original_question": "Đơn vị mã 00070 thuộc tỉnh thành nào?",
         "context_resolution": {
@@ -395,7 +395,7 @@
       "id": "date_iso",
       "question": "Ngày 2025-07-01, đơn vị có mã 00070 là gì?",
       "http_status": 200,
-      "latency_ms": 180.272,
+      "latency_ms": 104.776,
       "checks": {
         "http_status": true,
         "status": true,
@@ -586,11 +586,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 161.22,
+          "question_processing": 83.4,
           "generation": 0.0,
-          "kg_refresh": 11.351,
-          "cross_check": 1.224,
-          "total": 175.019
+          "kg_refresh": 5.812,
+          "cross_check": 0.547,
+          "total": 90.298
         },
         "original_question": "Ngày 2025-07-01, đơn vị có mã 00070 là gì?",
         "context_resolution": {
@@ -605,7 +605,7 @@
       "id": "joint_province_date",
       "question": "Ngày 01/07/2025, đơn vị mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 33.557,
+      "latency_ms": 15.687,
       "checks": {
         "http_status": true,
         "status": true,
@@ -796,11 +796,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 13.205,
+          "question_processing": 5.965,
           "generation": 0.0,
-          "kg_refresh": 11.934,
-          "cross_check": 1.849,
-          "total": 27.951
+          "kg_refresh": 4.72,
+          "cross_check": 0.698,
+          "total": 11.822
         },
         "original_question": "Ngày 01/07/2025, đơn vị mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -815,7 +815,7 @@
       "id": "joint_wrong_province",
       "question": "Ngày 01/07/2025, mã 00070 thuộc tỉnh Quảng Ninh không?",
       "http_status": 200,
-      "latency_ms": 17.047,
+      "latency_ms": 38.592,
       "checks": {
         "http_status": true,
         "status": true,
@@ -894,11 +894,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 11.662,
+          "question_processing": 6.732,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 11.867
+          "total": 6.812
         },
         "original_question": "Ngày 01/07/2025, mã 00070 thuộc tỉnh Quảng Ninh không?",
         "context_resolution": {
@@ -913,7 +913,7 @@
       "id": "before_effective_date",
       "question": "Ngày 30/06/2025, mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 151.222,
+      "latency_ms": 75.201,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1104,11 +1104,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 134.572,
+          "question_processing": 66.533,
           "generation": 0.0,
-          "kg_refresh": 9.176,
-          "cross_check": 1.46,
-          "total": 146.0
+          "kg_refresh": 4.416,
+          "cross_check": 0.574,
+          "total": 71.923
         },
         "original_question": "Ngày 30/06/2025, mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1123,7 +1123,7 @@
       "id": "future_without_interval",
       "question": "Ngày 23/10/2026, mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 136.668,
+      "latency_ms": 71.329,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1202,11 +1202,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 131.409,
+          "question_processing": 56.709,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 131.644
+          "total": 56.8
         },
         "original_question": "Ngày 23/10/2026, mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1221,7 +1221,7 @@
       "id": "province_without_date",
       "question": "Mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 144.51,
+      "latency_ms": 93.009,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1398,11 +1398,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 127.856,
+          "question_processing": 65.507,
           "generation": 0.0,
-          "kg_refresh": 9.652,
-          "cross_check": 1.2,
-          "total": 139.423
+          "kg_refresh": 4.228,
+          "cross_check": 0.524,
+          "total": 70.591
         },
         "original_question": "Mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1417,7 +1417,7 @@
       "id": "invalid_date",
       "question": "Ngày 31/02/2025 mã 00070 thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 18.0,
+      "latency_ms": 21.082,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1494,11 +1494,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 1.032,
+          "question_processing": 0.537,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 1.183
+          "total": 0.607
         },
         "original_question": "Ngày 31/02/2025 mã 00070 thuộc tỉnh nào?",
         "context_resolution": {
@@ -1513,7 +1513,7 @@
       "id": "time_range",
       "question": "Mã 00070 thuộc tỉnh nào từ ngày 01/07/2025 đến ngày 01/08/2025?",
       "http_status": 200,
-      "latency_ms": 5.893,
+      "latency_ms": 3.431,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1591,11 +1591,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.996,
+          "question_processing": 0.514,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 1.174
+          "total": 0.639
         },
         "original_question": "Mã 00070 thuộc tỉnh nào từ ngày 01/07/2025 đến ngày 01/08/2025?",
         "context_resolution": {
@@ -1610,7 +1610,7 @@
       "id": "strict_before",
       "question": "Trước ngày 01/07/2025 mã 00070 thuộc đâu?",
       "http_status": 200,
-      "latency_ms": 5.815,
+      "latency_ms": 4.289,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1688,11 +1688,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.77,
+          "question_processing": 0.408,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.918
+          "total": 0.462
         },
         "original_question": "Trước ngày 01/07/2025 mã 00070 thuộc đâu?",
         "context_resolution": {
@@ -1707,7 +1707,7 @@
       "id": "relative_yesterday_joint",
       "question": "Hôm qua mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 18.466,
+      "latency_ms": 23.268,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1784,11 +1784,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.619,
+          "question_processing": 0.365,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.706
+          "total": 0.454
         },
         "original_question": "Hôm qua mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1803,7 +1803,7 @@
       "id": "relative_today_joint",
       "question": "Hôm nay mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 4.974,
+      "latency_ms": 2.735,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1880,11 +1880,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.708,
+          "question_processing": 0.338,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.83
+          "total": 0.396
         },
         "original_question": "Hôm nay mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1899,7 +1899,7 @@
       "id": "relative_tomorrow_joint",
       "question": "Ngày mai mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 4.609,
+      "latency_ms": 4.286,
       "checks": {
         "http_status": true,
         "status": true,
@@ -1976,11 +1976,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.57,
+          "question_processing": 0.47,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.665
+          "total": 0.571
         },
         "original_question": "Ngày mai mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -1995,7 +1995,7 @@
       "id": "year_joint",
       "question": "Mã 00070 thuộc thành phố Hà Nội vào năm 2020 không?",
       "http_status": 200,
-      "latency_ms": 21.31,
+      "latency_ms": 2.814,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2072,11 +2072,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.649,
+          "question_processing": 0.376,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.799
+          "total": 0.441
         },
         "original_question": "Mã 00070 thuộc thành phố Hà Nội vào năm 2020 không?",
         "context_resolution": {
@@ -2091,7 +2091,7 @@
       "id": "mixed_date_and_year",
       "question": "Ngày 01/07/2025 mã 00070 thuộc thành phố Hà Nội, còn năm 2020 thì sao?",
       "http_status": 200,
-      "latency_ms": 4.875,
+      "latency_ms": 2.926,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2169,11 +2169,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.651,
+          "question_processing": 0.425,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.779
+          "total": 0.492
         },
         "original_question": "Ngày 01/07/2025 mã 00070 thuộc thành phố Hà Nội, còn năm 2020 thì sao?",
         "context_resolution": {
@@ -2188,7 +2188,7 @@
       "id": "unsupported_date_format",
       "question": "Mã 00070 thuộc thành phố Hà Nội ngày 01.07.2025 không?",
       "http_status": 200,
-      "latency_ms": 4.877,
+      "latency_ms": 3.148,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2265,11 +2265,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.626,
+          "question_processing": 0.371,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.723
+          "total": 0.531
         },
         "original_question": "Mã 00070 thuộc thành phố Hà Nội ngày 01.07.2025 không?",
         "context_resolution": {
@@ -2284,7 +2284,7 @@
       "id": "before_without_day_word",
       "question": "Trước 01/07/2025 mã 00070 thuộc thành phố Hà Nội không?",
       "http_status": 200,
-      "latency_ms": 23.212,
+      "latency_ms": 3.468,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2361,11 +2361,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 2.146,
+          "question_processing": 1.124,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 2.282
+          "total": 1.185
         },
         "original_question": "Trước 01/07/2025 mã 00070 thuộc thành phố Hà Nội không?",
         "context_resolution": {
@@ -2380,7 +2380,7 @@
       "id": "since_single_date",
       "question": "Mã 00070 thuộc thành phố Hà Nội từ ngày 01/07/2025 không?",
       "http_status": 200,
-      "latency_ms": 4.796,
+      "latency_ms": 3.425,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2457,11 +2457,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 0.674,
+          "question_processing": 0.706,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.888
+          "total": 0.812
         },
         "original_question": "Mã 00070 thuộc thành phố Hà Nội từ ngày 01/07/2025 không?",
         "context_resolution": {
@@ -2476,7 +2476,7 @@
       "id": "historical_year",
       "question": "Phường Long Biên thuộc tỉnh nào trong năm 2020?",
       "http_status": 200,
-      "latency_ms": 121.736,
+      "latency_ms": 93.642,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2554,11 +2554,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 116.685,
+          "question_processing": 90.442,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 116.84
+          "total": 90.528
         },
         "original_question": "Phường Long Biên thuộc tỉnh nào trong năm 2020?",
         "context_resolution": {
@@ -2573,7 +2573,7 @@
       "id": "radius",
       "question": "Điểm du lịch nào gần Hồ Hoàn Kiếm nhất trong bán kính 5 km?",
       "http_status": 200,
-      "latency_ms": 22.475,
+      "latency_ms": 35.085,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2653,11 +2653,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 17.751,
+          "question_processing": 8.446,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 17.899
+          "total": 8.506
         },
         "original_question": "Điểm du lịch nào gần Hồ Hoàn Kiếm nhất trong bán kính 5 km?",
         "context_resolution": {
@@ -2672,7 +2672,7 @@
       "id": "distance",
       "question": "Từ Hội An đến Mỹ Sơn cách bao nhiêu km?",
       "http_status": 200,
-      "latency_ms": 18.744,
+      "latency_ms": 31.581,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2750,11 +2750,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 14.264,
+          "question_processing": 8.003,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 14.347
+          "total": 8.058
         },
         "original_question": "Từ Hội An đến Mỹ Sơn cách bao nhiêu km?",
         "context_resolution": {
@@ -2769,7 +2769,7 @@
       "id": "coordinates",
       "question": "Tọa độ của Mỹ Sơn là gì?",
       "http_status": 200,
-      "latency_ms": 30.489,
+      "latency_ms": 14.084,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2847,11 +2847,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 13.383,
+          "question_processing": 10.515,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 13.572
+          "total": 10.556
         },
         "original_question": "Tọa độ của Mỹ Sơn là gì?",
         "context_resolution": {
@@ -2866,7 +2866,7 @@
       "id": "nearest",
       "question": "Bảo tàng nào gần Hội An nhất?",
       "http_status": 200,
-      "latency_ms": 20.072,
+      "latency_ms": 29.334,
       "checks": {
         "http_status": true,
         "status": true,
@@ -2944,11 +2944,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 15.753,
+          "question_processing": 6.822,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 15.848
+          "total": 6.862
         },
         "original_question": "Bảo tàng nào gần Hội An nhất?",
         "context_resolution": {
@@ -2963,7 +2963,7 @@
       "id": "recognition_year",
       "question": "Giới thiệu nguồn gốc Ca trù.",
       "http_status": 200,
-      "latency_ms": 41.949,
+      "latency_ms": 31.723,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3034,11 +3034,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 13.172,
+          "question_processing": 6.846,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 13.235
+          "total": 6.887
         },
         "original_question": "Giới thiệu nguồn gốc Ca trù.",
         "context_resolution": {
@@ -3053,7 +3053,7 @@
       "id": "missing_code",
       "question": "Đơn vị có mã 99999 là gì?",
       "http_status": 200,
-      "latency_ms": 38.957,
+      "latency_ms": 39.447,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3128,11 +3128,11 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "question_processing": 35.001,
+          "question_processing": 16.434,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 35.114
+          "total": 16.51
         },
         "original_question": "Đơn vị có mã 99999 là gì?",
         "context_resolution": {
@@ -3147,7 +3147,7 @@
       "id": "retained_museum_site",
       "question": "Mỹ Sơn thuộc tỉnh nào và có gì đáng chú ý?",
       "http_status": 200,
-      "latency_ms": 19576.587,
+      "latency_ms": 16669.897,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3362,14 +3362,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 1,
-          "last_latency_ms": 17938.0
+          "last_latency_ms": 15422.0
         },
         "timings_ms": {
-          "question_processing": 1208.486,
-          "generation": 17950.827,
-          "kg_refresh": 380.24,
-          "cross_check": 3.753,
-          "total": 19549.03
+          "question_processing": 1045.69,
+          "generation": 15428.691,
+          "kg_refresh": 167.239,
+          "cross_check": 1.183,
+          "total": 16647.596
         },
         "original_question": "Mỹ Sơn thuộc tỉnh nào và có gì đáng chú ý?",
         "context_resolution": {
@@ -3384,7 +3384,7 @@
       "id": "rag_tourism",
       "question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
       "http_status": 200,
-      "latency_ms": 17064.029,
+      "latency_ms": 16268.796,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3541,14 +3541,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 2,
-          "last_latency_ms": 14171.0
+          "last_latency_ms": 13766.0
         },
         "timings_ms": {
-          "question_processing": 2479.846,
-          "generation": 14176.217,
-          "kg_refresh": 362.641,
-          "cross_check": 1.06,
-          "total": 17024.066
+          "question_processing": 2047.817,
+          "generation": 13760.994,
+          "kg_refresh": 426.721,
+          "cross_check": 4.73,
+          "total": 16242.324
         },
         "original_question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
         "context_resolution": {
@@ -3563,7 +3563,7 @@
       "id": "hybrid_tourism",
       "question": "Hồ Hoàn Kiếm ở đâu và có gì đáng chú ý?",
       "http_status": 200,
-      "latency_ms": 12782.767,
+      "latency_ms": 17597.467,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3790,14 +3790,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 3,
-          "last_latency_ms": 12375.0
+          "last_latency_ms": 16453.0
         },
         "timings_ms": {
-          "question_processing": 299.132,
-          "generation": 12375.721,
-          "kg_refresh": 72.747,
-          "cross_check": 0.65,
-          "total": 12749.462
+          "question_processing": 577.929,
+          "generation": 16447.454,
+          "kg_refresh": 497.857,
+          "cross_check": 6.566,
+          "total": 17533.954
         },
         "original_question": "Hồ Hoàn Kiếm ở đâu và có gì đáng chú ý?",
         "context_resolution": {
@@ -3812,7 +3812,7 @@
       "id": "context_missing",
       "question": "Đơn vị đó thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 24.861,
+      "latency_ms": 35.916,
       "checks": {
         "http_status": true,
         "status": true,
@@ -3846,7 +3846,7 @@
       "id": "context_unit",
       "question": "Đơn vị đó thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 26.17,
+      "latency_ms": 50.93,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4018,14 +4018,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 3,
-          "last_latency_ms": 12375.0
+          "last_latency_ms": 16453.0
         },
         "timings_ms": {
-          "question_processing": 9.97,
+          "question_processing": 17.54,
           "generation": 0.0,
-          "kg_refresh": 7.114,
-          "cross_check": 0.758,
-          "total": 18.576
+          "kg_refresh": 12.143,
+          "cross_check": 1.593,
+          "total": 34.298
         },
         "original_question": "Đơn vị đó thuộc tỉnh nào?",
         "context_resolution": {
@@ -4040,7 +4040,7 @@
       "id": "context_tourism",
       "question": "Địa điểm đó ở đâu?",
       "http_status": 200,
-      "latency_ms": 4449.565,
+      "latency_ms": 4686.216,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4208,14 +4208,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 72.479,
-          "generation": 4296.559,
-          "kg_refresh": 72.455,
-          "cross_check": 0.305,
-          "total": 4442.276
+          "question_processing": 190.561,
+          "generation": 4412.544,
+          "kg_refresh": 73.599,
+          "cross_check": 0.197,
+          "total": 4677.717
         },
         "original_question": "Địa điểm đó ở đâu?",
         "context_resolution": {
@@ -4230,7 +4230,7 @@
       "id": "out_of_scope_market",
       "question": "Dự đoán giá bitcoin ngày mai?",
       "http_status": 200,
-      "latency_ms": 20.238,
+      "latency_ms": 18.217,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4305,14 +4305,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 14.661,
+          "question_processing": 14.199,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 14.737
+          "total": 14.266
         },
         "original_question": "Dự đoán giá bitcoin ngày mai?",
         "context_resolution": {
@@ -4327,7 +4327,7 @@
       "id": "out_of_scope_code",
       "question": "Viết code lập trình Python giúp tôi?",
       "http_status": 200,
-      "latency_ms": 16.927,
+      "latency_ms": 15.657,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4398,14 +4398,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 12.777,
+          "question_processing": 12.431,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 12.857
+          "total": 12.482
         },
         "original_question": "Viết code lập trình Python giúp tôi?",
         "context_resolution": {
@@ -4420,7 +4420,7 @@
       "id": "out_of_scope_medical",
       "question": "Chẩn đoán bệnh qua triệu chứng giúp tôi?",
       "http_status": 200,
-      "latency_ms": 29.02,
+      "latency_ms": 35.932,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4488,14 +4488,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 12.447,
+          "question_processing": 11.268,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 12.529
+          "total": 11.324
         },
         "original_question": "Chẩn đoán bệnh qua triệu chứng giúp tôi?",
         "context_resolution": {
@@ -4510,7 +4510,7 @@
       "id": "empty",
       "question": "   ",
       "http_status": 422,
-      "latency_ms": 8.573,
+      "latency_ms": 26.25,
       "checks": {
         "http_status": true
       },
@@ -4536,7 +4536,7 @@
       "id": "invalid_history_role",
       "question": "Địa giới Hà Nội?",
       "http_status": 422,
-      "latency_ms": 25.66,
+      "latency_ms": 24.855,
       "checks": {
         "http_status": true
       },
@@ -4564,7 +4564,7 @@
       "id": "invalid_top_k",
       "question": "Đơn vị mã 00070 là gì?",
       "http_status": 422,
-      "latency_ms": 16.707,
+      "latency_ms": 17.06,
       "checks": {
         "http_status": true
       },
@@ -4590,7 +4590,7 @@
       "id": "warm_repeat_a",
       "question": "Đơn vị có mã 00070 là gì?",
       "http_status": 200,
-      "latency_ms": 15.065,
+      "latency_ms": 3.403,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4764,15 +4764,15 @@
           "last_latency_ms": null
         },
         "timings_ms": {
-          "total": 0.119
+          "total": 0.195
         },
         "cached": true,
         "original_timings_ms": {
-          "question_processing": 1432.564,
+          "question_processing": 816.279,
           "generation": 0.0,
-          "kg_refresh": 12.425,
-          "cross_check": 1.068,
-          "total": 1449.555
+          "kg_refresh": 6.089,
+          "cross_check": 0.517,
+          "total": 824.891
         },
         "original_question": "Đơn vị có mã 00070 là gì?",
         "context_resolution": {
@@ -4787,7 +4787,7 @@
       "id": "warm_repeat_b",
       "question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
       "http_status": 200,
-      "latency_ms": 30.248,
+      "latency_ms": 44.097,
       "checks": {
         "http_status": true,
         "status": true,
@@ -4944,18 +4944,18 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 2,
-          "last_latency_ms": 14171.0
+          "last_latency_ms": 13766.0
         },
         "timings_ms": {
-          "total": 0.287
+          "total": 0.477
         },
         "cached": true,
         "original_timings_ms": {
-          "question_processing": 2479.846,
-          "generation": 14176.217,
-          "kg_refresh": 362.641,
-          "cross_check": 1.06,
-          "total": 17024.066
+          "question_processing": 2047.817,
+          "generation": 13760.994,
+          "kg_refresh": 426.721,
+          "cross_check": 4.73,
+          "total": 16242.324
         },
         "original_question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
         "context_resolution": {
@@ -4970,7 +4970,7 @@
       "id": "current_snapshot",
       "question": "Ngày 24/10/2026, mã 22 là đơn vị nào?",
       "http_status": 200,
-      "latency_ms": 107.114,
+      "latency_ms": 106.175,
       "checks": {
         "http_status": true,
         "status": true,
@@ -5134,14 +5134,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 84.547,
+          "question_processing": 85.639,
           "generation": 0.0,
-          "kg_refresh": 4.347,
-          "cross_check": 0.487,
-          "total": 89.745
+          "kg_refresh": 4.764,
+          "cross_check": 0.484,
+          "total": 91.368
         },
         "original_question": "Ngày 24/10/2026, mã 22 là đơn vị nào?",
         "context_resolution": {
@@ -5156,7 +5156,7 @@
       "id": "baseline_snapshot",
       "question": "Ngày 01/07/2025, mã 22 là đơn vị nào?",
       "http_status": 200,
-      "latency_ms": 78.01,
+      "latency_ms": 76.335,
       "checks": {
         "http_status": true,
         "status": true,
@@ -5332,14 +5332,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 69.093,
+          "question_processing": 65.807,
           "generation": 0.0,
-          "kg_refresh": 4.478,
-          "cross_check": 0.622,
-          "total": 74.555
+          "kg_refresh": 5.023,
+          "cross_check": 0.446,
+          "total": 71.645
         },
         "original_question": "Ngày 01/07/2025, mã 22 là đơn vị nào?",
         "context_resolution": {
@@ -5354,7 +5354,7 @@
       "id": "province_conversion",
       "question": "Tỉnh Bình Dương sáp nhập vào đâu?",
       "http_status": 200,
-      "latency_ms": 894.561,
+      "latency_ms": 892.028,
       "checks": {
         "http_status": true,
         "status": true,
@@ -5402,7 +5402,7 @@
         "effective_route": "kg",
         "retrieval_status": "ready",
         "status": "answered",
-        "answer": "Sau sắp xếp, Tỉnh Bình Dương trở thành Thành phố Hồ Chí Minh (mã 79). [1]\n\nNguồn minh chứng:\n[1] Tỉnh Bình Dương — https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm",
+        "answer": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]\n\nNguồn minh chứng:\n[1] Tỉnh Bình Dương — https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm",
         "citations": [
           {
             "number": 1,
@@ -5425,15 +5425,16 @@
           {
             "claim_id": "E01-C01",
             "mode": "fact",
-            "text": "Sau sắp xếp, Tỉnh Bình Dương trở thành Thành phố Hồ Chí Minh (mã 79).",
+            "text": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79).",
             "evidence_ids": [
               "E01"
             ],
             "fields": [
               "oldName",
               "newName",
+              "newCode",
               "transitionType",
-              "newCode"
+              "mergedWith"
             ],
             "fact_checks": [
               {
@@ -5448,13 +5449,18 @@
               },
               {
                 "evidence_id": "E01",
+                "field": "newCode",
+                "value": "79"
+              },
+              {
+                "evidence_id": "E01",
                 "field": "transitionType",
                 "value": "liên kết chuyển đổi sau sắp xếp"
               },
               {
                 "evidence_id": "E01",
-                "field": "newCode",
-                "value": "79"
+                "field": "mergedWith",
+                "value": "Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh"
               }
             ],
             "verification": "exact_kg_fact_match",
@@ -5467,15 +5473,16 @@
             {
               "claim_id": "E01-C01",
               "mode": "fact",
-              "text": "Sau sắp xếp, Tỉnh Bình Dương trở thành Thành phố Hồ Chí Minh (mã 79).",
+              "text": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79).",
               "evidence_ids": [
                 "E01"
               ],
               "fields": [
                 "oldName",
                 "newName",
+                "newCode",
                 "transitionType",
-                "newCode"
+                "mergedWith"
               ],
               "fact_checks": [
                 {
@@ -5490,13 +5497,18 @@
                 },
                 {
                   "evidence_id": "E01",
+                  "field": "newCode",
+                  "value": "79"
+                },
+                {
+                  "evidence_id": "E01",
                   "field": "transitionType",
                   "value": "liên kết chuyển đổi sau sắp xếp"
                 },
                 {
                   "evidence_id": "E01",
-                  "field": "newCode",
-                  "value": "79"
+                  "field": "mergedWith",
+                  "value": "Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh"
                 }
               ],
               "verification": "exact_kg_fact_match",
@@ -5523,14 +5535,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 460.184,
+          "question_processing": 493.317,
           "generation": 0.0,
-          "kg_refresh": 416.79,
-          "cross_check": 0.165,
-          "total": 877.542
+          "kg_refresh": 393.491,
+          "cross_check": 0.265,
+          "total": 887.696
         },
         "original_question": "Tỉnh Bình Dương sáp nhập vào đâu?",
         "context_resolution": {
@@ -5545,7 +5557,7 @@
       "id": "partial_conversion",
       "question": "Phường Hàng Trống sáp nhập vào đâu?",
       "http_status": 200,
-      "latency_ms": 1923.61,
+      "latency_ms": 2245.283,
       "checks": {
         "http_status": true,
         "status": true,
@@ -5639,8 +5651,8 @@
             "fields": [
               "oldName",
               "newName",
-              "transitionType",
-              "newCode"
+              "newCode",
+              "transitionType"
             ],
             "fact_checks": [
               {
@@ -5655,13 +5667,13 @@
               },
               {
                 "evidence_id": "E01",
-                "field": "transitionType",
-                "value": "chuyển một phần địa bàn"
+                "field": "newCode",
+                "value": "00082"
               },
               {
                 "evidence_id": "E01",
-                "field": "newCode",
-                "value": "00082"
+                "field": "transitionType",
+                "value": "chuyển một phần địa bàn"
               }
             ],
             "verification": "exact_kg_fact_match",
@@ -5677,8 +5689,8 @@
             "fields": [
               "oldName",
               "newName",
-              "transitionType",
-              "newCode"
+              "newCode",
+              "transitionType"
             ],
             "fact_checks": [
               {
@@ -5693,13 +5705,13 @@
               },
               {
                 "evidence_id": "E02",
-                "field": "transitionType",
-                "value": "chuyển một phần địa bàn"
+                "field": "newCode",
+                "value": "00070"
               },
               {
                 "evidence_id": "E02",
-                "field": "newCode",
-                "value": "00070"
+                "field": "transitionType",
+                "value": "chuyển một phần địa bàn"
               }
             ],
             "verification": "exact_kg_fact_match",
@@ -5719,8 +5731,8 @@
               "fields": [
                 "oldName",
                 "newName",
-                "transitionType",
-                "newCode"
+                "newCode",
+                "transitionType"
               ],
               "fact_checks": [
                 {
@@ -5735,13 +5747,13 @@
                 },
                 {
                   "evidence_id": "E01",
-                  "field": "transitionType",
-                  "value": "chuyển một phần địa bàn"
+                  "field": "newCode",
+                  "value": "00082"
                 },
                 {
                   "evidence_id": "E01",
-                  "field": "newCode",
-                  "value": "00082"
+                  "field": "transitionType",
+                  "value": "chuyển một phần địa bàn"
                 }
               ],
               "verification": "exact_kg_fact_match",
@@ -5757,8 +5769,8 @@
               "fields": [
                 "oldName",
                 "newName",
-                "transitionType",
-                "newCode"
+                "newCode",
+                "transitionType"
               ],
               "fact_checks": [
                 {
@@ -5773,13 +5785,13 @@
                 },
                 {
                   "evidence_id": "E02",
-                  "field": "transitionType",
-                  "value": "chuyển một phần địa bàn"
+                  "field": "newCode",
+                  "value": "00070"
                 },
                 {
                   "evidence_id": "E02",
-                  "field": "newCode",
-                  "value": "00070"
+                  "field": "transitionType",
+                  "value": "chuyển một phần địa bàn"
                 }
               ],
               "verification": "exact_kg_fact_match",
@@ -5806,14 +5818,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 607.803,
+          "question_processing": 555.131,
           "generation": 0.0,
-          "kg_refresh": 1288.868,
-          "cross_check": 0.293,
-          "total": 1897.55
+          "kg_refresh": 1672.896,
+          "cross_check": 0.392,
+          "total": 2229.136
         },
         "original_question": "Phường Hàng Trống sáp nhập vào đâu?",
         "context_resolution": {
@@ -5828,7 +5840,7 @@
       "id": "removed_intangible",
       "question": "Quan họ là gì?",
       "http_status": 200,
-      "latency_ms": 33.246,
+      "latency_ms": 38.851,
       "checks": {
         "http_status": true,
         "status": true,
@@ -5899,14 +5911,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "question_processing": 9.798,
+          "question_processing": 16.481,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 9.84
+          "total": 16.558
         },
         "original_question": "Quan họ là gì?",
         "context_resolution": {
@@ -5921,7 +5933,7 @@
       "id": "tourism_address",
       "question": "Hồ Hoàn Kiếm ở đâu?",
       "http_status": 200,
-      "latency_ms": 20.172,
+      "latency_ms": 14.025,
       "checks": {
         "http_status": true,
         "status": true,
@@ -6090,18 +6102,18 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 4,
-          "last_latency_ms": 4297.0
+          "last_latency_ms": 4407.0
         },
         "timings_ms": {
-          "total": 0.183
+          "total": 0.203
         },
         "cached": true,
         "original_timings_ms": {
-          "question_processing": 72.479,
-          "generation": 4296.559,
-          "kg_refresh": 72.455,
-          "cross_check": 0.305,
-          "total": 4442.276
+          "question_processing": 190.561,
+          "generation": 4412.544,
+          "kg_refresh": 73.599,
+          "cross_check": 0.197,
+          "total": 4677.717
         },
         "original_question": "Hồ Hoàn Kiếm ở đâu?",
         "context_resolution": {
@@ -6116,7 +6128,7 @@
       "id": "retained_hoi_an",
       "question": "Giới thiệu hoạt động tham quan tại Hội An.",
       "http_status": 200,
-      "latency_ms": 16324.144,
+      "latency_ms": 17475.818,
       "checks": {
         "http_status": true,
         "status": true,
@@ -6281,14 +6293,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 5,
-          "last_latency_ms": 16047.0
+          "last_latency_ms": 16921.0
         },
         "timings_ms": {
-          "question_processing": 241.02,
-          "generation": 16060.271,
-          "kg_refresh": 0.014,
-          "cross_check": 0.897,
-          "total": 16304.767
+          "question_processing": 530.035,
+          "generation": 16910.253,
+          "kg_refresh": 0.024,
+          "cross_check": 3.796,
+          "total": 17447.306
         },
         "original_question": "Giới thiệu hoạt động tham quan tại Hội An.",
         "context_resolution": {
@@ -6303,7 +6315,7 @@
       "id": "retained_halong",
       "question": "Vịnh Hạ Long ở đâu?",
       "http_status": 200,
-      "latency_ms": 4289.212,
+      "latency_ms": 4580.475,
       "checks": {
         "http_status": true,
         "status": true,
@@ -6460,14 +6472,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 6,
-          "last_latency_ms": 3860.0
+          "last_latency_ms": 4172.0
         },
         "timings_ms": {
-          "question_processing": 316.008,
-          "generation": 3865.872,
-          "kg_refresh": 97.982,
-          "cross_check": 0.231,
-          "total": 4280.873
+          "question_processing": 247.553,
+          "generation": 4184.505,
+          "kg_refresh": 118.149,
+          "cross_check": 0.275,
+          "total": 4551.587
         },
         "original_question": "Vịnh Hạ Long ở đâu?",
         "context_resolution": {
@@ -6482,7 +6494,7 @@
       "id": "tourism_alias",
       "question": "Hồ Gươm ở đâu?",
       "http_status": 200,
-      "latency_ms": 4450.206,
+      "latency_ms": 4636.013,
       "checks": {
         "http_status": true,
         "status": true,
@@ -6651,14 +6663,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 95.132,
-          "generation": 4272.786,
-          "kg_refresh": 75.523,
-          "cross_check": 0.221,
-          "total": 4444.736
+          "question_processing": 118.739,
+          "generation": 4424.325,
+          "kg_refresh": 86.76,
+          "cross_check": 0.254,
+          "total": 4630.719
         },
         "original_question": "Hồ Gươm ở đâu?",
         "context_resolution": {
@@ -6673,7 +6685,7 @@
       "id": "bare_00008",
       "question": "00008 thuộc địa phương nào",
       "http_status": 200,
-      "latency_ms": 72.759,
+      "latency_ms": 71.126,
       "checks": {
         "http_status": true,
         "status": true,
@@ -6847,14 +6859,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 35.529,
+          "question_processing": 39.564,
           "generation": 0.0,
-          "kg_refresh": 8.514,
-          "cross_check": 0.808,
-          "total": 45.578
+          "kg_refresh": 8.458,
+          "cross_check": 0.664,
+          "total": 49.242
         },
         "original_question": "00008 thuộc địa phương nào",
         "context_resolution": {
@@ -6869,7 +6881,7 @@
       "id": "local_code_00008",
       "question": "mã địa phương 00008 thuộc địa phương nào",
       "http_status": 200,
-      "latency_ms": 22.553,
+      "latency_ms": 25.123,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7043,14 +7055,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 9.189,
+          "question_processing": 10.044,
           "generation": 0.0,
-          "kg_refresh": 8.561,
-          "cross_check": 0.816,
-          "total": 19.084
+          "kg_refresh": 9.067,
+          "cross_check": 0.886,
+          "total": 20.496
         },
         "original_question": "mã địa phương 00008 thuộc địa phương nào",
         "context_resolution": {
@@ -7065,7 +7077,7 @@
       "id": "accentless_00008",
       "question": "ma dia phuong 00008 thuoc tinh nao",
       "http_status": 200,
-      "latency_ms": 23.196,
+      "latency_ms": 22.039,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7239,14 +7251,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 10.222,
+          "question_processing": 10.583,
           "generation": 0.0,
-          "kg_refresh": 8.453,
-          "cross_check": 0.805,
-          "total": 19.957
+          "kg_refresh": 6.951,
+          "cross_check": 0.649,
+          "total": 18.587
         },
         "original_question": "ma dia phuong 00008 thuoc tinh nao",
         "context_resolution": {
@@ -7261,7 +7273,7 @@
       "id": "date_word_not_province",
       "question": "Mã 00008 tại ngày 2026-10-24 thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 91.374,
+      "latency_ms": 93.108,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7439,14 +7451,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 68.169,
+          "question_processing": 73.084,
           "generation": 0.0,
-          "kg_refresh": 5.338,
-          "cross_check": 0.546,
-          "total": 74.436
+          "kg_refresh": 5.948,
+          "cross_check": 0.627,
+          "total": 80.033
         },
         "original_question": "Mã 00008 tại ngày 2026-10-24 thuộc tỉnh nào?",
         "context_resolution": {
@@ -7461,7 +7473,7 @@
       "id": "accentless_province_00008",
       "question": "Ma 00008 ngay 2026-10-24 thuoc thanh pho Ha Noi khong?",
       "http_status": 200,
-      "latency_ms": 30.737,
+      "latency_ms": 28.038,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7639,14 +7651,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 5.537,
+          "question_processing": 7.269,
           "generation": 0.0,
-          "kg_refresh": 4.602,
-          "cross_check": 0.596,
-          "total": 11.113
+          "kg_refresh": 5.207,
+          "cross_check": 0.712,
+          "total": 13.695
         },
         "original_question": "Ma 00008 ngay 2026-10-24 thuoc thanh pho Ha Noi khong?",
         "context_resolution": {
@@ -7661,7 +7673,7 @@
       "id": "ambiguous_number",
       "question": "00008",
       "http_status": 200,
-      "latency_ms": 19.234,
+      "latency_ms": 17.464,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7729,14 +7741,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 0.137,
+          "question_processing": 0.146,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.168
+          "total": 0.175
         },
         "original_question": "00008",
         "context_resolution": {
@@ -7751,7 +7763,7 @@
       "id": "multiple_codes",
       "question": "Mã 00008 và 00070 là gì?",
       "http_status": 200,
-      "latency_ms": 15.73,
+      "latency_ms": 18.403,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7820,14 +7832,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 0.165,
+          "question_processing": 2.324,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.209
+          "total": 2.396
         },
         "original_question": "Mã 00008 và 00070 là gì?",
         "context_resolution": {
@@ -7842,7 +7854,7 @@
       "id": "postal_code",
       "question": "Mã bưu chính 00008 thuộc địa phương nào?",
       "http_status": 200,
-      "latency_ms": 3.942,
+      "latency_ms": 27.226,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7908,14 +7920,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 0.199,
+          "question_processing": 0.215,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.255
+          "total": 0.261
         },
         "original_question": "Mã bưu chính 00008 thuộc địa phương nào?",
         "context_resolution": {
@@ -7930,7 +7942,7 @@
       "id": "booking_code",
       "question": "Mã đặt phòng 00008 thuộc đâu?",
       "http_status": 200,
-      "latency_ms": 27.692,
+      "latency_ms": 18.217,
       "checks": {
         "http_status": true,
         "status": true,
@@ -7996,14 +8008,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 0.227,
+          "question_processing": 0.425,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 0.278
+          "total": 0.548
         },
         "original_question": "Mã đặt phòng 00008 thuộc đâu?",
         "context_resolution": {
@@ -8018,7 +8030,7 @@
       "id": "wrong_province_00008",
       "question": "Mã 00008 thuộc Điện Biên không?",
       "http_status": 200,
-      "latency_ms": 76.381,
+      "latency_ms": 87.15,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8092,14 +8104,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 61.834,
+          "question_processing": 58.684,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 61.897
+          "total": 58.749
         },
         "original_question": "Mã 00008 thuộc Điện Biên không?",
         "context_resolution": {
@@ -8114,7 +8126,7 @@
       "id": "missing_bare_code",
       "question": "99999 thuộc địa phương nào?",
       "http_status": 200,
-      "latency_ms": 17.596,
+      "latency_ms": 21.319,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8186,14 +8198,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 1.32,
+          "question_processing": 1.023,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 1.402
+          "total": 1.077
         },
         "original_question": "99999 thuộc địa phương nào?",
         "context_resolution": {
@@ -8208,7 +8220,7 @@
       "id": "bare_code_history",
       "question": "Đơn vị đó thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 29.051,
+      "latency_ms": 26.838,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8382,14 +8394,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 6.509,
+          "question_processing": 5.458,
           "generation": 0.0,
-          "kg_refresh": 6.16,
-          "cross_check": 0.543,
-          "total": 13.549
+          "kg_refresh": 5.041,
+          "cross_check": 0.484,
+          "total": 11.339
         },
         "original_question": "Đơn vị đó thuộc tỉnh nào?",
         "context_resolution": {
@@ -8404,7 +8416,7 @@
       "id": "dated_bare_code_history",
       "question": "Đơn vị đó thuộc tỉnh nào?",
       "http_status": 200,
-      "latency_ms": 30.499,
+      "latency_ms": 16.785,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8594,14 +8606,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 5.622,
+          "question_processing": 5.947,
           "generation": 0.0,
-          "kg_refresh": 5.257,
-          "cross_check": 0.57,
-          "total": 11.865
+          "kg_refresh": 4.76,
+          "cross_check": 0.654,
+          "total": 11.776
         },
         "original_question": "Đơn vị đó thuộc tỉnh nào?",
         "context_resolution": {
@@ -8616,7 +8628,7 @@
       "id": "mixed_code_tourism",
       "question": "Mã 00008 thuộc đâu và có điểm du lịch nào?",
       "http_status": 200,
-      "latency_ms": 30.462,
+      "latency_ms": 26.143,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8793,14 +8805,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 6.153,
+          "question_processing": 5.82,
           "generation": 0.0,
-          "kg_refresh": 5.283,
-          "cross_check": 0.551,
-          "total": 13.019
+          "kg_refresh": 4.96,
+          "cross_check": 0.524,
+          "total": 11.626
         },
         "original_question": "Mã 00008 thuộc đâu và có điểm du lịch nào?",
         "context_resolution": {
@@ -8815,7 +8827,7 @@
       "id": "province_name_starts_nam",
       "question": "Mã 00008 thuộc Nam Định không?",
       "http_status": 200,
-      "latency_ms": 22.668,
+      "latency_ms": 24.33,
       "checks": {
         "http_status": true,
         "status": true,
@@ -8891,14 +8903,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 5.143,
+          "question_processing": 4.93,
           "generation": 0.0,
           "kg_refresh": 0.0,
           "cross_check": 0.0,
-          "total": 5.208
+          "total": 4.989
         },
         "original_question": "Mã 00008 thuộc Nam Định không?",
         "context_resolution": {
@@ -8913,7 +8925,7 @@
       "id": "multiple_followups",
       "question": "ở đâu?",
       "http_status": 200,
-      "latency_ms": 35.603,
+      "latency_ms": 36.865,
       "checks": {
         "http_status": true,
         "status": true,
@@ -9103,14 +9115,14 @@
           "max_new_tokens": 384,
           "error": null,
           "generation_count": 7,
-          "last_latency_ms": 4265.0
+          "last_latency_ms": 4422.0
         },
         "timings_ms": {
-          "question_processing": 4.527,
+          "question_processing": 5.284,
           "generation": 0.0,
-          "kg_refresh": 4.171,
-          "cross_check": 0.466,
-          "total": 9.581
+          "kg_refresh": 3.923,
+          "cross_check": 0.485,
+          "total": 10.026
         },
         "original_question": "ở đâu?",
         "context_resolution": {
@@ -9139,9 +9151,9 @@
       },
       "kg_ready": true,
       "rag_ready": true,
-      "elapsed_ms": 0.476
+      "elapsed_ms": 0.284
     },
-    "elapsed_ms": 20.291
+    "elapsed_ms": 30.962
   },
   "health": {
     "status": "ok",
@@ -9163,7 +9175,7 @@
       "max_new_tokens": 384,
       "error": null,
       "generation_count": 7,
-      "last_latency_ms": 4265.0
+      "last_latency_ms": 4422.0
     },
     "capabilities": {
       "unit_at_date": true,
@@ -9173,9 +9185,9 @@
     }
   },
   "latency_ms": {
-    "p50": 29.02,
-    "p95": 12782.767,
-    "max": 19576.587,
+    "p50": 29.334,
+    "p95": 16268.796,
+    "max": 17597.467,
     "sample_size": 65,
     "includes_first_retrieval_load": false,
     "initialization_measured_separately": true
@@ -9183,21 +9195,21 @@
   "latency_by_outcome_ms": {
     "answered": {
       "samples": 29,
-      "p50": 91.374,
-      "p95": 17064.029,
-      "max": 19576.587
+      "p50": 76.335,
+      "p95": 17475.818,
+      "max": 17597.467
     },
     "abstained": {
       "samples": 27,
-      "p50": 20.072,
-      "p95": 121.736,
-      "max": 136.668
+      "p50": 21.319,
+      "p95": 87.15,
+      "max": 93.642
     },
     "needs_clarification": {
       "samples": 5,
-      "p50": 19.234,
-      "p95": 27.692,
-      "max": 27.692
+      "p50": 18.403,
+      "p95": 35.916,
+      "max": 35.916
     }
   },
   "passed": true,

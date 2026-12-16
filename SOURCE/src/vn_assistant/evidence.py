@@ -13,7 +13,7 @@ from .normalization import clean_text
 # Queries whose rows are all part of the answer, shown in full up to LIST_SHOWN rows.
 LIST_QUERIES = {"01_list_provinces", "02_wards_in_province", "04_merger_history", "05_heritage_in_province",
                 "06_entity_search", "07_kg_statistics", "10_tourism_in_province", "14_merged_from",
-                "15_district_conversion", "18_unmerged_provinces"}
+                "15_district_conversion", "18_unmerged_provinces", "20_merged_provinces"}
 # Answers are shown in Vietnamese only; the package name stays in the citation's URL.
 _SOURCE_LABELS = {"vietnam-provinces": "Bảng chuyển đổi đơn vị hành chính năm 2025"}
 LIST_SHOWN = 15
@@ -114,8 +114,8 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             fields = [field for field in ("oldName", "transitionType") if row.get(field)]
         elif kg_plan.get("query") == "19_ward_count_by_province":
             fields = ["count", "type"]  # the type already names the province
-        elif kg_plan.get("query") == "15_district_conversion":
-            fields = [field for field in ("oldName", "newName", "newCode", "transitionType") if row.get(field)]
+        elif kg_plan.get("query") in {"04_merger_history", "15_district_conversion"}:
+            fields = [field for field in ("oldName", "newName", "newCode", "transitionType", "mergedWith") if row.get(field)]
         elif listing and "count" not in fields:
             # The list's opening line already names the province and the kind of place; a count row needs its type.
             fields = [field for field in fields if field not in {"type", "provinceName", "address", "snapshotDate"}] or fields

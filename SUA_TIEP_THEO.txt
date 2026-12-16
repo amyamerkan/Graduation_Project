@@ -246,3 +246,37 @@ vietnam-provinces. KG 17/17. Router 25/26.
 
 Chưa làm: mục 05–09 và phần còn lại của 01, 03, 07. Các mục này cần môi trường 3.12, nguồn
 dữ liệu chính thức, người chấm độc lập, tập mù hoặc sửa luận văn.
+
+========================================================================
+SỬA TIẾP: CÂU HỎI SÁP NHẬP "BỊ" / "KHÔNG" VÀ QUÉT TOÀN BỘ (16/12/2026)
+========================================================================
+Lỗi gốc: "bao nhiêu tỉnh thành chưa được sáp nhập?" trả 34 (đếm tổng) thay vì 11.
+
+Số liệu chuẩn (tính trực tiếp từ KG):
+  - Trước sắp xếp: 63 tỉnh/thành. Hiện hành: 34 (9 thành phố + 25 tỉnh).
+  - KHÔNG/CHƯA sáp nhập: 11 (Huế, Hà Nội, Cao Bằng, Hà Tĩnh, Lai Châu, Lạng Sơn,
+    Nghệ An, Quảng Ninh, Sơn La, Thanh Hóa, Điện Biên).
+  - BỊ/ĐÃ sáp nhập: 52 tỉnh cũ (52 + 11 = 63) -> tạo thành 23 tỉnh mới (23 + 11 = 34).
+
+Đã sửa:
+  [x] "không/chưa sáp nhập" -> 11; "bị/đã sáp nhập" -> 52; "tỉnh mới hình thành từ sáp nhập" -> 23
+      (truy vấn mới queries/20_merged_provinces.rq). Nhận cả câu không dấu ("chua duoc sap nhap").
+  [x] "Trước sáp nhập / trước khi được sáp nhập / trước năm 2025 có bao nhiêu tỉnh" -> 63.
+  [x] "Bao nhiêu thành phố trực thuộc trung ương" -> 9; "tỉnh, không tính thành phố" -> 25.
+  [x] "X có bị sáp nhập không?" nêu rõ hợp nhất với tỉnh nào
+      (vd. Tuyên Quang hợp nhất với Hà Giang); tỉnh không sáp nhập trả "không sáp nhập".
+  [x] "Mã tỉnh của X là gì", "Tỉnh có mã NN là tỉnh nào" tra thẳng KG, không cần LLM
+      (sửa nhầm "Lạng Sơn là gì" thành Sơn La).
+  [x] "Hà Tĩnh" không còn bị đọc thành từ "tỉnh".
+  [x] Hai xã cùng tên (Xã Hà Giang) hiển thị "Có 2 đơn vị cũ cùng tên", không nói 1 xã chia 2.
+  [x] Câu đếm/liệt kê toàn quốc có điều kiện hệ thống chưa hiểu ("ven biển", "miền Bắc",
+      "giáp Lào", "diện tích") -> từ chối và nêu rõ điều kiện, KHÔNG trả số sai (34/63).
+
+Kiểm tra:
+  - Quét 559 câu so với đáp án tính từ KG: 558/559 (trước khi sửa: 359/443); câu còn lại
+    ("Hà Tĩnh có bị sáp nhập không?") đã sửa và kiểm tra riêng, chưa quét lại toàn bộ.
+  - pytest: 558 passed (+5 lỗi môi trường test_domain_update do thiếu vietnam_provinces).
+  - eval-kg 17/17; eval-router joint 0.9615 (không đổi).
+  - verify_system (HTTP, đủ model) 65/65; verify_ui 28/28.
+Chưa làm: câu có điều kiện địa lý (ven biển, vùng miền, giáp ranh) vì dataset không có dữ liệu này.
+
