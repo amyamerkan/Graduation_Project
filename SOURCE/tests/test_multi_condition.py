@@ -37,6 +37,11 @@ def service(tmp_path_factory):
             rows.append(f'<urn:w{code}x{i}> a vn:Ward ; vn:isCurrentSnapshot true ; vn:name "Xã {code}-{i}" ; vn:locatedIn <urn:p{code}> .')
     rows.append('<urn:hg> a vn:HistoricalProvince ; vn:name "Tỉnh Hà Giang" ; vn:mergedInto <urn:p08> .')
     rows.append('<urn:u70> a vn:Ward ; vn:isCurrentSnapshot true ; vn:name "Phường Hoàn Kiếm" ; vn:code "00070" ; vn:locatedIn <urn:p01> ; vn:snapshotDate "2026-10-24" .')
+    for destination, names in [("92", ["Thành phố Cần Thơ", "Tỉnh A", "Tỉnh B"]),
+                               ("31", ["Thành phố Hải Phòng", "Tỉnh C"]),
+                               ("46", ["Thành phố Huế", "Tỉnh D"])]:
+        for i, name in enumerate(names):
+            rows.append(f'<urn:old{destination}-{i}> a vn:HistoricalProvince ; vn:name "{name}" ; vn:mergedInto <urn:p{destination}> .')
     graph = folder / "counts.ttl"
     graph.write_text("\n".join(rows), encoding="utf-8")
     return AnswerService(QuestionProcessor(QuestionRouter(folder / "none"), SparqlService(graph, ROOT / "queries"), None), Offline())
@@ -119,7 +124,7 @@ def test_code_without_leading_zeros_is_not_guessed(service):
 
 
 @pytest.mark.parametrize("question,status,missing", [
-    ("Hà Nội có bao nhiêu phường và bao nhiêu xã?", "partial", "bao nhiêu xã"),
+    ("Hà Nội có bao nhiêu phường và bao nhiêu xã?", "answered", None),
     ("Cả nước có bao nhiêu tỉnh và bao nhiêu xã?", "partial", "bao nhiêu xã"),
     ("Cả nước có bao nhiêu xã và phường?", "answered", None),
     ("Hà Nội và Đà Nẵng có bao nhiêu phường?", "answered", None),
@@ -144,3 +149,67 @@ def test_merger_then_count_answers_the_merger_and_flags_the_count(service):
     assert result["plan"]["kg"]["query"] == "04_merger_history"
     assert result["status"] == "partial"
     assert "Tỉnh Tuyên Quang" in result["answer"] and "ý “có bao nhiêu xã”" in result["answer"]
+
+
+@pytest.mark.parametrize("size,total", [("2", 2), ("ba", 1), ("4", 0)])
+def test_exact_source_count(service, size, total):
+    result = service.answer(f"Có bao nhiêu tỉnh mới được hình thành từ đúng {size} tỉnh?")
+    assert result["status"] == "answered" and result["citations"]
+    assert result["answer"].startswith(f"Có {total} tỉnh/thành phố mới")
+
+
+@pytest.mark.parametrize("question", [
+    "Có bao nhiêu tỉnh không bị sáp nhập và bao nhiêu tỉnh bị sáp nhập?",
+    "Có bao nhiêu tỉnh đã sáp nhập và bao nhiêu tỉnh giữ nguyên?",
+])
+def test_both_merger_counts_have_evidence(service, question):
+    result = service.answer(question)
+    assert result["status"] == "answered" and len(result["claims"]) == 2
+    assert "7 tỉnh/thành phố cũ" in result["answer"]
+    assert "1 tỉnh/thành phố không sáp nhập" in result["answer"]
+
+
+def test_stable_name_can_have_merger_partners(service):
+    result = service.answer("Liệt kê 5 tỉnh bị sáp nhập")
+    assert "không sáp nhập" not in result["answer"]
+    assert "Cần Thơ hợp nhất với" in result["answer"]
+    assert len(result["claims"]) == 5
+
+
+@pytest.mark.parametrize("question,codes", [
+    ("Hà Nội có bao nhiêu phường và bao nhiêu xã?", ["01"]),
+    ("Hà Nội và Đà Nẵng có bao nhiêu xã và phường?", ["01", "48"]),
+    ("Hà Nội và Đà Nẵng có bao nhiêu phường và xã?", ["01", "48"]),
+])
+def test_each_ward_type_returned_per_province(service, question, codes):
+    result = service.answer(question)
+    assert result["status"] == "answered"
+    assert all(line in result["answer"] for kind in (0, 1) for line in expected(kind, codes))
+
+
+def test_total_and_exclusion(service):
+    result = service.answer("Hà Nội và Đà Nẵng có tổng cộng bao nhiêu phường?")
+    assert result["answer"].startswith("Tổng cộng có 6 phường")
+    ranked = service.answer("Ngoại trừ Hồ Chí Minh, hai tỉnh có nhiều xã nhất là gì?")
+    assert len(ranked["claims"]) == 3
+    assert all(line in ranked["answer"] for line in expected(1, ["31", "92", "46"]))
+    assert "101 xã" not in ranked["answer"]
+
+
+@pytest.mark.parametrize("question,expected_count", [
+    ("Tỉnh nào có từ 99 đến 100 xã?", 3),
+    ("Tỉnh nào có trên 99 xã và dưới 6 phường?", 1),
+    ("Tỉnh nào có dưới 6 phường và trên 99 xã?", 1),
+])
+def test_intersect_bounds(service, question, expected_count):
+    result = service.answer(question)
+    assert result["status"] == "answered"
+    assert len(result["claims"]) == expected_count
+    assert "Hải Phòng" in result["answer"] and "Hồ Chí Minh" not in result["answer"]
+
+
+def test_zero_result_is_verified(service):
+    result = service.answer("Tỉnh nào có trên 500 xã?")
+    assert result["answer"].split("Nguồn minh chứng")[0].count("500 xã") == 1
+    assert result["claims"] and result["citations"] and result["cross_check"]["kg_rechecked"]
+    assert not result["cross_check"]["rejected"]

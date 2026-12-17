@@ -22,7 +22,7 @@ Frontend sử dụng HTML, CSS và JavaScript thuần, được FastAPI phục v
 
 ![Hình 4.1 Kiến trúc thực thi và nhánh nghiên cứu](../assets/architecture.png)
 
-KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ 18 mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
+KG được RDFLib nạp từ Turtle vào bộ nhớ. Truy vấn SPARQL lấy từ 20 mẫu có tham số trong thư mục queries. Có file RDF/XML và CSV phục vụ kiểm tra hoặc nạp Neo4j, nhưng đường query chính của API không sử dụng Neo4j. Chỉ mục FAISS lưu vector; SQLite chunks giữ doc_id, chunk_id, văn bản, miền, tiêu đề và nguồn. Không có bảng tài khoản người dùng hoặc kho lịch sử hội thoại ở backend.
 
 Các dịch vụ được tái sử dụng trong một process qua cơ chế single_instance. Khóa thực thi mô hình tuần tự hóa công việc E5/Qwen trong process để hạn chế tranh chấp tài nguyên, nhất là khi sử dụng MPS. Khóa này không phải cơ chế điều phối nhiều worker hoặc nhiều máy. Vì vậy, hướng dẫn vận hành local ưu tiên một process và không suy ra năng lực phục vụ tải lớn từ việc demo hoạt động được.
 

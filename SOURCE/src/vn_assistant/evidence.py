@@ -114,7 +114,7 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             fields = [field for field in ("oldName", "transitionType") if row.get(field)]
         elif kg_plan.get("query") == "19_ward_count_by_province":
             fields = ["count", "type"]  # the type already names the province
-        elif kg_plan.get("query") in {"04_merger_history", "15_district_conversion"}:
+        elif kg_plan.get("query") in {"04_merger_history", "15_district_conversion", "20_merged_provinces"} and "count" not in row:
             fields = [field for field in ("oldName", "newName", "newCode", "transitionType", "mergedWith") if row.get(field)]
         elif listing and "count" not in fields:
             # The list's opening line already names the province and the kind of place; a count row needs its type.

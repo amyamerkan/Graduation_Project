@@ -188,8 +188,12 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
         # Statistics row: "Có 34 tỉnh/thành phố ..." reads better than a subject-less type sentence.
         # Class types ("Ward") need "trong dữ liệu"; the count queries' own labels already say what was counted.
         is_class = str(facts["type"]).rsplit("#", 1)[-1].rsplit("/", 1)[-1] in _CLASS_LABELS
-        v["count"] = f"{v['count']} {v.pop('type')}"
-        count_template = "Có {} trong dữ liệu" if is_class else "Có {}"
+        if v["count"] == "0" and v["type"].startswith("tỉnh/thành có "):
+            v["count"] = v.pop("type").replace("tỉnh/thành có ", "tỉnh/thành nào có ", 1)
+            count_template = "Không có {}"
+        else:
+            v["count"] = f"{v['count']} {v.pop('type')}"
+            count_template = "Có {} trong dữ liệu" if is_class else "Có {}"
     parts = []
     if "type" in v:
         parts.append(f"là {v['type']}")

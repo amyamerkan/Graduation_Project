@@ -143,7 +143,8 @@ class QuestionRouter:
             raise ValueError("Câu hỏi không được để trống")
         reference = recognize_administrative_code(question)
         if reference.status != "none":
-            return Classification(question, "kg", "administration", 1.0, 1.0, "administrative_code_rule")
+            route = "hybrid" if reference.descriptive and re.search(r"\bmô tả\b", question, re.I) else "kg"
+            return Classification(question, route, "administration", 1.0, 1.0, "administrative_code_rule")
         if self.artifact:
             expanded = expand_domain_terms(question)
             route_model = self.artifact["route_model"]
@@ -224,22 +225,36 @@ def _province_count_plan(lowered: str, subject: str | None) -> dict[str, Any] | 
         return plan(compare[4], names=names(compare[1]) + names(compare[3]), compare=compare[2])
     many = re.search(r"\b(?:bao nhiêu|mấy|số lượng|số)\s+" + _KIND, lowered)
     if many and subject and len(names(subject)) > 1:
-        return plan(many[1], names=names(subject))
+        kinds = re.findall(r"phường|xã|đặc khu", lowered[many.start(1):])
+        extra = {"total": True} if "tổng cộng" in lowered else {}
+        if len(set(kinds)) > 1:
+            extra["separate"] = list(dict.fromkeys(kinds))
+        return plan(many[1], names=list(dict.fromkeys(names(subject))), **extra)
     extreme = re.search(r"\b(nhiều|ít)\s+" + _KIND + r"\s+nhất\b", lowered)
     sign = 1 if extreme and extreme[1] == "nhiều" else -1
     excluded = re.search(r"\b(?:ngoại trừ|trừ|không tính|ngoài)\s+" + _UNIT_PREFIX + r"(?!các\b)(.+?)\s*(?:,|\bra\b|\bthì\b)", lowered)
-    if extreme and excluded and re.search(r"\b" + _PLACE + r"\b", lowered):
-        return plan(extreme[2], sign=sign, exclude=names(excluded[1]), top=1, extreme=extreme[1])
     top = re.search(r"\b(\d+|" + "|".join(_NUMBER_WORDS) + r")\s+" + _PLACE + r"\b", lowered)
-    if extreme and top and top[1] not in {"1", "một"}:
-        count = int(top[1]) if top[1].isdigit() else _NUMBER_WORDS[top[1]]
-        return plan(extreme[2], sign=sign, top=count, extreme=extreme[1])
-    threshold = re.search(r"\b(trên|hơn|nhiều hơn|dưới|ít hơn|từ|ít nhất|tối thiểu|tối đa|không quá)\s+(\d+)\s+" + _KIND, lowered)
-    if threshold and re.search(r"\b" + _PLACE + r"\b", lowered):
-        word, value = threshold[1], int(threshold[2])
+    if extreme and (top or excluded) and re.search(r"\b" + _PLACE + r"\b", lowered):
+        count = (int(top[1]) if top[1].isdigit() else _NUMBER_WORDS[top[1]]) if top else 1
+        extra = {"exclude": names(excluded[1])} if excluded else {}
+        return plan(extreme[2], sign=sign, top=count, extreme=extreme[1], **extra)
+    if not re.search(r"\b" + _PLACE + r"\b", lowered):
+        return None
+    interval = re.search(r"\btừ\s+(\d+)\s+đến\s+(\d+)\s+" + _KIND, lowered)
+    if interval:
+        return plan(interval[3], threshold=f"từ {interval[1]} đến {interval[2]}",
+                    gt=int(interval[1])-1, lt=int(interval[2])+1)
+    filters = []
+    for match in re.finditer(r"\b(trên|hơn|nhiều hơn|dưới|ít hơn|từ|ít nhất|tối thiểu|tối đa|không quá)\s+(\d+)\s+" + _KIND, lowered):
+        word, value = match[1], int(match[2])
         bound = {"trên": {"gt": value}, "hơn": {"gt": value}, "nhiều hơn": {"gt": value}, "dưới": {"lt": value},
                  "ít hơn": {"lt": value}, "tối đa": {"lt": value + 1}, "không quá": {"lt": value + 1}}.get(word, {"gt": value - 1})
-        return plan(threshold[3], threshold=f"{word} {value}", **bound)
+        filters.append(plan(match[3], threshold=f"{word} {value}", **bound)["params"])
+    if filters:
+        primary, *others = filters
+        if others:
+            primary["conditions"] = others
+        return {"query": "19_ward_count_by_province", "params": primary}
     return None
 
 
@@ -321,6 +336,18 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã|đặc khu)\b", lowered)) and bool(
         re.search(r"\b(?:danh sách|các|những|liệt kê|kể tên)\b", lowered))
     province_counts = None if code or legacy or merger_first else _province_count_plan(lowered, subject)
+    if ward_count and not province_counts and subject and fold_query(subject) not in _COUNTRY:
+        separate = re.findall(r"\b(?:bao nhiêu|mấy)\s+(phường|xã|đặc khu)\b", lowered)
+        if len(set(separate)) > 1:
+            province_counts = {"query": "19_ward_count_by_province", "params": {
+                **_ward_filter(separate), "names": [subject], "sign": 1, "separate": list(dict.fromkeys(separate))}}
+    if merged_all:
+        source = re.search(r"\btừ\s+(?:đúng\s+)?(\d+|" + "|".join(_NUMBER_WORDS) + r")\s+tỉnh\b", lowered)
+        if source:
+            merged_all["params"]["source_count"] = int(source[1]) if source[1].isdigit() else _NUMBER_WORDS[source[1]]
+    if unmerged and province_count and any(re.search(r"\btinh (?:da |bi |duoc )*(?:sap nhap|hop nhat|gop)\b", part)
+                                          for part in folded.split(" va ")):
+        merged_all = {"query": "20_merged_provinces", "params": {"side": "old", "count_only": True, "both": True}}
     structured = bool(code or city_count or merged_all or province_counts or province_count or ward_count or ward_extreme or unmerged or merged_from or province_list or ward_list)
     # Districts (abolished in 2025) and special zones are administrative units even when the classifier guesses text search.
     names_unit = not code and bool(re.search(r"^(?:quận|huyện|thị xã)\s+\S|\bđặc khu\b", lowered))
@@ -388,6 +415,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         # A nationwide count or list must not silently drop a condition it cannot read ("tỉnh ven biển", "miền Bắc").
         # shortcut: only nationwide queries are guarded; per-province counts (13, 19) carry place names this list cannot tell apart.
         words = [word.strip("?.,!:;\"“”") for word in question.replace("/", " ").split()]
+        if "source_count" in kg["params"]:
+            words = [w for w in words if w.lower() not in {*_NUMBER_WORDS, "đúng"}]
         unread = [word for word in words if word and fold_query(word) not in _NATIONAL_WORDS and not word.isdigit()]
         if unread:
             constraints["unsupported"].append("điều kiện chưa hỗ trợ: " + " ".join(unread))

@@ -1,16 +1,14 @@
-# VN Hybrid Assistant — KG + FAISS RAG + LLM
+# VieGo — Hướng dẫn kỹ thuật
 
-Ứng dụng VieGo phục vụ hỏi đáp về địa giới hành chính cũ–mới và du lịch Việt Nam. Giao diện đàm thoại kết nối trực tiếp backend: phân tích câu hỏi → KG/FAISS → Qwen → cross-check → trả lời kèm nguồn.
+Xem [README gốc](../README.md) để cài đặt trên Windows, macOS hoặc Linux và [báo cáo Word năm 2026](../BAO_CAO/Đồ%20Án.docx) để tra cứu lý thuyết, thiết kế, triển khai và thực nghiệm. [Hồ sơ THESIS_2026](../BAO_CAO/THESIS_2026/README.md) lưu tài liệu nghiên cứu của các giai đoạn trước.
 
-Tài liệu lý thuyết, giải thích từng module, cấu hình, cách kiểm thử và giới hạn nằm trong [docs/GIAI_THICH_BACKEND_3_LOP.md](docs/GIAI_THICH_BACKEND_3_LOP.md). Phần giải thích được giữ ngoài code.
-
-Báo cáo Word/PDF được gom tại [Graduation_Project/BAO_CAO](../BAO_CAO/). Báo cáo triển khai giai đoạn đầu nằm trong [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md). Sơ đồ toàn bộ thư mục ở [Graduation_Project/README.md](../README.md).
-
-Bộ [báo cáo tốt nghiệp và hồ sơ đối chứng](../BAO_CAO/THESIS_2026/README.md) gồm sáu chương, Word/PDF, ma trận yêu cầu, giao thức, kết quả và backlog. [Nghiệm thu D1 ngày 18/11/2026](../artifacts/research_validation_2026-11-18/README.md) ghi kết quả chạy thật, độ trễ và phiếu chấm câu trả lời để người đánh giá hoàn thiện.
+- [Kiến trúc](../BAO_CAO/Diagrams/so_do_kien_truc_he_thong_viego.png) gồm giao diện HTML/CSS/JavaScript với bản đồ SVG, FastAPI và các tài nguyên truy xuất, lựa chọn mệnh đề.
+- [Quy trình dữ liệu](../BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png) tách nhánh RDFLib với [20 mẫu SPARQL](queries/) khỏi nhánh E5, FAISS và SQLite. Bộ định tuyến có thể sử dụng từng nhánh hoặc kết hợp cả hai.
+- [API](src/vn_assistant/api.py) tiếp nhận câu hỏi và lịch sử. [Bộ tạo phản hồi](src/vn_assistant/generation.py) dùng quy tắc hoặc Qwen3-0.6B để chọn mệnh đề. [Bộ xác minh](src/vn_assistant/cross_check.py) kiểm tra mệnh đề trước khi hiển thị nguồn.
 
 ## Bộ tài liệu dự án
 
-Đối chiếu mã nguồn và dữ liệu hiện có ngày 25/10/2026. Tài liệu phân biệt phần đã triển khai, giới hạn hiện tại và đề xuất mở rộng.
+Các tài liệu dưới đây được lập ở nhiều thời điểm. Khi kiểm tra cấu hình đang dùng, đối chiếu với [Settings](src/vn_assistant/config.py) và [cấu hình chỉ mục](../artifacts/faiss/index_config.json).
 
 | File | Nội dung |
 |---|---|
@@ -25,7 +23,7 @@ Bộ [báo cáo tốt nghiệp và hồ sơ đối chứng](../BAO_CAO/THESIS_20
 | [TOURISM_DATA.md](docs/TOURISM_DATA.md) | Hồ sơ điểm đến, địa chỉ, alias, văn hóa và lịch sử |
 | [EVALUATION.md](docs/EVALUATION.md) | Bộ câu hỏi, chỉ số, kết quả đã xác nhận và phạm vi báo cáo cũ |
 
-## Chạy trên Mac hiện tại
+## Chạy trên macOS và Linux
 
 Cấu trúc thư mục sử dụng:
 
@@ -38,11 +36,12 @@ Graduation_Project/
 └── models/Qwen3-0.6B/
 ```
 
-Mở terminal tại `Graduation_Project/SOURCE`:
+Tạo môi trường bằng `python3 -m venv .venv` tại thư mục gốc nếu chưa có, sau đó chạy trong `SOURCE`. Chỉ tải mô hình và khôi phục chỉ mục khi cần cài mới.
 
 ```bash
 ../.venv/bin/python -m pip install -e '.[dev,data]'
-../.venv/bin/python scripts/download_runtime_models.py --models qwen
+../.venv/bin/python scripts/download_runtime_models.py --models all
+../.venv/bin/python scripts/rebuild_index_from_metadata.py --device cpu
 bash scripts/run_assistant.sh
 ```
 
@@ -72,11 +71,11 @@ curl -X POST http://127.0.0.1:8001/v1/chat \
 | `POST /v1/answer` | Câu trả lời, nguồn minh chứng và kết quả cross-check |
 | `POST /v1/chat` | Hỏi đáp có lịch sử và giải quyết một số câu hỏi nối tiếp |
 
-`/v1/answer` cho LLM chọn tối đa ba mệnh đề đã chuẩn bị từ minh chứng. Backend xác nhận lại mệnh đề, loại nội dung không đạt và định dạng câu trả lời. Đây là chế độ phát sinh có kiểm soát; chưa xác minh được diễn giải ngữ nghĩa tự do hoặc tính đúng đắn tuyệt đối của nguồn.
+Các phép tra mã, đếm và liệt kê được hỗ trợ có thể chọn mệnh đề trực tiếp từ KG. Khi cần LLM, `/v1/answer` cho phép chọn tối đa ba mã mệnh đề đã chuẩn bị từ minh chứng. Backend xác nhận lại mệnh đề, loại nội dung không đạt và định dạng câu trả lời. Đây là chế độ phát sinh có kiểm soát; chưa xác minh được diễn giải ngữ nghĩa tự do hoặc tính đúng đắn tuyệt đối của nguồn.
 
-## Dữ liệu và huấn luyện cập nhật 25/10/2026
+## Dữ liệu dùng cho phiên bản hiện tại
 
-Tập đang dùng có 31.949 tài liệu: 28.138 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 453 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.169 vector. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
+Tập đang dùng có 31.949 tài liệu: 28.138 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 453 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.177 vector 768 chiều, gồm 31.496 đoạn hành chính và 1.681 đoạn du lịch. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
 
 - `Graduation_Project/data/structured_records.jsonl`: đầu vào KG có cấu trúc, ba snapshot riêng.
 - `Graduation_Project/data/rag_dataset_final.jsonl`: văn bản dùng để mã hóa E5 và tìm kiếm FAISS.
@@ -88,7 +87,7 @@ Tập đang dùng có 31.949 tài liệu: 28.138 bản ghi danh mục/chuyển �
 
 Danh mục gốc từ `vietnam-provinces==2026.9.0`. Đợt bổ sung đã đối chiếu đủ 34 tỉnh/3.321 đơn vị cấp xã hiện tại với bảng Cục Thống kê, đối chiếu riêng 34 tỉnh năm 2025 và cập nhật 29 tên/cách ghi khác nhau ở snapshot hiện tại. Ba snapshot vẫn được giữ riêng; chưa có xác minh toàn văn mọi văn bản hoặc timeline liên tục. Bảng chuyển đổi giữ riêng trường hợp chuyển một phần địa bàn. Địa chỉ du lịch được giữ theo nguồn và có thể còn địa danh cũ.
 
-Lần cập nhật này huấn luyện lại TF-IDF/Logistic Regression của router, xây lại KG và FAISS; đoạn văn mới/đã sửa được mã hóa E5, đoạn không đổi tái sử dụng vector cùng cấu hình. Trọng số E5 và Qwen vẫn pretrained, không fine-tune hai mô hình này. Kết quả: 264 unit test, 17/17 KG, 26/26 router và 57/57 ca HTTP thật; đây là tập phát triển của dự án.
+Đợt cập nhật ngày 25/10/2026 đã huấn luyện lại TF-IDF/Logistic Regression của router, xây lại KG và FAISS; đoạn văn mới/đã sửa được mã hóa E5, đoạn không đổi tái sử dụng vector cùng cấu hình. Trọng số E5 và Qwen vẫn pretrained, không fine-tune hai mô hình này. Kết quả của đợt đó được lưu riêng trong hồ sơ lịch sử.
 
 ## Thu thập và xây lại
 
@@ -108,12 +107,16 @@ Chỉ chạy một lượt build FAISS với cùng cấu hình. Tiến độ ở
 
 ## Kiểm thử
 
+Ngày 17/12/2026, bản làm việc cục bộ đạt 577/577 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP và 28/28 bước Chrome. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
+
+Chạy trong `SOURCE` từ cửa sổ thứ hai. Hai lệnh cuối cần máy chủ đang hoạt động và bước kiểm tra giao diện dùng Chrome đã cài.
+
 ```bash
 ../.venv/bin/python -m pytest -q
 ../.venv/bin/python -m vn_assistant.cli eval-kg
 ../.venv/bin/python -m vn_assistant.cli eval-router
 ../.venv/bin/python scripts/verify_system.py
-../.venv/bin/python scripts/verify_ui.py
+../.venv/bin/python scripts/verify_ui.py --channel chrome
 ```
 
 Kiểm thử đầy đủ cần server ở cổng 8001 với KG, E5 và Qwen. Giao diện có thể kiểm tra riêng khi chỉ có KG bằng `python scripts/verify_ui.py --channel chrome`. Kiểm tra UI có mô phỏng lỗi mạng và phản hồi sai định dạng. Báo cáo ghi rõ thời gian, phạm vi, chế độ truy xuất và các tình huống đạt/trượt tại `Graduation_Project/artifacts/system_tests/`.

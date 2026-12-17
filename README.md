@@ -1,8 +1,8 @@
 # VieGo — Trợ lý hỏi đáp địa giới hành chính và du lịch Việt Nam
 
-VieGo là chatbot tiếng Việt trả lời câu hỏi về **địa giới hành chính cũ–mới sau đợt sắp xếp năm 2025** và **địa điểm du lịch, di sản Việt Nam**. Mỗi câu trả lời đi kèm nguồn minh chứng. Câu nào dữ liệu không đủ để xác nhận thì hệ thống từ chối thay vì đoán.
+VieGo hỗ trợ tra cứu địa giới hành chính Việt Nam trước và sau đợt sắp xếp năm 2025, cùng thông tin về điểm đến du lịch. Người dùng có thể gõ câu hỏi, chọn một tỉnh trên bản đồ hoặc hỏi tiếp trong cùng cuộc hội thoại. Với các câu trả lời có dữ kiện, giao diện cho phép xem nguồn. Nếu thiếu căn cứ, hệ thống có thể trả lời một phần, hỏi lại hoặc từ chối.
 
-Đây là đồ án tốt nghiệp, xây theo kiến trúc ba lớp: **đồ thị tri thức (KG) + tìm kiếm vector (FAISS RAG) + mô hình ngôn ngữ (Qwen3-0.6B)**.
+[Báo cáo đồ án 2026](BAO_CAO/Đồ%20Án.docx) · [Hướng dẫn kỹ thuật](SOURCE/README.md) · [Mẫu truy vấn SPARQL](SOURCE/queries/)
 
 ## Hỏi được gì
 
@@ -22,23 +22,21 @@ Hệ thống hiểu được các kiểu gõ thường gặp:
 - tên cũ: `Sài Gòn`;
 - câu không dấu: `ha noi co bao nhieu phuong`.
 
-Tên tỉnh đã sáp nhập được tự chuyển sang tỉnh mới, kèm một dòng ghi chú.
+Khi có liên kết chuyển đổi phù hợp, hệ thống có thể đối chiếu tên tỉnh cũ với đơn vị kế thừa. Các quan hệ chuyển một phần địa bàn được giữ riêng.
 
 Hệ thống **không** có dữ liệu về dân số, diện tích, giá vé, đặc sản, thời tiết hay trụ sở cơ quan. Với những câu này, VieGo nói rõ là thiếu thông tin.
 
 ## Cách hệ thống trả lời
 
-```text
-Câu hỏi
-  → chuẩn hóa: viết tắt, thêm dấu, tên cũ
-  → router TF-IDF + Logistic Regression: chọn miền (hành chính / du lịch) và cách truy xuất (KG / RAG / kết hợp)
-  → truy vấn SPARQL trên KG (rdflib) và/hoặc tìm vector FAISS (E5)
-  → chọn minh chứng: danh sách và phép đếm lấy thẳng từ KG; Qwen chỉ chọn mệnh đề khi cần
-  → kiểm tra chéo (cross-check): mọi mệnh đề phải khớp đúng dữ liệu gốc
-  → câu trả lời + nguồn minh chứng
-```
+![Kiến trúc giao diện, điều phối và tài nguyên](BAO_CAO/Diagrams/so_do_kien_truc_he_thong_viego.png)
 
-Chi tiết từng lớp: [SOURCE/docs/ARCHITECTURE.md](SOURCE/docs/ARCHITECTURE.md) và [SOURCE/docs/GIAI_THICH_BACKEND_3_LOP.md](SOURCE/docs/GIAI_THICH_BACKEND_3_LOP.md).
+1. Trình duyệt dựng bản đồ SVG từ `/assets/vn-map.json`. Chọn tỉnh sẽ tạo câu hỏi về mã hành chính và gửi qua `POST /v1/chat`.
+2. FastAPI xử lý lịch sử hội thoại. Bộ định tuyến kết hợp TF-IDF, hồi quy logistic và quy tắc để chọn truy vấn đồ thị (KG), tìm văn bản (RAG) hoặc kết hợp cả hai.
+3. RDFLib thực thi các mẫu SPARQL trên đồ thị. Nhánh văn bản dùng multilingual-E5-base, FAISS và siêu dữ liệu SQLite.
+4. Với các truy vấn có cấu trúc được hỗ trợ, hệ thống lấy mệnh đề trực tiếp từ KG. Ở nhánh cần mô hình ngôn ngữ, Qwen3-0.6B chọn tối đa ba mã mệnh đề từ tập cho phép.
+5. Bộ kiểm tra chéo đối chiếu mệnh đề với minh chứng và ràng buộc trước khi dựng câu trả lời. Việc khớp nguồn không bảo đảm bản thân nguồn luôn chính xác.
+
+Xem [luồng xử lý câu hỏi](SOURCE/src/vn_assistant/question_processing.py), [lựa chọn mệnh đề](SOURCE/src/vn_assistant/generation.py) và [kiểm tra chéo](SOURCE/src/vn_assistant/cross_check.py).
 
 ## Thư mục
 
@@ -46,7 +44,7 @@ Chi tiết từng lớp: [SOURCE/docs/ARCHITECTURE.md](SOURCE/docs/ARCHITECTURE.
 Graduation_Project/
 ├── SOURCE/        Mã nguồn, truy vấn SPARQL, script, kiểm thử, tài liệu
 │   ├── src/vn_assistant/   Backend FastAPI và giao diện web (static/)
-│   ├── queries/            18 truy vấn SPARQL (.rq)
+│   ├── queries/            20 truy vấn SPARQL (.rq)
 │   ├── scripts/            Thu thập dữ liệu, dựng chỉ mục, kiểm thử hệ thống
 │   ├── tests/              Unit test (pytest)
 │   └── docs/               Tài liệu kỹ thuật
@@ -58,9 +56,9 @@ Graduation_Project/
 
 ## Cài đặt và chạy
 
-Dùng Python 3.12 trở lên cho bộ kiểm thử dữ liệu đầy đủ. Ứng dụng cần Python 3.10 trở lên và khoảng 4 GB RAM trống. Chạy được trên CPU.
+Chạy lệnh từ thư mục gốc của kho mã. Gói ứng dụng khai báo Python ≥ 3.10. Để chạy đủ kiểm thử dữ liệu, dùng Python ≥ 3.12 vì gói `vietnam-provinces` được cài với điều kiện này. Phiên bản kiểm tra trên máy là Python 3.13.7.
 
-Git không chứa trọng số mô hình (`*.safetensors`) và file chỉ mục FAISS (`vn.index`). Lần đầu chạy cần tải mô hình và dựng lại chỉ mục.
+Kho mã có đồ thị, bộ định tuyến và `metadata.sqlite3`. Trọng số Qwen, E5 và `vn.index` cần chuẩn bị riêng khi cài mới. Lệnh tải cả hai mô hình kiểm tra tối thiểu 3.850 MiB trống trên ổ dự án, đã tính phần dự phòng. Qwen lưu ở `models/Qwen3-0.6B/`, E5 dùng bộ nhớ đệm Hugging Face. Nếu máy đã có đầy đủ tài nguyên đúng phiên bản, có thể bỏ qua bước tải và dựng lại chỉ mục.
 
 **Windows (PowerShell)**, chạy từ thư mục gốc repo:
 
@@ -97,6 +95,16 @@ Sau khi chạy:
 
 Danh sách đầy đủ nằm trong `SOURCE/src/vn_assistant/config.py`.
 
+### Kiểm tra tài nguyên sau khi khởi động
+
+Mở cửa sổ dòng lệnh thứ hai. Gọi `POST /v1/system/warmup` rồi `GET /health` trong Swagger. Bản chạy đầy đủ cần `status=ready` ở bước nạp và `retrieval_mode=full_faiss` ở bước kiểm tra. Riêng `/health` trả `ok` chỉ xác nhận dịch vụ đang phản hồi.
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `lexical_candidates_faiss` | Hệ thống dùng SQLite FTS5 để lọc ứng viên trước khi mã hóa bằng E5. Kiểm tra đường dẫn `vn.index`, dựng lại từ siêu dữ liệu nếu thiếu rồi khởi động lại dịch vụ. |
+| Nạp mô hình trả HTTP 503 | Kiểm tra trọng số Qwen, bộ nhớ đệm E5, đồ thị và đường dẫn trong `SOURCE/.env`. Một số phép tra cứu trực tiếp bằng KG vẫn có thể hoạt động. |
+| Yêu cầu trả HTTP 422 | Kiểm tra câu hỏi, `top_k` và lịch sử hội thoại theo hợp đồng bên dưới. |
+
 ## API chính
 
 | Endpoint | Chức năng |
@@ -111,41 +119,44 @@ Danh sách đầy đủ nằm trong `SOURCE/src/vn_assistant/config.py`.
 curl -X POST http://127.0.0.1:8001/v1/answer -H "Content-Type: application/json" -d "{\"question\": \"Hà Nội có bao nhiêu phường?\"}"
 ```
 
-Mô tả đầy đủ: [SOURCE/docs/API.md](SOURCE/docs/API.md).
+Câu hỏi dài từ 2 đến 2.000 ký tự và phải còn ít nhất 2 ký tự sau khi làm sạch. `top_k` từ 1 đến 20, mặc định 5. Với `/v1/chat`, `history` có tối đa 12 lượt mang vai trò `user` hoặc `assistant`. Xem [khai báo API](SOURCE/src/vn_assistant/api.py) và [ví dụ sử dụng](SOURCE/docs/API.md).
 
 ## Kiểm thử
 
-Chạy trong `SOURCE` với `PYTHONPATH=src`:
+Trong cửa sổ thứ hai, kích hoạt môi trường từ thư mục gốc bằng `source .venv/bin/activate` trên macOS/Linux hoặc `.\.venv\Scripts\Activate.ps1` trong PowerShell. Chuyển vào `SOURCE` bằng `cd SOURCE`.
 
 ```bash
-python -m pytest -q tests                    # unit test
-python -m vn_assistant.cli eval-kg           # 17 ca truy vấn SPARQL mẫu
-python -m vn_assistant.cli eval-router       # độ chính xác router
-python scripts/verify_system.py              # 65 ca HTTP trên server thật (cổng 8001)
-python scripts/verify_ui.py                  # 28 kiểm tra giao diện (cần Playwright)
-python scripts/probe_questions.py out.json   # 47 câu hỏi ngoài tập huấn luyện
+python -m pytest -q tests
+python -m vn_assistant.cli eval-kg
+python -m vn_assistant.cli eval-router
 ```
 
-### Kiểm tra cục bộ ngày 16/12/2026
+Hai lệnh sau cần máy chủ đang chạy trên cổng 8001. Nếu dùng Chromium do Playwright quản lý, chạy `python -m playwright install chromium` một lần và bỏ `--channel chrome`.
 
-Đã chạy 523/523 ca pytest, 17/17 ca KG, 25/26 ca router và 28/28 bước Chrome. Bộ chat qua TestClient đạt 56/65 khi không có trọng số Qwen, E5 và chỉ mục đầy đủ. Chi tiết và giới hạn ở [nhật ký sửa lỗi](SUA_LOI_1612.txt).
+```bash
+python scripts/verify_system.py --output ../artifacts/system_tests/local/backend_report.json
+python scripts/verify_ui.py --channel chrome --output ../artifacts/system_tests/local/ui
+```
 
-Khi chỉ cần tra hành chính, có thể chạy server sau khi cài thư viện, trước bước tải mô hình. Giao diện báo chế độ giới hạn khi thiếu Qwen. Tra cứu mã trên bản đồ, đếm và liệt kê theo KG vẫn hoạt động. Để kiểm tra đường RAG/LLM đầy đủ, tải cả hai mô hình và dựng chỉ mục như hướng dẫn ở trên. Nếu máy có Chrome, chạy `python scripts/verify_ui.py --channel chrome` từ SOURCE. Nếu dùng Chromium của Playwright, cài bằng `python -m playwright install chromium`.
+### Kết quả kiểm tra ngày 17/12/2026
 
-### Kết quả lịch sử trước bản sửa tháng 12/2026
+Bản làm việc cục bộ dựa trên commit `a50fe3b` có các chỉnh sửa về đếm, xếp hạng và kiểm tra minh chứng. Lần chạy dùng máy chủ HTTP thật, Qwen, E5 và chỉ mục `full_faiss`.
 
-| Bộ kiểm thử | Kết quả |
-|---|---|
-| Unit test | 418 đạt trong môi trường cũ. 5 test cập nhật dữ liệu cần gói `vietnam-provinces` (Python ≥ 3.12, extra `data`) |
-| Truy vấn KG mẫu | 17/17 |
-| Router | 25/26 (0,96) |
-| Ca HTTP hệ thống | 65/65 |
-| Giao diện | 28/28 |
-| 47 câu hỏi ngoài tập huấn luyện | 31 trả lời đủ, 6 một phần, 10 từ chối do thiếu dữ liệu hoặc ngoài phạm vi |
+| Nhóm | Đạt | Phạm vi |
+|---|---:|---|
+| pytest | 577/577 | Kiểm thử tự động và hồi quy |
+| KG | 17/17 | Truy vấn mẫu và các điều kiện bắt buộc |
+| Định tuyến | 26/26 | Đúng cả miền và tuyến sau áp dụng quy tắc |
+| API | 65/65 | [Kịch bản HTTP](SOURCE/evaluation/system_queries.json), gồm cả đầu vào sai |
+| Chrome | 28/28 | Hội thoại, bản đồ, hiển thị và xử lý lỗi |
 
-Báo cáo chi tiết nằm trong `artifacts/system_tests/`. Các tập đánh giá do nhóm tự xây, nên chưa đại diện cho toàn bộ người dùng thực tế.
+Trong 65 ca API, có 29 câu được trả lời đầy đủ, 1 câu được trả lời một phần, 5 câu cần làm rõ, 27 câu bị từ chối và 3 yêu cầu nhận HTTP 422 như dự kiến. Tỷ lệ đạt trên bộ ca phát triển không đo độ chính xác trên mọi câu hỏi thực tế. Các báo cáo có sẵn trong kho có thể thuộc lần chạy cũ. Dùng các lệnh trên để ghi kết quả mới vào thư mục `local`.
 
 ## Dữ liệu
+
+![Quy trình xây dựng đồ thị và chỉ mục](BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png)
+
+[Thống kê đồ thị](artifacts/kg/build_report.json) ghi nhận 17.973 nút và 28.460 quan hệ. [Cấu hình FAISS](artifacts/faiss/index_config.json) ghi nhận 33.177 vector 768 chiều, gồm 31.496 đoạn hành chính và 1.681 đoạn du lịch. Một tài liệu có thể tạo nhiều đoạn. Số vector vì thế khác số tài liệu.
 
 - **Hành chính:** gói [vietnam-provinces 2026.9.0](https://pypi.org/project/vietnam-provinces/2026.9.0/), đối chiếu với [danh mục Cục Thống kê](https://danhmuchanhchinh.nso.gov.vn/) (34 tỉnh/thành, 3.321 đơn vị cấp xã) và bảng chuyển đổi đơn vị hành chính năm 2025.
 - **Du lịch:** 453 hồ sơ điểm đến, chủ yếu từ [Cơ sở dữ liệu ngành Du lịch](https://csdl.vietnamtourism.gov.vn/).
@@ -163,4 +174,4 @@ Báo cáo chi tiết nằm trong `artifacts/system_tests/`. Các tập đánh gi
 
 - [Hướng dẫn kỹ thuật chi tiết](SOURCE/README.md)
 - [Đánh giá](SOURCE/docs/EVALUATION.md) · [Thiết kế RAG](SOURCE/docs/RAG_DESIGN.md) · [Dữ liệu hành chính](SOURCE/docs/ADMINISTRATIVE_DATA.md) · [Dữ liệu du lịch](SOURCE/docs/TOURISM_DATA.md) · [Triển khai](SOURCE/docs/DEPLOYMENT.md)
-- [Báo cáo đồ án](BAO_CAO/THESIS_2026/README.md)
+- [Hồ sơ nghiên cứu và các phiên bản trước](BAO_CAO/THESIS_2026/README.md)

@@ -37,6 +37,10 @@ def _filter_province_counts(rows: list[dict[str, str]], params: dict[str, Any]) 
     return rows
 
 
+def threshold_label(params):
+    return " và ".join(f"{item['threshold']} {item['label']}" for item in [params, *params.get("conditions", [])])
+
+
 class SparqlService:
     def __init__(self, graph_path: str | Path, query_dir: str | Path):
         self.graph_path = Path(graph_path)
@@ -71,10 +75,15 @@ class SparqlService:
         if query_name == "18_unmerged_provinces" and params.get("count_only"):
             prefix, body = template.split("\n", 1)
             template = prefix + '\nSELECT (COUNT(DISTINCT ?unit) AS ?count) ("tỉnh/thành phố không sáp nhập" AS ?type) WHERE { { ' + body + ' } }'
+        if query_name == "20_merged_provinces" and "source_count" in params:
+            size = int(params["source_count"])
+            template = template.replace("COUNT(DISTINCT ?source) > 1", f"COUNT(DISTINCT ?source) > 1 && COUNT(DISTINCT ?source) = {size}")
         if query_name == "20_merged_provinces" and params.get("count_only"):
             # "Bao nhiêu tỉnh bị sáp nhập" counts the old provinces; "bao nhiêu tỉnh mới hình thành" counts their successors.
             new = params.get("side") == "new"
             label = ("tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh" if new else "tỉnh/thành phố cũ đã sáp nhập với tỉnh khác") + " trong đợt sắp xếp năm 2025"
+            if "source_count" in params:
+                label = label.replace("nhiều tỉnh", f"{int(params['source_count'])} tỉnh")
             prefix, body = template.split("\n", 1)
             template = prefix + f'\nSELECT (COUNT(DISTINCT ?{"newUnit" if new else "oldUnit"}) AS ?count) ("{label}" AS ?type) WHERE {{ {{ ' + body + ' } }'
         if "kind" in params and any(k not in {"", "xã ", "phường ", "đặc khu "} for k in params["kind"].split("|")):
@@ -95,6 +104,11 @@ class SparqlService:
         # matching alone can accept the wrong place or miss unaccented input.
         province = (params or {}).get("province") if query_name == "09_unit_at_time" else None
         query_params = {**params, "province": ""} if province else params
+        params = params or {}
+        if query_name == "19_ward_count_by_province" and params.get("separate"):
+            base = {k: v for k, v in params.items() if k != "separate"}
+            return [row for kind in params["separate"]
+                    for row in self.execute(query_name, {**base, "kind": kind + " ", "label": kind})]
         query = self.render_query(query_name, query_params)
         if query_name in {"08_entity_facts", "04_merger_history", "02_wards_in_province", "10_tourism_in_province", "13_ward_count_in_province", "14_merged_from"}:
             key, variable = {"08_entity_facts": ("keyword", "entity"), "04_merger_history": ("old_name", "oldUnit"),
@@ -114,7 +128,24 @@ class SparqlService:
         if query_name == "17_ward_count_extreme" and rows:
             rows = [row for row in rows if row["count"] == rows[0]["count"]]
         if query_name == "19_ward_count_by_province":
-            rows = _filter_province_counts(rows, params or {})
+            populated = bool(rows)
+            rows = _filter_province_counts(rows, params)
+            for condition in params.get("conditions", []):
+                matches = {r["provinceName"]: r for r in self.execute(query_name, {**condition, "filter_only": True})}
+                rows = [r for r in rows if r["provinceName"] in matches]
+                for row in rows:
+                    row["type"] += f" (có {matches[row['provinceName']]['count']} {condition['label']})"
+            if populated and not rows and params.get("threshold") and not params.get("filter_only"):
+                return [{"count": "0", "type": f"tỉnh/thành có {threshold_label(params)} theo danh mục hiện hành"}]
+        if query_name == "20_merged_provinces":
+            if params.get("both"):
+                rows.extend(self.execute("18_unmerged_provinces", {"count_only": True}))
+            elif not params.get("count_only"):
+                partners = {}
+                for row in rows:
+                    partners.setdefault(row["newUnit"], set()).add(row["oldName"])
+                for row in rows:
+                    row["mergedWith"] = ", ".join(sorted(partners[row["newUnit"]] - {row["oldName"]}))
         if province:
             rows = [row for row in rows if province_matches(province, row.get("provinceName") or
                     (row.get("name", "") if row.get("type", "").rsplit("#", 1)[-1] in {"Province", "HistoricalProvince"} else ""))]

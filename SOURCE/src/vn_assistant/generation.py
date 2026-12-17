@@ -11,6 +11,7 @@ from .cross_check import CrossChecker, render_administrative_lookup
 from .administrative_codes import recognize_administrative_code, validate_code_facts, clarification_for_code, province_matches
 from .evidence import LIST_QUERIES as _LIST_QUERIES, build_evidence, list_size
 from .prompts import build_messages
+from .sparql_service import threshold_label
 
 
 _IDENTITY_FIELDS = ("entity", "unit", "ward", "heritage", "oldUnit", "newUnit", "province", "type")
@@ -34,9 +35,13 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         head = (f"{district} không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của {district} nay thuộc "
                 f"{len(new_names)} đơn vị: {', '.join(sorted(new_names))}. Chi tiết chuyển đổi")
         return head + (f" ({shown} trong {total} bản ghi)" if shown < total else "") + ":\n"
+    if query == "20_merged_provinces" and kg_plan["params"].get("count_only"):
+        return ""
     if query == "20_merged_provinces" and total > 1:
         olds, news = {row.get("oldName") for row in rows}, {row.get("newName") for row in rows}
         head = f"Có {len(olds)} tỉnh/thành phố cũ đã sáp nhập thành {len(news)} tỉnh/thành phố mới trong đợt sắp xếp năm 2025"
+        if total > len(olds):
+            head += f". Có {total} liên kết vì một tỉnh cũ có thể chuyển một phần địa bàn sang nhiều nơi"
         return head + (f"; dưới đây là {shown} trong {total} chuyển đổi" if shown < total else "") + ":\n"
     if total <= 1:
         return ""
@@ -73,6 +78,9 @@ def _count_intro(kg_plan: dict, rows: list, legacy: dict | None = None) -> str:
     label = params.get("label", "đơn vị hành chính cấp xã")
     unknown = _unknown_provinces(kg_plan, rows, legacy)
     head = f"Không tìm thấy {', '.join(unknown)} trong danh mục tỉnh/thành hiện hành.\n" if unknown else ""
+    if params.get("total") and not unknown and not legacy and not params.get("separate"):
+        counts = {row["provinceName"]: int(row["count"]) for row in rows}
+        return f"Tổng cộng có {sum(counts.values())} {label}.\n"
     if params.get("compare"):
         if len(rows) != 2:
             return head + "Chưa đủ số liệu của cả hai địa phương nên mình không tính chênh lệch.\n"
@@ -83,13 +91,17 @@ def _count_intro(kg_plan: dict, rows: list, legacy: dict | None = None) -> str:
         more = "nhiều" if diff > 0 else "ít"
         note = "" if more == params["compare"] else f" (không phải {params['compare']} hơn như câu hỏi giả định)"
         return head + f"{first['provinceName']} {more} hơn {second['provinceName']} {abs(diff)} {label}{note}:\n"
-    if params.get("exclude"):
+    if params.get("exclude") and params.get("top", 1) > 1:
+        head += f"Không tính {', '.join(params['exclude'])}, "
+    elif params.get("exclude"):
         return head + f"Không tính {', '.join(params['exclude'])}, địa phương có {params.get('extreme', '')} {label} nhất là:\n"
     if params.get("top"):
         ties = f"; có {len(rows)} kết quả vì đồng hạng ở vị trí thứ {params['top']}" if len(rows) > int(params["top"]) else ""
         return head + f"{params['top']} tỉnh/thành có {params.get('extreme', '')} {label} nhất{ties}:\n"
     if params.get("threshold"):
-        return head + f"Có {len(rows)} tỉnh/thành có {params['threshold']} {label} theo danh mục hiện hành:\n"
+        if len(rows) == 1 and "provinceName" not in rows[0] and rows[0]["count"] == "0":
+            return ""
+        return head + f"Có {len(rows)} tỉnh/thành có {threshold_label(params)} theo danh mục hiện hành:\n"
     return head
 
 
@@ -232,6 +244,10 @@ def _uncovered_clauses(question: str, kg_plan: dict, supported_fields: set, supp
 
     def covered(aspect) -> bool:
         if aspect[0] == "count":
+            if params.get("both") and aspect[1] == "tỉnh":
+                return len(supported) >= 2
+            if params.get("separate"):
+                return any(aspect[1] + " thuộc " in claim["text"] for claim in supported)
             if query not in _COUNT_QUERIES or "count" not in supported_fields:
                 return False
             if _COUNT_QUERIES[query] or aspect[1] == "tỉnh":
@@ -369,14 +385,6 @@ class AnswerService:
                 result = abstain("ambiguous_code_records")
                 result.update(status="needs_clarification", answer="Mã này khớp nhiều bản ghi hành chính. Bạn hãy thêm ngày cụ thể và tỉnh/thành phố cần tra để xác định đúng đơn vị.")
                 return result
-        ranking = planned_kg.get("query") == "19_ward_count_by_province"
-        if ranking and not processed.get("kg_results") and planned_kg.get("params", {}).get("threshold") \
-                and not any(str(w).startswith("KG") for w in warnings):
-            # The KG counted every province, so an empty filter result is itself the answer.
-            params = planned_kg["params"]
-            result = abstain("empty_filtered_count", check_status="checked_empty")
-            result.update(status="answered", answer=f"Không có tỉnh/thành nào có {params['threshold']} {params.get('label', '')} theo danh mục hiện hành.")
-            return result
         if planned_kg and _count_required(question, planned_kg):
             if not any(isinstance(row, dict) and str(row.get("count", "")).isdigit() for row in processed.get("kg_results", [])):
                 return abstain("missing_verified_count")
