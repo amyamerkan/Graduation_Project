@@ -1,8 +1,11 @@
+from pathlib import Path
+
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 
 from vn_assistant.question_processing import QuestionProcessor
 from vn_assistant.router import QuestionRouter, extract_query_plan
+from vn_assistant.sparql_service import SparqlService
 
 
 class RecordingKG:
@@ -333,6 +336,8 @@ def test_the_country_name_is_not_looked_up_as_an_entity(tmp_path):
     ("Trước khi được sáp nhập có bao nhiêu tỉnh?", "12_legacy_province_count", {}),
     ("Trước năm 2025 có bao nhiêu tỉnh?", "12_legacy_province_count", {}),
     ("Hà Tĩnh có bị sáp nhập không?", "04_merger_history", {"old_name": "Hà Tĩnh"}),
+    ("Hà Nội hiện có bao nhiêu phường?", "13_ward_count_in_province", {"province": "Hà Nội", "kind": "phường ", "label": "phường"}),
+    ("Trên địa bàn tỉnh Nghệ An có bao nhiêu xã?", "13_ward_count_in_province", {"province": "Nghệ An", "kind": "xã ", "label": "xã"}),
     ("Tỉnh không bị sáp nhập có bao nhiêu?", "18_unmerged_provinces", {"count_only": True}),
     ("Có bao nhiêu thành phố trực thuộc trung ương?", "11_province_count", {"city_only": True}),
     ("Cả nước có bao nhiêu tỉnh, không tính thành phố trực thuộc trung ương?", "11_province_count", {"province_only": True}),
@@ -354,8 +359,48 @@ def test_other_list_phrasings_use_the_list_queries(tmp_path, question, query, pa
     assert extract_query_plan(question, router.classify(question))["kg"] == {"query": query, "params": params}
 
 
-@pytest.mark.parametrize("question", ["Có bao nhiêu tỉnh ven biển?", "Danh sách các tỉnh miền Bắc", "Có bao nhiêu tỉnh giáp Lào?"])
+@pytest.mark.parametrize("question", ["Có bao nhiêu tỉnh ven biển?", "Danh sách các tỉnh miền Bắc", "Có bao nhiêu tỉnh giáp Lào?",
+                                      "Hà Nội có bao nhiêu phường ven sông?", "Huế có bao nhiêu xã miền núi?",
+                                      "Tỉnh nào ven biển có nhiều xã nhất?"])
 def test_nationwide_counts_refuse_a_condition_they_cannot_read(tmp_path, question):
     router = QuestionRouter(tmp_path / "missing")
     plan = extract_query_plan(question, router.classify(question))
     assert plan["kg"] is None and any("điều kiện chưa hỗ trợ" in item for item in plan["constraints"]["unsupported"])
+
+
+def test_bracketed_province_hint_is_not_part_of_the_unit_name(tmp_path):
+    question = "Mã của Xã Sảng Mộc (Tỉnh Thái Nguyên) là gì?"
+    assert extract_query_plan(question, QuestionRouter(tmp_path / "missing").classify(question))["kg"]["params"]["keyword"] == "Xã Sảng Mộc"
+
+
+class _RecordingSparql(SparqlService):
+    def execute(self, query_name, params=None):
+        self.calls = getattr(self, "calls", []) + [(query_name, params)]
+        return super().execute(query_name, params)
+
+
+_CATALOGUE = """@prefix vn: <https://w3id.org/vn-assistant/ontology#> .
+<urn:qn25> a vn:Province ; vn:name "Tỉnh Quảng Ninh" .
+<urn:qn> a vn:Province ; vn:isCurrentSnapshot true ; vn:name "Thành phố Quảng Ninh" .
+<urn:hl> a vn:Ward ; vn:isCurrentSnapshot true ; vn:name "Phường Hạ Long" ; vn:locatedIn <urn:qn> .
+<urn:hp> a vn:Province ; vn:isCurrentSnapshot true ; vn:name "Thành phố Hải Phòng" .
+<urn:hd> a vn:HistoricalProvince ; vn:name "Tỉnh Hải Dương" ; vn:reorganizedInto <urn:hp> .
+<urn:v> a vn:HistoricalAdministrativeUnit ; vn:name "Phường V" ; vn:reorganizedInto <urn:vt> .
+<urn:vt> a vn:Ward ; vn:name "Phường Vị Tân" .
+<urn:vn> a vn:HistoricalAdministrativeUnit ; vn:name "Phường Vĩnh Niệm" ; vn:reorganizedInto <urn:ab> .
+<urn:ab> a vn:Ward ; vn:name "Phường An Biên" .
+"""
+
+
+def test_catalogue_lookups_read_the_unit_that_was_asked_about(tmp_path):
+    graph = tmp_path / "catalogue.ttl"
+    graph.write_text(_CATALOGUE, encoding="utf-8")
+    kg = _RecordingSparql(graph, Path(__file__).resolve().parents[1] / "queries")
+    # The 2025 snapshot still holds "Tỉnh Quảng Ninh", which has no current wards and must not add a second, zero row.
+    assert [row["count"] for row in kg.execute("13_ward_count_in_province", {"province": "Quảng Ninh", "kind": "phường ", "label": "phường"})] == ["1"]
+    # "Phường V" is a substring of "Phường Vĩnh Niệm"; the unit named exactly so is the one asked about.
+    assert [row["newName"] for row in kg.execute("04_merger_history", {"old_name": "Phường V"})] == ["Phường Vị Tân"]
+    # "Thành phố Hải Dương" was the district-level city, not Tỉnh Hải Dương.
+    QuestionProcessor(QuestionRouter(tmp_path / "missing"), kg).process("Thành phố Hải Dương thuộc tỉnh nào?")
+    assert ("15_district_conversion", {"district": "Thành phố Hải Dương"}) in kg.calls
+    assert ("04_merger_history", {"old_name": "Tỉnh Hải Dương"}) not in kg.calls

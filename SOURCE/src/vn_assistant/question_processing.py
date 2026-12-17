@@ -67,12 +67,17 @@ class QuestionProcessor:
         ward_word = re.search(r"\b(?:xã|phường|thị trấn|đặc khu|quận|huyện|thị xã)\b", classification.question, re.I)
         if index and kg_plan.get("query") in {"08_entity_facts", "04_merger_history"} and classification.domain == "administration" \
                 and not (ward_word and kg_plan["query"] == "04_merger_history"):
-            core = fold_query(_PREFIX.sub("", kg_plan["params"].get("keyword") or kg_plan["params"].get("old_name", "")))
+            asked = kg_plan["params"].get("keyword") or kg_plan["params"].get("old_name", "")
+            core = fold_query(_PREFIX.sub("", asked))
             old = index.legacy_provinces.get(core)
             # "Đắk Lắk giờ thuộc tỉnh nào?" names a pre-2025 province whose successor kept the name; the conversion record still answers it.
             if not old and _ASKS_SUCCESSOR.search(classification.question):
                 old = getattr(index, "historical_provinces", {}).get(core)
-            if old:
+            if old and old.startswith("Tỉnh") and re.match(r"(?:thành phố|tp\.?)\s", asked, re.I):
+                # "Thành phố Hải Dương" is the district-level city abolished in 2025, not Tỉnh Hải Dương; where its wards went answers it.
+                plan["kg_fallback"] = kg_plan
+                plan["kg"] = {"query": "15_district_conversion", "params": {"district": "Thành phố " + _PREFIX.sub("", asked).strip()}}
+            elif old:
                 # "Bình Dương giờ thuộc tỉnh nào?" names a province that no longer exists; its conversion record is the answer.
                 plan["kg"] = {"query": "04_merger_history", "params": {"old_name": old}}
                 plan.pop("kg_fallback", None)

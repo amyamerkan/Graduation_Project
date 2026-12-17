@@ -1,0 +1,5063 @@
+{
+ "truth": {
+  "current": 34,
+  "thanh_pho": 9,
+  "tinh": 25,
+  "historical": 63,
+  "unmerged": [
+   "Thành phố Huế",
+   "Thành phố Hà Nội",
+   "Tỉnh Cao Bằng",
+   "Tỉnh Hà Tĩnh",
+   "Tỉnh Lai Châu",
+   "Tỉnh Lạng Sơn",
+   "Tỉnh Nghệ An",
+   "Tỉnh Quảng Ninh",
+   "Tỉnh Sơn La",
+   "Tỉnh Thanh Hóa",
+   "Tỉnh Điện Biên"
+  ],
+  "merged_old": 52,
+  "new_from_merger": 23,
+  "national": {
+   "phường": 709,
+   "xã": 2599,
+   "đặc khu": 13
+  },
+  "all_wards": 3321,
+  "kinds_other": 0
+ },
+ "results": [
+  {
+   "group": "unmerged_count",
+   "q": "bao nhiêu tỉnh thành chưa được sáp nhập?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh không bị sáp nhập?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có mấy tỉnh không sáp nhập?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Số tỉnh giữ nguyên sau sắp xếp là bao nhiêu?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Bao nhiêu tỉnh không phải sáp nhập năm 2025?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh thành không thay đổi sau sáp nhập?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "bao nhieu tinh chua duoc sap nhap?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Cả nước có bao nhiêu tỉnh chưa sáp nhập?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh thành phố không sáp nhập với tỉnh khác?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh vẫn giữ nguyên địa giới?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Bao nhiêu tỉnh không bị gộp?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh không hợp nhất?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Những tỉnh nào chưa sáp nhập?",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Kể tên các tỉnh không bị sáp nhập",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Tỉnh nào không phải sáp nhập?",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Liệt kê các tỉnh giữ nguyên sau sắp xếp",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Các tỉnh thành chưa được sáp nhập là những tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "Tỉnh nào không bị gộp?",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "unmerged_list",
+   "q": "nhung tinh nao khong bi sap nhap",
+   "ok": true,
+   "want": "Thành phố Huế | Thành phố Hà Nội | Tỉnh Cao Bằng | Tỉnh Hà Tĩnh | Tỉnh Lai Châu | Tỉnh Lạng Sơn | Tỉnh Nghệ An | Tỉnh Quảng Ninh | Tỉnh Sơn La | Tỉnh Thanh Hóa | Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025:\n• Thành phố Huế có mã 46. [1]\n• Thành phố Hà Nội có mã 01. [2]\n• Tỉnh Cao Bằng có mã 04. [3]\n• Tỉnh Hà Tĩnh có mã 42. [4]\n• Tỉnh Lai Châu có mã 12. [5]\n• Tỉnh Lạng Sơn có mã 20. [6]\n• Tỉnh Nghệ An có mã 40. [7]\n• Tỉnh Quảng Ninh có mã 22. [8]\n• Tỉnh Sơn La có mã 14. [9]\n• Tỉnh Thanh Hóa có mã 38. [10]\n• Tỉnh "
+  },
+  {
+   "group": "current_count",
+   "q": "Cả nước có bao nhiêu tỉnh?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "Việt Nam hiện có bao nhiêu tỉnh thành?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "Hiện nay có mấy tỉnh thành phố?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "Có bao nhiêu đơn vị hành chính cấp tỉnh?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "Sau sáp nhập còn bao nhiêu tỉnh?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "Sau sắp xếp năm 2025 có bao nhiêu tỉnh thành?",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "current_count",
+   "q": "viet nam co bao nhieu tinh",
+   "ok": true,
+   "want": "34",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 34 tỉnh/thành phố trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "historical_count",
+   "q": "Trước sáp nhập có bao nhiêu tỉnh?",
+   "ok": true,
+   "want": "63",
+   "status": "answered",
+   "query": "12_legacy_province_count",
+   "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "historical_count",
+   "q": "Trước đây Việt Nam có bao nhiêu tỉnh thành?",
+   "ok": true,
+   "want": "63",
+   "status": "answered",
+   "query": "12_legacy_province_count",
+   "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "historical_count",
+   "q": "Trước khi sắp xếp có mấy tỉnh?",
+   "ok": true,
+   "want": "63",
+   "status": "answered",
+   "query": "12_legacy_province_count",
+   "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Có bao nhiêu tỉnh bị sáp nhập?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Bao nhiêu tỉnh cũ đã sáp nhập?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Có bao nhiêu tỉnh đã được sáp nhập?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "new_from_merger_count",
+   "q": "Có bao nhiêu tỉnh mới được hình thành từ sáp nhập?",
+   "ok": true,
+   "want": "23",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "new_from_merger_count",
+   "q": "Bao nhiêu tỉnh mới được hợp nhất từ nhiều tỉnh?",
+   "ok": true,
+   "want": "23",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "thanh_pho_count",
+   "q": "Có bao nhiêu thành phố trực thuộc trung ương?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "thanh_pho_count",
+   "q": "Cả nước có bao nhiêu thành phố?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "tinh_only_count",
+   "q": "Có bao nhiêu tỉnh không tính thành phố?",
+   "ok": true,
+   "want": "25",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "tinh_only_count",
+   "q": "Cả nước có bao nhiêu tỉnh, không tính thành phố trực thuộc trung ương?",
+   "ok": true,
+   "want": "25",
+   "status": "answered",
+   "query": "11_province_count",
+   "answer": "Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Cả nước có bao nhiêu phường?",
+   "ok": true,
+   "want": "709",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 709 phường trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Việt Nam có bao nhiêu phường?",
+   "ok": true,
+   "want": "709",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 709 phường trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Có bao nhiêu phường trên cả nước?",
+   "ok": true,
+   "want": "709",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 709 phường trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Tổng số phường hiện nay là bao nhiêu?",
+   "ok": true,
+   "want": "709",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 709 phường trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Cả nước có bao nhiêu xã?",
+   "ok": true,
+   "want": "2599",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 2599 xã trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Việt Nam có bao nhiêu xã?",
+   "ok": true,
+   "want": "2599",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 2599 xã trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Có bao nhiêu xã trên cả nước?",
+   "ok": true,
+   "want": "2599",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 2599 xã trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Tổng số xã hiện nay là bao nhiêu?",
+   "ok": true,
+   "want": "2599",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 2599 xã trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Cả nước có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "13",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 13 đặc khu trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Việt Nam có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "13",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 13 đặc khu trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Có bao nhiêu đặc khu trên cả nước?",
+   "ok": true,
+   "want": "13",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 13 đặc khu trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_kind",
+   "q": "Tổng số đặc khu hiện nay là bao nhiêu?",
+   "ok": true,
+   "want": "13",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 13 đặc khu trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_all",
+   "q": "Cả nước có bao nhiêu đơn vị hành chính cấp xã?",
+   "ok": true,
+   "want": "3321",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 3321 đơn vị hành chính cấp xã trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "national_all",
+   "q": "Có bao nhiêu xã phường đặc khu trên cả nước?",
+   "ok": true,
+   "want": "3321",
+   "status": "answered",
+   "query": "16_ward_count_national",
+   "answer": "Có 3321 xã và phường và đặc khu trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có nhiều phường nhất?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "Có 113 phường thuộc Thành phố Hồ Chí Minh, nhiều nhất cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có ít phường nhất?",
+   "ok": true,
+   "want": "Tỉnh Lai Châu",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "Có 2 phường thuộc Tỉnh Lai Châu, ít nhất cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có nhiều xã nhất?",
+   "ok": true,
+   "want": "Tỉnh Thanh Hóa",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "Có 147 xã thuộc Tỉnh Thanh Hóa, nhiều nhất cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có ít xã nhất?",
+   "ok": true,
+   "want": "Thành phố Huế",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "Có 19 xã thuộc Thành phố Huế, ít nhất cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có nhiều đặc khu nhất?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "Có 3 đặc khu thuộc Tỉnh An Giang, nhiều nhất cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "extreme",
+   "q": "Tỉnh nào có ít đặc khu nhất?",
+   "ok": true,
+   "want": "Tỉnh Thanh Hóa | Tỉnh Gia Lai | Tỉnh Sơn La | Tỉnh Đồng Tháp | Tỉnh Hà Tĩnh | Thành phố Cần Thơ | Tỉnh Hưng Yên | Tỉnh Phú Thọ | Tỉnh Nghệ An | Thành phố Hà Nội | Tỉnh Ninh Bình | Tỉnh Lào Cai | Tỉnh Cà Mau | Tỉnh Thái Nguyên | Tỉnh Lai Châu | Tỉnh Vĩnh Long | Tỉnh Lạng Sơn | Thành phố Đồng Nai | Tỉnh Cao Bằng | Thành phố Bắc Ninh | Tỉnh Tây Ninh | Tỉnh Đắk Lắk | Tỉnh Tuyên Quang | Tỉnh Điện Biên | Thành phố Huế",
+   "status": "answered",
+   "query": "17_ward_count_extreme",
+   "answer": "• Có 0 đặc khu thuộc Thành phố Bắc Ninh, ít nhất cả nước theo danh mục hiện hành. [1]\n• Có 0 đặc khu thuộc Thành phố Cần Thơ, ít nhất cả nước theo danh mục hiện hành. [2]\n• Có 0 đặc khu thuộc Thành phố Huế, ít nhất cả nước theo danh mục hiện hành. [3]\n• Có 0 đặc khu thuộc Thành phố Hà Nội, ít nhất cả nước theo danh mục hiện hành. [4]\n• Có 0 đặc khu thuộc Thành phố Đồng Nai, ít nhất cả nước theo da"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Bắc Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "45",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 45 phường thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Bắc Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "45",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 45 phường thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Bắc Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "54",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 54 xã thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Bắc Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "54",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 54 xã thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Bắc Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Bắc Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Bắc Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Bắc Ninh là gì?",
+   "ok": true,
+   "want": "24",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Bắc Ninh có mã 24. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Cần Thơ có bao nhiêu phường?",
+   "ok": true,
+   "want": "31",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 31 phường thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cần Thơ có bao nhiêu phường?",
+   "ok": true,
+   "want": "31",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 31 phường thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Cần Thơ có bao nhiêu xã?",
+   "ok": true,
+   "want": "72",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 72 xã thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cần Thơ có bao nhiêu xã?",
+   "ok": true,
+   "want": "72",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 72 xã thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Cần Thơ có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cần Thơ có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Cần Thơ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Cần Thơ là gì?",
+   "ok": true,
+   "want": "92",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Cần Thơ có mã 92. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Cần Thơ được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ | Tỉnh Hậu Giang | Tỉnh Sóc Trăng",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Thành phố Cần Thơ được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Thành phố Cần Thơ. [1]\n• Tỉnh Hậu Giang. [2]\n• Tỉnh Sóc Trăng. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Huế có bao nhiêu phường?",
+   "ok": true,
+   "want": "21",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 21 phường thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Huế có bao nhiêu phường?",
+   "ok": true,
+   "want": "21",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 21 phường thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Huế có bao nhiêu xã?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 xã thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Huế có bao nhiêu xã?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 xã thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Huế có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Huế có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Huế là gì?",
+   "ok": true,
+   "want": "46",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Huế có mã 46. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hà Nội có bao nhiêu phường?",
+   "ok": true,
+   "want": "51",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 51 phường thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Nội có bao nhiêu phường?",
+   "ok": true,
+   "want": "51",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 51 phường thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hà Nội có bao nhiêu xã?",
+   "ok": true,
+   "want": "75",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 75 xã thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Nội có bao nhiêu xã?",
+   "ok": true,
+   "want": "75",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 75 xã thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hà Nội có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Nội có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Hà Nội là gì?",
+   "ok": true,
+   "want": "01",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Hà Nội có mã 01. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hải Phòng có bao nhiêu phường?",
+   "ok": true,
+   "want": "45",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 45 phường thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hải Phòng có bao nhiêu phường?",
+   "ok": true,
+   "want": "45",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 45 phường thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hải Phòng có bao nhiêu xã?",
+   "ok": true,
+   "want": "67",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 67 xã thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hải Phòng có bao nhiêu xã?",
+   "ok": true,
+   "want": "67",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 67 xã thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hải Phòng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 đặc khu thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hải Phòng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 đặc khu thuộc Thành phố Hải Phòng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Hải Phòng là gì?",
+   "ok": true,
+   "want": "31",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Hải Phòng có mã 31. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Hải Phòng được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng | Tỉnh Hải Dương",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Thành phố Hải Phòng được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Thành phố Hải Phòng. [1]\n• Tỉnh Hải Dương. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hồ Chí Minh có bao nhiêu phường?",
+   "ok": true,
+   "want": "113",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 113 phường thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hồ Chí Minh có bao nhiêu phường?",
+   "ok": true,
+   "want": "113",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 113 phường thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hồ Chí Minh có bao nhiêu xã?",
+   "ok": true,
+   "want": "54",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 54 xã thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hồ Chí Minh có bao nhiêu xã?",
+   "ok": true,
+   "want": "54",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 54 xã thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Hồ Chí Minh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hồ Chí Minh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Hồ Chí Minh là gì?",
+   "ok": true,
+   "want": "79",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Hồ Chí Minh có mã 79. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Hồ Chí Minh được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh | Tỉnh Bà Rịa - Vũng Tàu | Tỉnh Bình Dương",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Thành phố Hồ Chí Minh được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Thành phố Hồ Chí Minh. [1]\n• Tỉnh Bà Rịa - Vũng Tàu. [2]\n• Tỉnh Bình Dương. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Quảng Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "30",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 30 phường thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "30",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 30 phường thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Quảng Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "22",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 22 xã thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "22",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 22 xã thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Quảng Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 đặc khu thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 đặc khu thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Quảng Ninh là gì?",
+   "ok": true,
+   "want": "22",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Quảng Ninh có mã 22. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đà Nẵng có bao nhiêu phường?",
+   "ok": true,
+   "want": "23",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 23 phường thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đà Nẵng có bao nhiêu phường?",
+   "ok": true,
+   "want": "23",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 23 phường thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đà Nẵng có bao nhiêu xã?",
+   "ok": true,
+   "want": "70",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 70 xã thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đà Nẵng có bao nhiêu xã?",
+   "ok": true,
+   "want": "70",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 70 xã thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đà Nẵng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đà Nẵng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Đà Nẵng là gì?",
+   "ok": true,
+   "want": "48",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Đà Nẵng có mã 48. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Đà Nẵng được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng | Tỉnh Quảng Nam",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Thành phố Đà Nẵng được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Thành phố Đà Nẵng. [1]\n• Tỉnh Quảng Nam. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đồng Nai có bao nhiêu phường?",
+   "ok": true,
+   "want": "33",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 33 phường thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Nai có bao nhiêu phường?",
+   "ok": true,
+   "want": "33",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 33 phường thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đồng Nai có bao nhiêu xã?",
+   "ok": true,
+   "want": "62",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 62 xã thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Nai có bao nhiêu xã?",
+   "ok": true,
+   "want": "62",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 62 xã thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Thành phố Đồng Nai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Nai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Thành phố Đồng Nai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Đồng Nai là gì?",
+   "ok": true,
+   "want": "75",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Thành phố Đồng Nai có mã 75. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh An Giang có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "An Giang có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh An Giang có bao nhiêu xã?",
+   "ok": true,
+   "want": "85",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 85 xã thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "An Giang có bao nhiêu xã?",
+   "ok": true,
+   "want": "85",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 85 xã thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh An Giang có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 đặc khu thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "An Giang có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 đặc khu thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của An Giang là gì?",
+   "ok": true,
+   "want": "91",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh An Giang có mã 91. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "An Giang được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang | Tỉnh Kiên Giang",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh An Giang được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh An Giang. [1]\n• Tỉnh Kiên Giang. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cao Bằng có bao nhiêu phường?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 phường thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cao Bằng có bao nhiêu phường?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 phường thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cao Bằng có bao nhiêu xã?",
+   "ok": true,
+   "want": "53",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 53 xã thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cao Bằng có bao nhiêu xã?",
+   "ok": true,
+   "want": "53",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 53 xã thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cao Bằng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cao Bằng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Cao Bằng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Cao Bằng là gì?",
+   "ok": true,
+   "want": "04",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Cao Bằng có mã 04. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cà Mau có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cà Mau có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cà Mau có bao nhiêu xã?",
+   "ok": true,
+   "want": "55",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 55 xã thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cà Mau có bao nhiêu xã?",
+   "ok": true,
+   "want": "55",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 55 xã thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Cà Mau có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Cà Mau có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Cà Mau theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Cà Mau là gì?",
+   "ok": true,
+   "want": "96",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Cà Mau có mã 96. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Cà Mau được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bạc Liêu | Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Cà Mau được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bạc Liêu. [1]\n• Tỉnh Cà Mau. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Gia Lai có bao nhiêu phường?",
+   "ok": true,
+   "want": "25",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 25 phường thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Gia Lai có bao nhiêu phường?",
+   "ok": true,
+   "want": "25",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 25 phường thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Gia Lai có bao nhiêu xã?",
+   "ok": true,
+   "want": "110",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 110 xã thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Gia Lai có bao nhiêu xã?",
+   "ok": true,
+   "want": "110",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 110 xã thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Gia Lai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Gia Lai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Gia Lai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Gia Lai là gì?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Gia Lai có mã 52. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Gia Lai được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bình Định | Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Gia Lai được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bình Định. [1]\n• Tỉnh Gia Lai. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hà Tĩnh có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Tĩnh có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hà Tĩnh có bao nhiêu xã?",
+   "ok": true,
+   "want": "60",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 60 xã thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Tĩnh có bao nhiêu xã?",
+   "ok": true,
+   "want": "60",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 60 xã thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hà Tĩnh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hà Tĩnh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Hà Tĩnh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Hà Tĩnh là gì?",
+   "ok": true,
+   "want": "42",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Hà Tĩnh có mã 42. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hưng Yên có bao nhiêu phường?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 11 phường thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hưng Yên có bao nhiêu phường?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 11 phường thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hưng Yên có bao nhiêu xã?",
+   "ok": true,
+   "want": "93",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 93 xã thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hưng Yên có bao nhiêu xã?",
+   "ok": true,
+   "want": "93",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 93 xã thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Hưng Yên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Hưng Yên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Hưng Yên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Hưng Yên là gì?",
+   "ok": true,
+   "want": "33",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Hưng Yên có mã 33. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Hưng Yên được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên | Tỉnh Thái Bình",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Hưng Yên được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hưng Yên. [1]\n• Tỉnh Thái Bình. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Khánh Hòa có bao nhiêu phường?",
+   "ok": true,
+   "want": "16",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 16 phường thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Khánh Hòa có bao nhiêu phường?",
+   "ok": true,
+   "want": "16",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 16 phường thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Khánh Hòa có bao nhiêu xã?",
+   "ok": true,
+   "want": "48",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 48 xã thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Khánh Hòa có bao nhiêu xã?",
+   "ok": true,
+   "want": "48",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 48 xã thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Khánh Hòa có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Khánh Hòa có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Khánh Hòa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Khánh Hòa là gì?",
+   "ok": true,
+   "want": "56",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Khánh Hòa có mã 56. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Khánh Hòa được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa | Tỉnh Ninh Thuận",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Khánh Hòa được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Khánh Hòa. [1]\n• Tỉnh Ninh Thuận. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lai Châu có bao nhiêu phường?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 phường thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lai Châu có bao nhiêu phường?",
+   "ok": true,
+   "want": "2",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 2 phường thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lai Châu có bao nhiêu xã?",
+   "ok": true,
+   "want": "36",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 36 xã thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lai Châu có bao nhiêu xã?",
+   "ok": true,
+   "want": "36",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 36 xã thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lai Châu có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lai Châu có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lai Châu theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Lai Châu là gì?",
+   "ok": true,
+   "want": "12",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Lai Châu có mã 12. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lào Cai có bao nhiêu phường?",
+   "ok": true,
+   "want": "10",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 10 phường thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lào Cai có bao nhiêu phường?",
+   "ok": true,
+   "want": "10",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 10 phường thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lào Cai có bao nhiêu xã?",
+   "ok": true,
+   "want": "89",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 89 xã thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lào Cai có bao nhiêu xã?",
+   "ok": true,
+   "want": "89",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 89 xã thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lào Cai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lào Cai có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lào Cai theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Lào Cai là gì?",
+   "ok": true,
+   "want": "15",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Lào Cai có mã 15. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Lào Cai được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai | Tỉnh Yên Bái",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Lào Cai được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Lào Cai. [1]\n• Tỉnh Yên Bái. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lâm Đồng có bao nhiêu phường?",
+   "ok": true,
+   "want": "20",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 20 phường thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lâm Đồng có bao nhiêu phường?",
+   "ok": true,
+   "want": "20",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 20 phường thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lâm Đồng có bao nhiêu xã?",
+   "ok": true,
+   "want": "103",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 103 xã thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lâm Đồng có bao nhiêu xã?",
+   "ok": true,
+   "want": "103",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 103 xã thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lâm Đồng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lâm Đồng có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Lâm Đồng theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Lâm Đồng là gì?",
+   "ok": true,
+   "want": "68",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Lâm Đồng có mã 68. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Lâm Đồng được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bình Thuận | Tỉnh Lâm Đồng | Tỉnh Đắk Nông",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Lâm Đồng được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bình Thuận. [1]\n• Tỉnh Lâm Đồng. [2]\n• Tỉnh Đắk Nông. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lạng Sơn có bao nhiêu phường?",
+   "ok": true,
+   "want": "4",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 4 phường thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lạng Sơn có bao nhiêu phường?",
+   "ok": true,
+   "want": "4",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 4 phường thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lạng Sơn có bao nhiêu xã?",
+   "ok": true,
+   "want": "61",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 61 xã thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lạng Sơn có bao nhiêu xã?",
+   "ok": true,
+   "want": "61",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 61 xã thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Lạng Sơn có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Lạng Sơn có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Lạng Sơn theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Lạng Sơn là gì?",
+   "ok": true,
+   "want": "20",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Lạng Sơn có mã 20. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Nghệ An có bao nhiêu phường?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 11 phường thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Nghệ An có bao nhiêu phường?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 11 phường thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Nghệ An có bao nhiêu xã?",
+   "ok": true,
+   "want": "119",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 119 xã thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Nghệ An có bao nhiêu xã?",
+   "ok": true,
+   "want": "119",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 119 xã thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Nghệ An có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Nghệ An có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Nghệ An là gì?",
+   "ok": true,
+   "want": "40",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Nghệ An có mã 40. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Ninh Bình có bao nhiêu phường?",
+   "ok": true,
+   "want": "32",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 32 phường thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Ninh Bình có bao nhiêu phường?",
+   "ok": true,
+   "want": "32",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 32 phường thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Ninh Bình có bao nhiêu xã?",
+   "ok": true,
+   "want": "97",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 97 xã thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Ninh Bình có bao nhiêu xã?",
+   "ok": true,
+   "want": "97",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 97 xã thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Ninh Bình có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Ninh Bình có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Ninh Bình theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Ninh Bình là gì?",
+   "ok": true,
+   "want": "37",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Ninh Bình có mã 37. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Ninh Bình được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hà Nam | Tỉnh Nam Định | Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Ninh Bình được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hà Nam. [1]\n• Tỉnh Nam Định. [2]\n• Tỉnh Ninh Bình. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Phú Thọ có bao nhiêu phường?",
+   "ok": true,
+   "want": "15",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 15 phường thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Phú Thọ có bao nhiêu phường?",
+   "ok": true,
+   "want": "15",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 15 phường thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Phú Thọ có bao nhiêu xã?",
+   "ok": true,
+   "want": "133",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 133 xã thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Phú Thọ có bao nhiêu xã?",
+   "ok": true,
+   "want": "133",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 133 xã thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Phú Thọ có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Phú Thọ có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Phú Thọ theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Phú Thọ là gì?",
+   "ok": true,
+   "want": "25",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Phú Thọ có mã 25. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Phú Thọ được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hoà Bình | Tỉnh Phú Thọ | Tỉnh Vĩnh Phúc",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Phú Thọ được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hoà Bình. [1]\n• Tỉnh Phú Thọ. [2]\n• Tỉnh Vĩnh Phúc. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Ngãi có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ngãi có bao nhiêu phường?",
+   "ok": true,
+   "want": "9",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 9 phường thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Ngãi có bao nhiêu xã?",
+   "ok": true,
+   "want": "86",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 86 xã thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ngãi có bao nhiêu xã?",
+   "ok": true,
+   "want": "86",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 86 xã thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Ngãi có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Ngãi có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Quảng Ngãi theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Quảng Ngãi là gì?",
+   "ok": true,
+   "want": "51",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Quảng Ngãi có mã 51. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Quảng Ngãi được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Kon Tum | Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Quảng Ngãi được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Kon Tum. [1]\n• Tỉnh Quảng Ngãi. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Trị có bao nhiêu phường?",
+   "ok": true,
+   "want": "8",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 8 phường thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Trị có bao nhiêu phường?",
+   "ok": true,
+   "want": "8",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 8 phường thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Trị có bao nhiêu xã?",
+   "ok": true,
+   "want": "69",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 69 xã thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Trị có bao nhiêu xã?",
+   "ok": true,
+   "want": "69",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 69 xã thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Quảng Trị có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Quảng Trị có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "1",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 1 đặc khu thuộc Tỉnh Quảng Trị theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Quảng Trị là gì?",
+   "ok": true,
+   "want": "44",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Quảng Trị có mã 44. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Quảng Trị được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Bình | Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Quảng Trị được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Quảng Bình. [1]\n• Tỉnh Quảng Trị. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Sơn La có bao nhiêu phường?",
+   "ok": true,
+   "want": "8",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 8 phường thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Sơn La có bao nhiêu phường?",
+   "ok": true,
+   "want": "8",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 8 phường thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Sơn La có bao nhiêu xã?",
+   "ok": true,
+   "want": "67",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 67 xã thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Sơn La có bao nhiêu xã?",
+   "ok": true,
+   "want": "67",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 67 xã thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Sơn La có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Sơn La có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Sơn La theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Sơn La là gì?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Sơn La có mã 14. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thanh Hóa có bao nhiêu phường?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 phường thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thanh Hóa có bao nhiêu phường?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 phường thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thanh Hóa có bao nhiêu xã?",
+   "ok": true,
+   "want": "147",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 147 xã thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thanh Hóa có bao nhiêu xã?",
+   "ok": true,
+   "want": "147",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 147 xã thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thanh Hóa có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thanh Hóa có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Thanh Hóa theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Thanh Hóa là gì?",
+   "ok": true,
+   "want": "38",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Thanh Hóa có mã 38. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thái Nguyên có bao nhiêu phường?",
+   "ok": true,
+   "want": "15",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 15 phường thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thái Nguyên có bao nhiêu phường?",
+   "ok": true,
+   "want": "15",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 15 phường thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thái Nguyên có bao nhiêu xã?",
+   "ok": true,
+   "want": "77",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 77 xã thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thái Nguyên có bao nhiêu xã?",
+   "ok": true,
+   "want": "77",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 77 xã thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Thái Nguyên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Thái Nguyên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Thái Nguyên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Thái Nguyên là gì?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Thái Nguyên có mã 19. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Thái Nguyên được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bắc Kạn | Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Thái Nguyên được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bắc Kạn. [1]\n• Tỉnh Thái Nguyên. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tuyên Quang có bao nhiêu phường?",
+   "ok": true,
+   "want": "7",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 7 phường thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tuyên Quang có bao nhiêu phường?",
+   "ok": true,
+   "want": "7",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 7 phường thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tuyên Quang có bao nhiêu xã?",
+   "ok": true,
+   "want": "117",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 117 xã thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tuyên Quang có bao nhiêu xã?",
+   "ok": true,
+   "want": "117",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 117 xã thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tuyên Quang có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tuyên Quang có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Tuyên Quang theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Tuyên Quang là gì?",
+   "ok": true,
+   "want": "08",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Tuyên Quang có mã 08. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Tuyên Quang được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hà Giang | Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Tuyên Quang được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hà Giang. [1]\n• Tỉnh Tuyên Quang. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tây Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tây Ninh có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tây Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "82",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 82 xã thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tây Ninh có bao nhiêu xã?",
+   "ok": true,
+   "want": "82",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 82 xã thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Tây Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Tây Ninh có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Tây Ninh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Tây Ninh là gì?",
+   "ok": true,
+   "want": "80",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Tây Ninh có mã 80. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Tây Ninh được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Long An | Tỉnh Tiền Giang | Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Tây Ninh được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Long An. [1]\n• Tỉnh Tiền Giang (chuyển một phần địa bàn). [2]\n• Tỉnh Tây Ninh. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Vĩnh Long có bao nhiêu phường?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 phường thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Vĩnh Long có bao nhiêu phường?",
+   "ok": true,
+   "want": "19",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 19 phường thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Vĩnh Long có bao nhiêu xã?",
+   "ok": true,
+   "want": "105",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 105 xã thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Vĩnh Long có bao nhiêu xã?",
+   "ok": true,
+   "want": "105",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 105 xã thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Vĩnh Long có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Vĩnh Long có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Vĩnh Long theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Vĩnh Long là gì?",
+   "ok": true,
+   "want": "86",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Vĩnh Long có mã 86. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Vĩnh Long được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bến Tre | Tỉnh Trà Vinh | Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Vĩnh Long được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bến Tre. [1]\n• Tỉnh Trà Vinh. [2]\n• Tỉnh Vĩnh Long. [3]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Điện Biên có bao nhiêu phường?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 phường thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Điện Biên có bao nhiêu phường?",
+   "ok": true,
+   "want": "3",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 3 phường thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Điện Biên có bao nhiêu xã?",
+   "ok": true,
+   "want": "42",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 42 xã thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Điện Biên có bao nhiêu xã?",
+   "ok": true,
+   "want": "42",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 42 xã thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Điện Biên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Điện Biên có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Điện Biên theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Điện Biên là gì?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Điện Biên có mã 11. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đắk Lắk có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đắk Lắk có bao nhiêu phường?",
+   "ok": true,
+   "want": "14",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 14 phường thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đắk Lắk có bao nhiêu xã?",
+   "ok": true,
+   "want": "88",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 88 xã thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đắk Lắk có bao nhiêu xã?",
+   "ok": true,
+   "want": "88",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 88 xã thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đắk Lắk có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đắk Lắk có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Đắk Lắk theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Đắk Lắk là gì?",
+   "ok": true,
+   "want": "66",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Đắk Lắk có mã 66. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Đắk Lắk được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Yên | Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Đắk Lắk được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Phú Yên. [1]\n• Tỉnh Đắk Lắk. [2]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đồng Tháp có bao nhiêu phường?",
+   "ok": true,
+   "want": "20",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 20 phường thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Tháp có bao nhiêu phường?",
+   "ok": true,
+   "want": "20",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 20 phường thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đồng Tháp có bao nhiêu xã?",
+   "ok": true,
+   "want": "82",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 82 xã thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Tháp có bao nhiêu xã?",
+   "ok": true,
+   "want": "82",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 82 xã thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind",
+   "q": "Tỉnh Đồng Tháp có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_kind_short",
+   "q": "Đồng Tháp có bao nhiêu đặc khu?",
+   "ok": true,
+   "want": "0",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 0 đặc khu thuộc Tỉnh Đồng Tháp theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "province_code",
+   "q": "Mã tỉnh của Đồng Tháp là gì?",
+   "ok": true,
+   "want": "82",
+   "status": "answered",
+   "query": "01_list_provinces",
+   "answer": "Tỉnh Đồng Tháp có mã 82. [1]"
+  },
+  {
+   "group": "merged_from",
+   "q": "Đồng Tháp được sáp nhập từ những tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tiền Giang | Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "14_merged_from",
+   "answer": "Tỉnh Đồng Tháp được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Tiền Giang (chuyển một phần địa bàn). [1]\n• Tỉnh Đồng Tháp. [2]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Cần Thơ sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Cần Thơ hợp nhất với Tỉnh Hậu Giang, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Cần Thơ giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Cần Thơ hợp nhất với Tỉnh Hậu Giang, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Huế sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Huế",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Huế không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 46). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Huế giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Huế",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Huế không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 46). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Hà Nội sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hà Nội",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hà Nội không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 01). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hà Nội giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hà Nội",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hà Nội không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 01). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Hải Phòng sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hải Phòng hợp nhất với Tỉnh Hải Dương thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hải Phòng giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hải Phòng hợp nhất với Tỉnh Hải Dương thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Hồ Chí Minh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hồ Chí Minh hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Tỉnh Bình Dương thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hồ Chí Minh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hồ Chí Minh hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Tỉnh Bình Dương thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Thành phố Đà Nẵng sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Đà Nẵng hợp nhất với Tỉnh Quảng Nam thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Đà Nẵng giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Đà Nẵng hợp nhất với Tỉnh Quảng Nam thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh An Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh An Giang hợp nhất với Tỉnh Kiên Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "An Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh An Giang hợp nhất với Tỉnh Kiên Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bà Rịa - Vũng Tàu sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bà Rịa - Vũng Tàu hợp nhất với Tỉnh Bình Dương, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bà Rịa - Vũng Tàu giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bà Rịa - Vũng Tàu hợp nhất với Tỉnh Bình Dương, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bình Dương sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bình Dương giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bình Phước sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Phước hợp nhất với Tỉnh Đồng Nai thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bình Phước giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Phước hợp nhất với Tỉnh Đồng Nai thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bình Thuận sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Thuận hợp nhất với Tỉnh Đắk Nông, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bình Thuận giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Thuận hợp nhất với Tỉnh Đắk Nông, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bình Định sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Định hợp nhất với Tỉnh Gia Lai thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bình Định giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Định hợp nhất với Tỉnh Gia Lai thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bạc Liêu sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bạc Liêu hợp nhất với Tỉnh Cà Mau thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bạc Liêu giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bạc Liêu hợp nhất với Tỉnh Cà Mau thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bắc Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Giang hợp nhất với Tỉnh Bắc Ninh thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bắc Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Giang hợp nhất với Tỉnh Bắc Ninh thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bắc Kạn sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Kạn hợp nhất với Tỉnh Thái Nguyên thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bắc Kạn giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Kạn hợp nhất với Tỉnh Thái Nguyên thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bắc Ninh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Ninh hợp nhất với Tỉnh Bắc Giang thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bắc Ninh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Ninh hợp nhất với Tỉnh Bắc Giang thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Bến Tre sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bến Tre hợp nhất với Tỉnh Vĩnh Long, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Bến Tre giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bến Tre hợp nhất với Tỉnh Vĩnh Long, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Cao Bằng sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cao Bằng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cao Bằng không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 04). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Cao Bằng giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cao Bằng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cao Bằng không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 04). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Cà Mau sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cà Mau hợp nhất với Tỉnh Bạc Liêu thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Cà Mau giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cà Mau hợp nhất với Tỉnh Bạc Liêu thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Gia Lai sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Gia Lai hợp nhất với Tỉnh Bình Định thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Gia Lai giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Gia Lai hợp nhất với Tỉnh Bình Định thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hoà Bình sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hoà Bình hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hoà Bình giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hoà Bình hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hà Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Giang hợp nhất với Tỉnh Tuyên Quang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hà Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Giang hợp nhất với Tỉnh Tuyên Quang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hà Nam sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Nam hợp nhất với Tỉnh Ninh Bình, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hà Nam giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Nam hợp nhất với Tỉnh Ninh Bình, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hà Tĩnh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hà Tĩnh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Tĩnh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 42). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hà Tĩnh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hà Tĩnh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Tĩnh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 42). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hưng Yên sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hưng Yên hợp nhất với Tỉnh Thái Bình thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hưng Yên giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hưng Yên hợp nhất với Tỉnh Thái Bình thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hải Dương sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hải Dương hợp nhất với Thành phố Hải Phòng thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hải Dương giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hải Dương hợp nhất với Thành phố Hải Phòng thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Hậu Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hậu Giang hợp nhất với Thành phố Cần Thơ, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Hậu Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hậu Giang hợp nhất với Thành phố Cần Thơ, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Khánh Hòa sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Khánh Hòa hợp nhất với Tỉnh Ninh Thuận thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Khánh Hòa giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Khánh Hòa hợp nhất với Tỉnh Ninh Thuận thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Kiên Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kiên Giang hợp nhất với Tỉnh An Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Kiên Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kiên Giang hợp nhất với Tỉnh An Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Kon Tum sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kon Tum hợp nhất với Tỉnh Quảng Ngãi thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Kon Tum giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kon Tum hợp nhất với Tỉnh Quảng Ngãi thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Lai Châu sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lai Châu",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lai Châu không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 12). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Lai Châu giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lai Châu",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lai Châu không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 12). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Long An sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Long An hợp nhất với Tỉnh Tây Ninh, Tỉnh Tiền Giang thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Long An giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Long An hợp nhất với Tỉnh Tây Ninh, Tỉnh Tiền Giang thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Lào Cai sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lào Cai hợp nhất với Tỉnh Yên Bái thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Lào Cai giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lào Cai hợp nhất với Tỉnh Yên Bái thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Lâm Đồng sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lâm Đồng hợp nhất với Tỉnh Đắk Nông, Tỉnh Bình Thuận thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Lâm Đồng giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lâm Đồng hợp nhất với Tỉnh Đắk Nông, Tỉnh Bình Thuận thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Lạng Sơn sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lạng Sơn",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lạng Sơn không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 20). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Lạng Sơn giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lạng Sơn",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lạng Sơn không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 20). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Nam Định sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nam Định hợp nhất với Tỉnh Hà Nam, Tỉnh Ninh Bình thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Nam Định giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nam Định hợp nhất với Tỉnh Hà Nam, Tỉnh Ninh Bình thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Nghệ An sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Nghệ An",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nghệ An không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 40). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Nghệ An giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Nghệ An",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nghệ An không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 40). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Ninh Bình sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Bình hợp nhất với Tỉnh Hà Nam, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Ninh Bình giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Bình hợp nhất với Tỉnh Hà Nam, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Ninh Thuận sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Thuận hợp nhất với Tỉnh Khánh Hòa thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Ninh Thuận giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Thuận hợp nhất với Tỉnh Khánh Hòa thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Phú Thọ sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Thọ hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Hoà Bình thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Phú Thọ giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Thọ hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Hoà Bình thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Phú Yên sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Yên hợp nhất với Tỉnh Đắk Lắk thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Phú Yên giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Yên hợp nhất với Tỉnh Đắk Lắk thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Quảng Bình sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Bình hợp nhất với Tỉnh Quảng Trị thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Quảng Bình giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Bình hợp nhất với Tỉnh Quảng Trị thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Quảng Nam sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Nam hợp nhất với Thành phố Đà Nẵng thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Quảng Nam giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Nam hợp nhất với Thành phố Đà Nẵng thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Quảng Ngãi sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ngãi hợp nhất với Tỉnh Kon Tum thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Quảng Ngãi giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ngãi hợp nhất với Tỉnh Kon Tum thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Quảng Ninh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ninh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 22). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Quảng Ninh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ninh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 22). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Quảng Trị sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Trị hợp nhất với Tỉnh Quảng Bình thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Quảng Trị giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Trị hợp nhất với Tỉnh Quảng Bình thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Sóc Trăng sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sóc Trăng hợp nhất với Tỉnh Hậu Giang, Thành phố Cần Thơ thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Sóc Trăng giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sóc Trăng hợp nhất với Tỉnh Hậu Giang, Thành phố Cần Thơ thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Sơn La sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Sơn La",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sơn La không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 14). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Sơn La giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Sơn La",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sơn La không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 14). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Thanh Hóa sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thanh Hóa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thanh Hóa không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 38). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Thanh Hóa giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thanh Hóa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thanh Hóa không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 38). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Thái Bình sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Bình hợp nhất với Tỉnh Hưng Yên thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Thái Bình giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Bình hợp nhất với Tỉnh Hưng Yên thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Thái Nguyên sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Nguyên hợp nhất với Tỉnh Bắc Kạn thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Thái Nguyên giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Nguyên hợp nhất với Tỉnh Bắc Kạn thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Tiền Giang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh | Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Tỉnh Tiền Giang được chuyển về 2 đơn vị sau sắp xếp:\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Tây Ninh (mã 80). [1]\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Đồng Tháp (mã 82). [2]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Tiền Giang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh | Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Tỉnh Tiền Giang được chuyển về 2 đơn vị sau sắp xếp:\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Tây Ninh (mã 80). [1]\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Đồng Tháp (mã 82). [2]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Trà Vinh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Trà Vinh hợp nhất với Tỉnh Vĩnh Long, Tỉnh Bến Tre thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Trà Vinh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Trà Vinh hợp nhất với Tỉnh Vĩnh Long, Tỉnh Bến Tre thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Tuyên Quang sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tuyên Quang hợp nhất với Tỉnh Hà Giang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Tuyên Quang giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tuyên Quang hợp nhất với Tỉnh Hà Giang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Tây Ninh sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tây Ninh hợp nhất với Tỉnh Tiền Giang, Tỉnh Long An thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Tây Ninh giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tây Ninh hợp nhất với Tỉnh Tiền Giang, Tỉnh Long An thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Vĩnh Long sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Long hợp nhất với Tỉnh Bến Tre, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Vĩnh Long giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Long hợp nhất với Tỉnh Bến Tre, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Vĩnh Phúc sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Phúc hợp nhất với Tỉnh Hoà Bình, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Vĩnh Phúc giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Phúc hợp nhất với Tỉnh Hoà Bình, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Yên Bái sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Yên Bái hợp nhất với Tỉnh Lào Cai thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Yên Bái giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Yên Bái hợp nhất với Tỉnh Lào Cai thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Điện Biên sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Điện Biên không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 11). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Điện Biên giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Điện Biên không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 11). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Đắk Lắk sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Lắk hợp nhất với Tỉnh Phú Yên thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Đắk Lắk giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Lắk hợp nhất với Tỉnh Phú Yên thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Đắk Nông sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Nông hợp nhất với Tỉnh Bình Thuận, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Đắk Nông giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Nông hợp nhất với Tỉnh Bình Thuận, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Đồng Nai sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Nai hợp nhất với Tỉnh Bình Phước thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Đồng Nai giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Nai hợp nhất với Tỉnh Bình Phước thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "old_to_new",
+   "q": "Tỉnh Đồng Tháp sáp nhập vào tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Tháp hợp nhất với Tỉnh Tiền Giang thành Tỉnh Đồng Tháp (mã 82). [1]"
+  },
+  {
+   "group": "old_to_new_short",
+   "q": "Đồng Tháp giờ thuộc tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Tháp hợp nhất với Tỉnh Tiền Giang thành Tỉnh Đồng Tháp (mã 82). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Cần Thơ có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Cần Thơ hợp nhất với Tỉnh Hậu Giang, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Huế có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Huế không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 46). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Hà Nội có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hà Nội không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 01). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hải Phòng có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hải Phòng hợp nhất với Tỉnh Hải Dương thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hồ Chí Minh có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Hồ Chí Minh hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Tỉnh Bình Dương thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Đà Nẵng có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Thành phố Đà Nẵng hợp nhất với Tỉnh Quảng Nam thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "An Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh An Giang hợp nhất với Tỉnh Kiên Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bà Rịa - Vũng Tàu có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bà Rịa - Vũng Tàu hợp nhất với Tỉnh Bình Dương, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bình Dương có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Dương hợp nhất với Tỉnh Bà Rịa - Vũng Tàu, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bình Phước có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Phước hợp nhất với Tỉnh Đồng Nai thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bình Thuận có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Thuận hợp nhất với Tỉnh Đắk Nông, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bình Định có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bình Định hợp nhất với Tỉnh Gia Lai thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bạc Liêu có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bạc Liêu hợp nhất với Tỉnh Cà Mau thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bắc Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Giang hợp nhất với Tỉnh Bắc Ninh thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bắc Kạn có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Kạn hợp nhất với Tỉnh Thái Nguyên thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bắc Ninh có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Bắc Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bắc Ninh hợp nhất với Tỉnh Bắc Giang thành Tỉnh Bắc Ninh (mã 24). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Bến Tre có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Bến Tre hợp nhất với Tỉnh Vĩnh Long, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Cao Bằng có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cao Bằng không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 04). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Cà Mau có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Cà Mau hợp nhất với Tỉnh Bạc Liêu thành Tỉnh Cà Mau (mã 96). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Gia Lai có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Gia Lai hợp nhất với Tỉnh Bình Định thành Tỉnh Gia Lai (mã 52). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hoà Bình có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hoà Bình hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hà Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Giang hợp nhất với Tỉnh Tuyên Quang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hà Nam có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Nam hợp nhất với Tỉnh Ninh Bình, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Hà Tĩnh có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hà Tĩnh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 42). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hưng Yên có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hưng Yên hợp nhất với Tỉnh Thái Bình thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hải Dương có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hải Dương hợp nhất với Thành phố Hải Phòng thành Thành phố Hải Phòng (mã 31). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Hậu Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Hậu Giang hợp nhất với Thành phố Cần Thơ, Tỉnh Sóc Trăng thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Khánh Hòa có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Khánh Hòa hợp nhất với Tỉnh Ninh Thuận thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Kiên Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh An Giang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kiên Giang hợp nhất với Tỉnh An Giang thành Tỉnh An Giang (mã 91). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Kon Tum có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Kon Tum hợp nhất với Tỉnh Quảng Ngãi thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Lai Châu có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lai Châu không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 12). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Long An có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Long An hợp nhất với Tỉnh Tây Ninh, Tỉnh Tiền Giang thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Lào Cai có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lào Cai hợp nhất với Tỉnh Yên Bái thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Lâm Đồng có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lâm Đồng hợp nhất với Tỉnh Đắk Nông, Tỉnh Bình Thuận thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Lạng Sơn có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Lạng Sơn không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 20). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Nam Định có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nam Định hợp nhất với Tỉnh Hà Nam, Tỉnh Ninh Bình thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Nghệ An có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Nghệ An không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 40). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Ninh Bình có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Bình hợp nhất với Tỉnh Hà Nam, Tỉnh Nam Định thành Tỉnh Ninh Bình (mã 37). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Ninh Thuận có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Ninh Thuận hợp nhất với Tỉnh Khánh Hòa thành Tỉnh Khánh Hòa (mã 56). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Phú Thọ có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Thọ hợp nhất với Tỉnh Vĩnh Phúc, Tỉnh Hoà Bình thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Phú Yên có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Phú Yên hợp nhất với Tỉnh Đắk Lắk thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Quảng Bình có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Bình hợp nhất với Tỉnh Quảng Trị thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Quảng Nam có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Nam hợp nhất với Thành phố Đà Nẵng thành Thành phố Đà Nẵng (mã 48). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Quảng Ngãi có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ngãi hợp nhất với Tỉnh Kon Tum thành Tỉnh Quảng Ngãi (mã 51). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Quảng Ninh có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Ninh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 22). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Quảng Trị có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Quảng Trị hợp nhất với Tỉnh Quảng Bình thành Tỉnh Quảng Trị (mã 44). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Sóc Trăng có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sóc Trăng hợp nhất với Tỉnh Hậu Giang, Thành phố Cần Thơ thành Thành phố Cần Thơ (mã 92). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Sơn La có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Sơn La không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 14). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Thanh Hóa có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thanh Hóa không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 38). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Thái Bình có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Bình hợp nhất với Tỉnh Hưng Yên thành Tỉnh Hưng Yên (mã 33). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Thái Nguyên có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Thái Nguyên hợp nhất với Tỉnh Bắc Kạn thành Tỉnh Thái Nguyên (mã 19). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Tiền Giang có bị sáp nhập không?",
+   "ok": true,
+   "want": "chuyển một phần | Tỉnh Tây Ninh | Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Tỉnh Tiền Giang được chuyển về 2 đơn vị sau sắp xếp:\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Tây Ninh (mã 80). [1]\n• Tỉnh Tiền Giang chuyển một phần địa bàn về Tỉnh Đồng Tháp (mã 82). [2]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Trà Vinh có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Trà Vinh hợp nhất với Tỉnh Vĩnh Long, Tỉnh Bến Tre thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Tuyên Quang có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tuyên Quang hợp nhất với Tỉnh Hà Giang thành Tỉnh Tuyên Quang (mã 08). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Tây Ninh có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Tây Ninh hợp nhất với Tỉnh Tiền Giang, Tỉnh Long An thành Tỉnh Tây Ninh (mã 80). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Vĩnh Long có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Long hợp nhất với Tỉnh Bến Tre, Tỉnh Trà Vinh thành Tỉnh Vĩnh Long (mã 86). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Vĩnh Phúc có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Vĩnh Phúc hợp nhất với Tỉnh Hoà Bình, Tỉnh Phú Thọ thành Tỉnh Phú Thọ (mã 25). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Yên Bái có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Yên Bái hợp nhất với Tỉnh Lào Cai thành Tỉnh Lào Cai (mã 15). [1]"
+  },
+  {
+   "group": "yes_no_khong",
+   "q": "Điện Biên có bị sáp nhập không?",
+   "ok": true,
+   "want": "không sáp nhập",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Điện Biên không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 11). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Đắk Lắk có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Lắk hợp nhất với Tỉnh Phú Yên thành Tỉnh Đắk Lắk (mã 66). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Đắk Nông có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đắk Nông hợp nhất với Tỉnh Bình Thuận, Tỉnh Lâm Đồng thành Tỉnh Lâm Đồng (mã 68). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Đồng Nai có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Đồng Nai",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Nai hợp nhất với Tỉnh Bình Phước thành Tỉnh Đồng Nai (mã 75). [1]"
+  },
+  {
+   "group": "yes_no_bi",
+   "q": "Đồng Tháp có bị sáp nhập không?",
+   "ok": true,
+   "want": "hợp nhất với | Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "04_merger_history",
+   "answer": "Sau sắp xếp, Tỉnh Đồng Tháp hợp nhất với Tỉnh Tiền Giang thành Tỉnh Đồng Tháp (mã 82). [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Có bao nhiêu tỉnh bị sáp nhập với tỉnh khác?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Có bao nhiêu tỉnh thành đã sáp nhập?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "merged_old_count",
+   "q": "Số tỉnh bị sáp nhập là bao nhiêu?",
+   "ok": true,
+   "want": "52",
+   "status": "answered",
+   "query": "20_merged_provinces",
+   "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Có bao nhiêu tỉnh không bị sáp nhập với tỉnh khác?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "unmerged_count",
+   "q": "Tỉnh không bị sáp nhập có bao nhiêu?",
+   "ok": true,
+   "want": "11",
+   "status": "answered",
+   "query": "18_unmerged_provinces",
+   "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 24 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Bắc Ninh",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 24 là Thành phố Bắc Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 92 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Cần Thơ",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 92 là Thành phố Cần Thơ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 46 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Huế",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 46 là Thành phố Huế. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 01 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hà Nội",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 01 là Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 31 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hải Phòng",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 31 là Thành phố Hải Phòng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 79 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Hồ Chí Minh",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 79 là Thành phố Hồ Chí Minh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 22 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Quảng Ninh",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 22 là Thành phố Quảng Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 48 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đà Nẵng",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 48 là Thành phố Đà Nẵng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 75 là tỉnh nào?",
+   "ok": true,
+   "want": "Thành phố Đồng Nai",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 75 là Thành phố Đồng Nai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 91 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh An Giang",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 91 là Tỉnh An Giang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 04 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cao Bằng",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 04 là Tỉnh Cao Bằng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 96 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Cà Mau",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 96 là Tỉnh Cà Mau. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 52 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Gia Lai",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 52 là Tỉnh Gia Lai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 42 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hà Tĩnh",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 42 là Tỉnh Hà Tĩnh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 33 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Hưng Yên",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 33 là Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 56 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Khánh Hòa",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 56 là Tỉnh Khánh Hòa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 12 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lai Châu",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 12 là Tỉnh Lai Châu. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 15 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lào Cai",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 15 là Tỉnh Lào Cai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 68 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lâm Đồng",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 68 là Tỉnh Lâm Đồng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 20 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Lạng Sơn",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 20 là Tỉnh Lạng Sơn. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 40 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Nghệ An",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 40 là Tỉnh Nghệ An. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 37 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Ninh Bình",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 37 là Tỉnh Ninh Bình. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 25 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Phú Thọ",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 25 là Tỉnh Phú Thọ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 51 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Ngãi",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 51 là Tỉnh Quảng Ngãi. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 44 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Quảng Trị",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 44 là Tỉnh Quảng Trị. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 14 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Sơn La",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 14 là Tỉnh Sơn La. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 38 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thanh Hóa",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 38 là Tỉnh Thanh Hóa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 19 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Thái Nguyên",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 19 là Tỉnh Thái Nguyên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 08 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tuyên Quang",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 08 là Tỉnh Tuyên Quang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 80 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Tây Ninh",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 80 là Tỉnh Tây Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 86 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Vĩnh Long",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 86 là Tỉnh Vĩnh Long. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 11 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Điện Biên",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 11 là Tỉnh Điện Biên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 66 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đắk Lắk",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 66 là Tỉnh Đắk Lắk. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "reverse_code",
+   "q": "Tỉnh có mã 82 là tỉnh nào?",
+   "ok": true,
+   "want": "Tỉnh Đồng Tháp",
+   "status": "answered",
+   "query": "03_unit_by_code",
+   "answer": "Mã hành chính 82 là Tỉnh Đồng Tháp. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+   "group": "abbrev",
+   "q": "TPHCM có bao nhiêu phường?",
+   "ok": true,
+   "want": "113",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 113 phường thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "abbrev",
+   "q": "Sài Gòn có bao nhiêu xã?",
+   "ok": true,
+   "want": "54",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 54 xã thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "abbrev",
+   "q": "HN có bao nhiêu phường?",
+   "ok": true,
+   "want": "51",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 51 phường thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "abbrev",
+   "q": "ha noi co bao nhieu xa",
+   "ok": true,
+   "want": "75",
+   "status": "answered",
+   "query": "13_ward_count_in_province",
+   "answer": "Có 75 xã thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+  },
+  {
+   "group": "must_refuse",
+   "q": "Có bao nhiêu tỉnh ven biển?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": null,
+   "answer": "Mình chưa hiểu điều kiện “ven biển” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Danh sách các tỉnh miền Bắc",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": null,
+   "answer": "Mình chưa hiểu điều kiện “miền Bắc” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Có bao nhiêu tỉnh giáp Lào?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": null,
+   "answer": "Mình chưa hiểu điều kiện “giáp Lào” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Tỉnh nào có dân số đông nhất?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Bộ dữ liệu của mình chưa có thông tin về dân số. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Diện tích Hà Nội là bao nhiêu?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Bộ dữ liệu của mình chưa có thông tin về diện tích. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Dân số TP.HCM là bao nhiêu?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Bộ dữ liệu của mình chưa có thông tin về dân số. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Có bao nhiêu tỉnh ở Tây Nguyên?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Tỉnh nào rộng nhất?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Trung tâm hành chính tỉnh Tuyên Quang đặt ở đâu?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": "08_entity_facts",
+   "answer": "Bộ dữ liệu của mình chưa có thông tin về trung tâm hành chính, trụ sở cơ quan. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản."
+  },
+  {
+   "group": "must_refuse",
+   "q": "Có bao nhiêu tỉnh miền núi?",
+   "ok": true,
+   "want": "abstained",
+   "status": "abstained",
+   "query": null,
+   "answer": "Mình chưa hiểu điều kiện “miền núi” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+  }
+ ]
+}

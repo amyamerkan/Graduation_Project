@@ -119,6 +119,10 @@ class SparqlService:
                           if keyword in str(name).lower()}
             if not candidates:
                 return []
+            if query_name == "04_merger_history":
+                # "Phường V" is also a substring of "Phường Vĩnh Niệm"; when a unit has exactly that name, it is the one asked about.
+                exact = {subject for subject in candidates if any(str(name).lower() == keyword for name in self.graph.objects(subject, NAME_PROPERTY))}
+                candidates = exact or candidates
             if len(candidates) <= 1000 and all(isinstance(subject, URIRef) for subject in candidates):
                 values = " VALUES ?" + variable + " { " + " ".join(subject.n3() for subject in sorted(candidates, key=str)) + " } "
                 query = re.sub(r"(WHERE\s*\{)", lambda match: match.group(1) + values, query, count=1, flags=re.IGNORECASE)

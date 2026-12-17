@@ -1,6 +1,7 @@
 PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
 SELECT ?type (COUNT(DISTINCT ?ward) AS ?count) WHERE {
-  ?province a vn:Province ; vn:name ?provinceName .
+  # Only the current snapshot: the 2025 snapshot keeps old names ("Tỉnh Quảng Ninh") whose current wards count 0.
+  ?province a vn:Province ; vn:name ?provinceName ; vn:isCurrentSnapshot true .
   FILTER(CONTAINS(LCASE(STR(?provinceName)), LCASE("{{province}}")))
   BIND(CONCAT("{{label}} thuộc ", STR(?provinceName), " theo danh mục hiện hành") AS ?type)
   OPTIONAL {

@@ -197,7 +197,8 @@ def _ward_filter(kinds):
 
 
 _NATIONAL_QUERIES = {"01_list_provinces", "11_province_count", "12_legacy_province_count", "16_ward_count_national", "18_unmerged_provinces", "20_merged_provinces"}
-_NATIONAL_WORDS = set("""co bao nhieu may so luong tong cong la gi nao nhung cac danh sach liet ke ke ten cho biet hay vui long minh toi em ban
+_GUARDED_QUERIES = _NATIONAL_QUERIES | {"02_wards_in_province", "13_ward_count_in_province", "17_ward_count_extreme"}
+_NATIONAL_WORDS = set("""thi tran dia ban toan bo it nhat hien thuoc tai co bao nhieu may so luong tong cong la gi nao nhung cac danh sach liet ke ke ten cho biet hay vui long minh toi em ban
     duoc khong a vay the nhi oi giup voi ca nuoc da dang se roi lai nua het tat thi viet nam ta dat toan quoc tren hien nay tai bay gio theo danh muc hanh chinh don vi cap
     tinh thanh pho tp xa phuong dac khu truc thuoc trung uong sau truoc khi sap nhap sap xep hop nhat gop bi chua phai can tu tung he
     giu nguyen van thay doi rieng doc lap moi cu day hinh nhieu hoac va gom bao ke tru chi con lai ra o cua trong dot nam thang hien hanh
@@ -280,7 +281,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
                 "warnings": warnings, "scope": "supported", "administrative_code": reference.to_dict(),
                 "clarification": clarification_for_code(reference)}
     # "Hà Nội có những phường nào?" names the province before the verb, which _extract_province does not read.
-    subject = re.match(r"(?:(?:tỉnh|thành phố|tp\.?)\s+)?(.+?)\s+có\s+(?:tổng cộng\s+)?(?:bao nhiêu|mấy|những|các)\b",
+    # "Trên địa bàn tỉnh Nghệ An hiện có bao nhiêu xã?": the filler before the name and "hiện/nay" after it are not part of it.
+    subject = re.match(r"(?:(?:trên địa bàn|tại|ở)\s+)?(?:(?:tỉnh|thành phố|tp\.?)\s+)?(.+?)\s+(?:(?:hiện|nay|đang)\s+)*có\s+(?:tổng cộng\s+)?(?:bao nhiêu|mấy|những|các)\b",
                        clean_text(_PRESENT_TIME.sub(" ", question)), flags=re.I)
     subject = subject.group(1).strip() if subject else None
     # "Hà Giang sáp nhập vào đâu và có bao nhiêu xã?": the merger is the first question and the count has no place of its own.
@@ -393,7 +395,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             archipelago = _ARCHIPELAGO.search(question)
             # "Quần đảo Hoàng Sa có phải của Việt Nam" names the unit, not "Việt Nam không"; the KG unit is "Đặc khu Hoàng Sa".
             special_zone = re.search(r"\bđặc khu\s+([^?.,]+?)(?:\s+(?:thuộc|là|ở|nằm|của|có|hiện|bây giờ|giờ)\b|\s*[?.,!]|$)|^(.+?)\s+(?:là|thuộc)\s+đặc khu\b", question, flags=re.I)
-            keyword = quoted[0] if quoted else archipelago.group(0) if archipelago else _extract_entity_keyword(question)
+            # "Xã Sảng Mộc (Tỉnh Thái Nguyên)": the bracketed hint is not part of the unit's name.
+            keyword = quoted[0] if quoted else archipelago.group(0) if archipelago else re.sub(r"\s*\([^)]*\)", "", _extract_entity_keyword(question)).strip()
             if special_zone and not quoted and not archipelago:
                 # "Phú Quốc là đặc khu của tỉnh nào?" names "Đặc khu Phú Quốc"; the bare name also matches tourism places.
                 keyword = "Đặc khu " + _PREFIX_WORDS.sub("", (special_zone.group(1) or special_zone.group(2)).strip())
@@ -411,13 +414,17 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         # Districts were abolished in 2025; "Quận 1 bây giờ là phường nào?" is answered by where its wards went.
         name = kg["params"].get("keyword") or kg["params"]["old_name"]
         kg_fallback, kg = kg, {"query": "15_district_conversion", "params": {"district": name[0].upper() + name[1:]}}
-    if kg and kg["query"] in _NATIONAL_QUERIES and not kg["params"].get("exact_name"):
-        # A nationwide count or list must not silently drop a condition it cannot read ("tỉnh ven biển", "miền Bắc").
-        # shortcut: only nationwide queries are guarded; per-province counts (13, 19) carry place names this list cannot tell apart.
-        words = [word.strip("?.,!:;\"“”") for word in question.replace("/", " ").split()]
+    if kg and kg["query"] in _GUARDED_QUERIES and not kg["params"].get("exact_name"):
+        # A count or list must not silently drop a condition it cannot read ("tỉnh ven biển", "phường ven sông").
+        # shortcut: multi-province comparisons (19) are not guarded; their wording (hơn, trừ, top) needs its own list.
+        allowed = _NATIONAL_WORDS | set(fold_query(str(kg["params"].get("province", ""))).split())
+        # Only clauses about units are read; "… và dân số bao nhiêu?" is a separate aspect the answer reports as missing.
+        clauses = [c for c in re.split(r"\s*(?:[,;]|\bvà\b|\bcòn\b)\s*", question)
+                   if re.search(r"\b(?:tinh|thanh pho|phuong|xa|dac khu|sap nhap|sap xep|gop|hop nhat|don vi)\b", fold_query(c))]
+        words = [word.strip("?.,!:;\"“”()") for word in " ".join(clauses).replace("/", " ").split()]
         if "source_count" in kg["params"]:
             words = [w for w in words if w.lower() not in {*_NUMBER_WORDS, "đúng"}]
-        unread = [word for word in words if word and fold_query(word) not in _NATIONAL_WORDS and not word.isdigit()]
+        unread = [word for word in words if word and fold_query(word) not in allowed and not word.isdigit()]
         if unread:
             constraints["unsupported"].append("điều kiện chưa hỗ trợ: " + " ".join(unread))
             warnings = list(constraints["unsupported"])

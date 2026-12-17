@@ -107,7 +107,7 @@ Chỉ chạy một lượt build FAISS với cùng cấu hình. Tiến độ ở
 
 ## Kiểm thử
 
-Ngày 17/12/2026, bản làm việc cục bộ đạt 577/577 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP và 28/28 bước Chrome. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
+Ngày 17/12/2026, bản làm việc cục bộ đạt 577/577 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP và 28/28 bước Chrome. Sau đợt sửa cùng ngày, bộ pytest có 584 ca (579/579 đạt trên máy chưa cài `vietnam_provinces`); hai tập lệnh `scripts/verify_answers_province.py` và `scripts/verify_answers_ward.py` đối chiếu câu trả lời với đáp án tính từ đồ thị, đạt 559/559 và 391/391. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
 
 Chạy trong `SOURCE` từ cửa sổ thứ hai. Hai lệnh cuối cần máy chủ đang hoạt động và bước kiểm tra giao diện dùng Chrome đã cài.
 

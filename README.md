@@ -144,7 +144,7 @@ Bản làm việc cục bộ dựa trên commit `a50fe3b` có các chỉnh sửa
 
 | Nhóm | Đạt | Phạm vi |
 |---|---:|---|
-| pytest | 577/577 | Kiểm thử tự động và hồi quy |
+| pytest | 584 ca; 579/579 trên máy chưa cài `vietnam_provinces` | Kiểm thử tự động và hồi quy; 5 ca của mô-đun cập nhật kho cần thư viện này |
 | KG | 17/17 | Truy vấn mẫu và các điều kiện bắt buộc |
 | Định tuyến | 26/26 | Đúng cả miền và tuyến sau áp dụng quy tắc |
 | API | 65/65 | [Kịch bản HTTP](SOURCE/evaluation/system_queries.json), gồm cả đầu vào sai |

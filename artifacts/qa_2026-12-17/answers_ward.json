@@ -1,0 +1,3521 @@
+[
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ia Grai thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Gia Lai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_7b988f3b3ba5062b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ia Grai\", \"code\": \"23764\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ia Grai có mã 23764, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tây Thái Ninh thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hưng Yên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_3adfa6b3f12e0fe3\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tây Thái Ninh\", \"code\": \"12919\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tây Thái Ninh có mã 12919, cấp ward, thuộc Tỉnh Hưng Yên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hưng Yên\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ninh Phước thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Khánh Hòa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_95d24e76fd4f848a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ninh Phước\", \"code\": \"22870\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ninh Phước có mã 22870, cấp ward, thuộc Tỉnh Khánh Hòa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Khánh Hòa\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Phong Thái thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Huế",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_f7731851bcbdcad1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Phong Thái\", \"code\": \"19858\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Phong Thái có mã 19858, cấp ward, thuộc Thành phố Huế. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Huế\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Nam Cửa Việt thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Quảng Trị",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1339ee57f088d504\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nam Cửa Việt\", \"code\": \"19639\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nam Cửa Việt có mã 19639, cấp ward, thuộc Tỉnh Quảng Trị. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Trị\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Long Hà thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1d38d2b59c843535\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Long Hà\", \"code\": \"25255\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Long Hà có mã 25255, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tân Phú Trung thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đồng Tháp",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_cd9d288161699f9e\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tân Phú Trung\", \"code\": \"30259\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tân Phú Trung có mã 30259, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hương Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hà Tĩnh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2582ac17beca4e35\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hương Bình\", \"code\": \"18523\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hương Bình có mã 18523, cấp ward, thuộc Tỉnh Hà Tĩnh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hà Tĩnh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Cầu Kiệu thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_8aff05db0a53542b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Cầu Kiệu\", \"code\": \"27058\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Cầu Kiệu có mã 27058, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Bù Đăng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_de23608fce962ea0\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Bù Đăng\", \"code\": \"25396\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Bù Đăng có mã 25396, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Thái Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hưng Yên",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Tỉnh Thái Bình hợp nhất với Tỉnh Hưng Yên thành Tỉnh Hưng Yên (mã 33). [1]"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Trần Văn Thời thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Cà Mau",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_c3478d888317b912\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Trần Văn Thời\", \"code\": \"32095\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Trần Văn Thời có mã 32095, cấp ward, thuộc Tỉnh Cà Mau. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Cà Mau\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hoằng Lộc thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_524843ee80e38659\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hoằng Lộc\", \"code\": \"15961\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hoằng Lộc có mã 15961, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Phú Mỡ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đắk Lắk",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_0f6f6b922cb7f6a8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phú Mỡ\", \"code\": \"22096\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phú Mỡ có mã 22096, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admi"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Trung Hiệp thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2214024fbec88cac\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Trung Hiệp\", \"code\": \"29683\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Trung Hiệp có mã 29683, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Nam Trực thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Ninh Bình",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a792d46e2492335c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nam Trực\", \"code\": \"13966\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nam Trực có mã 13966, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Yên Trạch thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thái Nguyên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a150945b96399d51\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Yên Trạch\", \"code\": \"05620\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Yên Trạch có mã 05620, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Quảng Oai thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hà Nội",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1c5a48f9b1186aca\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Quảng Oai\", \"code\": \"09619\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Quảng Oai có mã 09619, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Trường Thành thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Cần Thơ",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_5b73ea3f5111fd27\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Trường Thành\", \"code\": \"31288\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Trường Thành có mã 31288, cấp ward, thuộc Thành phố Cần Thơ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Cần Thơ\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Nam Ban Lâm Hà thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lâm Đồng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2446f920df429990\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nam Ban Lâm Hà\", \"code\": \"24868\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nam Ban Lâm Hà có mã 24868, cấp ward, thuộc Tỉnh Lâm Đồng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lâm Đồng\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Phú Lương thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hà Nội",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d268b9d03b74a657\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Phú Lương\", \"code\": \"09568\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Phú Lương có mã 09568, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Chiềng Mai thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Sơn La",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a3439024373a59d8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Chiềng Mai\", \"code\": \"04132\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Chiềng Mai có mã 04132, cấp ward, thuộc Tỉnh Sơn La. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Sơn La\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Chánh Hưng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_17f9b105891923ed\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Chánh Hưng\", \"code\": \"27418\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Chánh Hưng có mã 27418, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-1"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Na Ngoi thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Nghệ An",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d78d0b5ddb3c08d4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Na Ngoi\", \"code\": \"16870\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Na Ngoi có mã 16870, cấp ward, thuộc Tỉnh Nghệ An. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Nghệ An\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cái Nhum thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2fbb52b752a416e1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cái Nhum\", \"code\": \"29641\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cái Nhum có mã 29641, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Hồng Ngự thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đồng Tháp",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_551d7923750e0b1b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Hồng Ngự\", \"code\": \"29955\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Hồng Ngự có mã 29955, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cảm Nhân thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lào Cai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ef894ae551bfb031\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cảm Nhân\", \"code\": \"04726\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cảm Nhân có mã 04726, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ea Kiết thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đắk Lắk",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ee07bab9755f2044\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ea Kiết\", \"code\": \"24265\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ea Kiết có mã 24265, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Bắc Lũng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Bắc Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_18ab50e7cfdb1bd5\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Bắc Lũng\", \"code\": \"07498\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Bắc Lũng có mã 07498, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Khương Đình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hà Nội",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_db81ff35b6663574\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Khương Đình\", \"code\": \"00364\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Khương Đình có mã 00364, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tả Phìn thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lào Cai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_def2f740ced39473\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tả Phìn\", \"code\": \"03013\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tả Phìn có mã 03013, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cần Đăng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh An Giang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_96e62ab21cdf8bd1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cần Đăng\", \"code\": \"30595\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cần Đăng có mã 30595, cấp ward, thuộc Tỉnh An Giang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh An Giang\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Vàm Cỏ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tây Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_13d3a0d60681e47b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Vàm Cỏ\", \"code\": \"28093\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Vàm Cỏ có mã 28093, cấp ward, thuộc Tỉnh Tây Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tây Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ia Le thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Gia Lai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_54674bf38d29eacd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ia Le\", \"code\": \"23986\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ia Le có mã 23986, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admini"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hữu Lũng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lạng Sơn",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_12d19af9f9d0abce\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hữu Lũng\", \"code\": \"06385\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hữu Lũng có mã 06385, cấp ward, thuộc Tỉnh Lạng Sơn. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lạng Sơn\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Mậu Lâm thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d41efab6d7b753e4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mậu Lâm\", \"code\": \"16249\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mậu Lâm có mã 16249, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Thăng Trường thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đà Nẵng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_33233827b437e738\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thăng Trường\", \"code\": \"20836\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thăng Trường có mã 20836, cấp ward, thuộc Thành phố Đà Nẵng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đà Nẵng\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Thới An Đông thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Cần Thơ",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6dc67a51d8b98f85\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Thới An Đông\", \"code\": \"31174\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Thới An Đông có mã 31174, cấp ward, thuộc Thành phố Cần Thơ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Cần Thơ\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Lam Vỹ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thái Nguyên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a1931f6be4e551de\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Lam Vỹ\", \"code\": \"05542\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Lam Vỹ có mã 05542, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Thanh Thủy thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Huế",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_37cd0ee58967b8ef\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Thanh Thủy\", \"code\": \"19969\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Thanh Thủy có mã 19969, cấp ward, thuộc Thành phố Huế. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Huế\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ngũ Hiệp thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đồng Tháp",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_cf77f26f50e717cc\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ngũ Hiệp\", \"code\": \"28516\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ngũ Hiệp có mã 28516, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Tăng Nhơn Phú thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2d6a933818dc87e8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tăng Nhơn Phú\", \"code\": \"26842\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tăng Nhơn Phú có mã 26842, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Xuân Thành thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d94df8e8a8de2438\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Xuân Thành\", \"code\": \"26434\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Xuân Thành có mã 26434, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tà Lài thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_7541be80b61e55b7\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tà Lài\", \"code\": \"26134\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tà Lài có mã 26134, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Tam Thắng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d573d9c5148f6d50\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tam Thắng\", \"code\": \"26526\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tam Thắng có mã 26526, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Phố Bảng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_45f4cdce51dc153d\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phố Bảng\", \"code\": \"00745\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phố Bảng có mã 00745, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hà Linh thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hà Tĩnh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_28f09594055d183a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hà Linh\", \"code\": \"18502\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hà Linh có mã 18502, cấp ward, thuộc Tỉnh Hà Tĩnh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hà Tĩnh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tân Đoàn thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lạng Sơn",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ddeadd141774081d\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tân Đoàn\", \"code\": \"06316\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tân Đoàn có mã 06316, cấp ward, thuộc Tỉnh Lạng Sơn. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lạng Sơn\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hoàng Su Phì thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d95c40092fa15566\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hoàng Su Phì\", \"code\": \"01021\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hoàng Su Phì có mã 01021, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Bình Liêu thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Quảng Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_f2ec3b31e7a7e437\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Bình Liêu\", \"code\": \"06838\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Bình Liêu có mã 06838, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Lương Tài thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Bắc Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_4885ee39c8aba851\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Lương Tài\", \"code\": \"09496\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Lương Tài có mã 09496, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hiệp Mỹ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_8d6c8edba66f11dd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hiệp Mỹ\", \"code\": \"29455\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hiệp Mỹ có mã 29455, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Thiệu Trung thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_26fdbdf399feb316\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thiệu Trung\", \"code\": \"15835\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thiệu Trung có mã 15835, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Trần Phú thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hà Tĩnh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d162fa048aa71259\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Trần Phú\", \"code\": \"18100\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Trần Phú có mã 18100, cấp ward, thuộc Tỉnh Hà Tĩnh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hà Tĩnh\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Bắc Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lâm Đồng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1965cff198883ef5\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Bắc Bình\", \"code\": \"23005\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Bắc Bình có mã 23005, cấp ward, thuộc Tỉnh Lâm Đồng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lâm Đồng\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Sơn Tịnh thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Quảng Ngãi",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d74e829733896e94\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Sơn Tịnh\", \"code\": \"21220\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Sơn Tịnh có mã 21220, cấp ward, thuộc Tỉnh Quảng Ngãi. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Ngãi\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Hiệp Hòa thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Quảng Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_18112a4f120fd0fd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Hiệp Hòa\", \"code\": \"07147\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Hiệp Hòa có mã 07147, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24\","
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tiểu Cần thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_eb896b900ec75090\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tiểu Cần\", \"code\": \"29341\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tiểu Cần có mã 29341, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Bảy Hiền thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_4ecf6e3c7e80df49\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bảy Hiền\", \"code\": \"26983\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bảy Hiền có mã 26983, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Nhơn Trạch thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bfc56d65096c8f6b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Nhơn Trạch\", \"code\": \"26485\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Nhơn Trạch có mã 26485, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\","
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đak Nhau thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_cc131728b8786b2e\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đak Nhau\", \"code\": \"25399\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đak Nhau có mã 25399, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường An Nhơn Bắc thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Gia Lai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a4c5d6062fa9d86a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường An Nhơn Bắc\", \"code\": \"21925\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường An Nhơn Bắc có mã 21925, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hiền Kiệt thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_77734116e320932a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hiền Kiệt\", \"code\": \"14896\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hiền Kiệt có mã 14896, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Biển Động thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Bắc Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_b40674636722ffc8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Biển Động\", \"code\": \"07573\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Biển Động có mã 07573, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Phù Mỹ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Gia Lai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_aed01e22eae4b652\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phù Mỹ\", \"code\": \"21730\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phù Mỹ có mã 21730, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admi"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hương Xuân thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Hà Tĩnh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_89b996f0f9bfffd4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hương Xuân\", \"code\": \"18544\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hương Xuân có mã 18544, cấp ward, thuộc Tỉnh Hà Tĩnh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hà Tĩnh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Yên Tử thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Quảng Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_71ff67787c8d8d77\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Yên Tử\", \"code\": \"06832\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Yên Tử có mã 06832, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24\", \"so"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Mường Ảng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Điện Biên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_5dffa971df518088\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mường Ảng\", \"code\": \"03256\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mường Ảng có mã 03256, cấp ward, thuộc Tỉnh Điện Biên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Điện Biên\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đồng Yên thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_45a16cc14c9f6d7b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đồng Yên\", \"code\": \"01216\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đồng Yên có mã 01216, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Quảng Nguyên thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_5d0d45f004373f8c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Quảng Nguyên\", \"code\": \"01144\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Quảng Nguyên có mã 01144, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Điện Bàn Bắc thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đà Nẵng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_209b1749c86aee6c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Điện Bàn Bắc\", \"code\": \"20557\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Điện Bàn Bắc có mã 20557, cấp ward, thuộc Thành phố Đà Nẵng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đà Nẵng\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đắk Mil thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lâm Đồng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_dae197d0c390380e\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đắk Mil\", \"code\": \"24670\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đắk Mil có mã 24670, cấp ward, thuộc Tỉnh Lâm Đồng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lâm Đồng\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Lục Hồn thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Quảng Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_724d5ba3c76576d8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Lục Hồn\", \"code\": \"06856\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Lục Hồn có mã 06856, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Nhơn Ninh thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tây Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ca2c71a6ccccfa18\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nhơn Ninh\", \"code\": \"27856\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nhơn Ninh có mã 27856, cấp ward, thuộc Tỉnh Tây Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tây Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Đông Sơn thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bf84156b9e074666\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Đông Sơn\", \"code\": \"16378\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Đông Sơn có mã 16378, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cự Đồng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Phú Thọ",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_832988c7efa8e5a7\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cự Đồng\", \"code\": \"08614\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cự Đồng có mã 08614, cấp ward, thuộc Tỉnh Phú Thọ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Phú Thọ\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Hải Tiến thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Ninh Bình",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ad7f0f1d76fe8150\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hải Tiến\", \"code\": \"14218\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hải Tiến có mã 14218, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Măng Bút thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Quảng Ngãi",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6c7653402f8f4b72\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Măng Bút\", \"code\": \"23455\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Măng Bút có mã 23455, cấp ward, thuộc Tỉnh Quảng Ngãi. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Ngãi\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Gia Lộc thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tây Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_e793d2b50cb6e7d9\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Gia Lộc\", \"code\": \"25672\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Gia Lộc có mã 25672, cấp ward, thuộc Tỉnh Tây Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tây Ninh\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cửa Tùng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Quảng Trị",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1d8b927bcac1a35c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cửa Tùng\", \"code\": \"19414\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cửa Tùng có mã 19414, cấp ward, thuộc Tỉnh Quảng Trị. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Trị\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Xuân Lương thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Bắc Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2d728bd3a456d7f6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Xuân Lương\", \"code\": \"07246\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Xuân Lương có mã 07246, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Mỹ Chánh Hòa thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_c523ad0b4c734f6a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mỹ Chánh Hòa\", \"code\": \"29122\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mỹ Chánh Hòa có mã 29122, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cam Hiệp thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Khánh Hòa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_4046e050d466a5d0\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cam Hiệp\", \"code\": \"22435\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cam Hiệp có mã 22435, cấp ward, thuộc Tỉnh Khánh Hòa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Khánh Hòa\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tiên Phước thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đà Nẵng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_8280590826a19767\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tiên Phước\", \"code\": \"20854\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tiên Phước có mã 20854, cấp ward, thuộc Thành phố Đà Nẵng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đà Nẵng\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đại Huệ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Nghệ An",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_3b77056b76fb0d30\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đại Huệ\", \"code\": \"17944\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đại Huệ có mã 17944, cấp ward, thuộc Tỉnh Nghệ An. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Nghệ An\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tằng Loỏng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lào Cai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bc6516542fe66eb3\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tằng Loỏng\", \"code\": \"02908\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tằng Loỏng có mã 02908, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ngọc Đường thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a25ed90efbc61c2a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ngọc Đường\", \"code\": \"00700\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ngọc Đường có mã 00700, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Mỹ Thọ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đồng Tháp",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_0fcca7bd17e2d00a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mỹ Thọ\", \"code\": \"30076\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mỹ Thọ có mã 30076, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Vạn Xuân thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thái Nguyên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_fe149a4fa3483d07\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Vạn Xuân\", \"code\": \"05890\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Vạn Xuân có mã 05890, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Trấn Yên thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lào Cai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1f3c07cd72168927\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Trấn Yên\", \"code\": \"04498\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Trấn Yên có mã 04498, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Xuân Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d48c462fb0714c7f\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Xuân Bình\", \"code\": \"16177\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Xuân Bình có mã 16177, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Bình Cơ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_da89ad209d40a457\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bình Cơ\", \"code\": \"25915\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bình Cơ có mã 25915, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24\","
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Nà Hỳ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Điện Biên",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_77353f0f00e13568\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nà Hỳ\", \"code\": \"03169\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nà Hỳ có mã 03169, cấp ward, thuộc Tỉnh Điện Biên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Điện Biên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Bình Kiến thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đắk Lắk",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_81c7e67c5df1a7a4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bình Kiến\", \"code\": \"22045\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bình Kiến có mã 22045, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Tuy An Đông thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đắk Lắk",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_856f5361c41712fb\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tuy An Đông\", \"code\": \"22120\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tuy An Đông có mã 22120, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Xím Vàng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Sơn La",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_e26515617f66d541\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Xím Vàng\", \"code\": \"03862\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Xím Vàng có mã 03862, cấp ward, thuộc Tỉnh Sơn La. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Sơn La\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ia Boòng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Gia Lai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bfe23a1dad4c39b6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ia Boòng\", \"code\": \"23911\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ia Boòng có mã 23911, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đại Hoàng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Ninh Bình",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_dd3279e8aa724a54\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đại Hoàng\", \"code\": \"14500\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đại Hoàng có mã 14500, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Mậu Duệ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Tuyên Quang",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_affe12dd6964f8da\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mậu Duệ\", \"code\": \"00847\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mậu Duệ có mã 00847, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Ea Tul thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Đắk Lắk",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1beedd378957f35a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ea Tul\", \"code\": \"24277\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ea Tul có mã 24277, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admi"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Hoành Bồ thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Quảng Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_255938dcbebb2956\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Hoành Bồ\", \"code\": \"07030\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Hoành Bồ có mã 07030, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24\","
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đam Rông 3 thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lâm Đồng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_65d9f51a933e50ec\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đam Rông 3\", \"code\": \"24875\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đam Rông 3 có mã 24875, cấp ward, thuộc Tỉnh Lâm Đồng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lâm Đồng\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Long Biên thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hà Nội",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_b6e0710977b8d03e\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Long Biên\", \"code\": \"00145\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Long Biên có mã 00145, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Triệu Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Quảng Trị",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_fc85e758b214b87a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Triệu Bình\", \"code\": \"19645\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Triệu Bình có mã 19645, cấp ward, thuộc Tỉnh Quảng Trị. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Trị\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Công Hải thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Khánh Hòa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1a5393b206b282c6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Công Hải\", \"code\": \"22840\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Công Hải có mã 22840, cấp ward, thuộc Tỉnh Khánh Hòa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Khánh Hòa\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Tam Bình thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_1858f0b33ee1c4a4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tam Bình\", \"code\": \"26803\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tam Bình có mã 26803, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Đào Viên thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Bắc Ninh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_75d6b02493b2798c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Đào Viên\", \"code\": \"09301\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Đào Viên có mã 09301, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \"so"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Lĩnh Toại thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_f602ec57e383fbf8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Lĩnh Toại\", \"code\": \"15298\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Lĩnh Toại có mã 15298, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Kim Tân thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Thanh Hóa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_dbe658dc3c6ac70d\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Kim Tân\", \"code\": \"15187\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Kim Tân có mã 15187, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Ninh Hòa thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Khánh Hòa",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ac530c9e31aa3135\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Ninh Hòa\", \"code\": \"22528\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Ninh Hòa có mã 22528, cấp ward, thuộc Tỉnh Khánh Hòa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Khánh Hòa\", \"snapshotDate\": \"2026-10-24\", \"source_rec"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Mỹ Lộc thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Ninh Bình",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6b62daf1dd8ab021\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Mỹ Lộc\", \"code\": \"13708\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Mỹ Lộc có mã 13708, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Thượng Hà thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Lào Cai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_91f1fb400a4f818e\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thượng Hà\", \"code\": \"02968\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thượng Hà có mã 02968, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Bảo Vinh thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Đồng Nai",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_fe4882c4af1afa04\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bảo Vinh\", \"code\": \"26098\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bảo Vinh có mã 26098, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\", \"so"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Thái Tân thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hải Phòng",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_8440c808ff2d3211\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thái Tân\", \"code\": \"10642\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thái Tân có mã 10642, cấp ward, thuộc Thành phố Hải Phòng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hải Phòng\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Hòa Hưng thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Hồ Chí Minh",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_09b9be0512d4a5d1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Hòa Hưng\", \"code\": \"27163\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Hòa Hưng có mã 27163, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Đất Mũi thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Cà Mau",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_b296189a3a8268f5\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đất Mũi\", \"code\": \"32248\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đất Mũi có mã 32248, cấp ward, thuộc Tỉnh Cà Mau. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Cà Mau\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admi"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Trí Phải thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Cà Mau",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_877842b364ec3f6b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Trí Phải\", \"code\": \"32071\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Trí Phải có mã 32071, cấp ward, thuộc Tỉnh Cà Mau. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Cà Mau\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Phường Ngã Bảy thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Cần Thơ",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_414c3d9162813846\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Ngã Bảy\", \"code\": \"31340\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Ngã Bảy có mã 31340, cấp ward, thuộc Thành phố Cần Thơ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Cần Thơ\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã Cầu Kè thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Tỉnh Vĩnh Long",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_e827a44b31a99ca9\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Cầu Kè\", \"code\": \"29308\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Cầu Kè có mã 29308, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "ward_to_province",
+  "q": "Xã A Lưới 2 thuộc tỉnh nào?",
+  "ok": true,
+  "want": "Thành phố Huế",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2d4af2fe9d6281dc\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã A Lưới 2\", \"code\": \"20044\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã A Lưới 2 có mã 20044, cấp ward, thuộc Thành phố Huế. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Huế\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Sảng Mộc (Tỉnh Thái Nguyên) là gì?",
+  "ok": true,
+  "want": "05719",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_beed12f0bc25829f\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Sảng Mộc\", \"code\": \"05719\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Sảng Mộc có mã 05719, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 05719 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Sảng Mộc",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 05719 là Xã Sảng Mộc, thuộc Tỉnh Thái Nguyên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Nga Thắng (Tỉnh Thanh Hóa) là gì?",
+  "ok": true,
+  "want": "16114",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_17f11d9dc235450f\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nga Thắng\", \"code\": \"16114\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nga Thắng có mã 16114, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 16114 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nga Thắng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 16114 là Xã Nga Thắng, thuộc Tỉnh Thanh Hóa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Hiệp Cường (Tỉnh Hưng Yên) là gì?",
+  "ok": true,
+  "want": "12322",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_534810916c8403d1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hiệp Cường\", \"code\": \"12322\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hiệp Cường có mã 12322, cấp ward, thuộc Tỉnh Hưng Yên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hưng Yên\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 12322 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hiệp Cường",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 12322 là Xã Hiệp Cường, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Thanh Đức (Tỉnh Vĩnh Long) là gì?",
+  "ok": true,
+  "want": "29590",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6c57e312436b0745\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Thanh Đức\", \"code\": \"29590\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Thanh Đức có mã 29590, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 29590 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Thanh Đức",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 29590 là Phường Thanh Đức, thuộc Tỉnh Vĩnh Long. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Điền Lư (Tỉnh Thanh Hóa) là gì?",
+  "ok": true,
+  "want": "14950",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_316b61d74cd9f811\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Điền Lư\", \"code\": \"14950\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Điền Lư có mã 14950, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 14950 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Điền Lư",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 14950 là Xã Điền Lư, thuộc Tỉnh Thanh Hóa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Lạc Dương (Tỉnh Lâm Đồng) là gì?",
+  "ok": true,
+  "want": "24848",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_5dcd6bbc1131bd05\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Lạc Dương\", \"code\": \"24848\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Lạc Dương có mã 24848, cấp ward, thuộc Tỉnh Lâm Đồng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lâm Đồng\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 24848 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Lạc Dương",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 24848 là Xã Lạc Dương, thuộc Tỉnh Lâm Đồng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Thiên Phủ (Tỉnh Thanh Hóa) là gì?",
+  "ok": true,
+  "want": "14908",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_97c241c97a0d3d29\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thiên Phủ\", \"code\": \"14908\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thiên Phủ có mã 14908, cấp ward, thuộc Tỉnh Thanh Hóa. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thanh Hóa\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 14908 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thiên Phủ",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 14908 là Xã Thiên Phủ, thuộc Tỉnh Thanh Hóa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Tân Hiệp (Thành phố Hồ Chí Minh) là gì?",
+  "ok": true,
+  "want": "25920",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_946233ebf737f40b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tân Hiệp\", \"code\": \"25920\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tân Hiệp có mã 25920, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 25920 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Tân Hiệp",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 25920 là Phường Tân Hiệp, thuộc Thành phố Hồ Chí Minh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Nhơn Trạch (Thành phố Đồng Nai) là gì?",
+  "ok": true,
+  "want": "26485",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bfc56d65096c8f6b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Nhơn Trạch\", \"code\": \"26485\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Nhơn Trạch có mã 26485, cấp ward, thuộc Thành phố Đồng Nai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đồng Nai\", \"snapshotDate\": \"2026-10-24\","
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 26485 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Nhơn Trạch",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 26485 là Phường Nhơn Trạch, thuộc Thành phố Đồng Nai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Ea Kar (Tỉnh Đắk Lắk) là gì?",
+  "ok": true,
+  "want": "24373",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2044643367a8df35\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ea Kar\", \"code\": \"24373\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ea Kar có mã 24373, cấp ward, thuộc Tỉnh Đắk Lắk. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đắk Lắk\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admi"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 24373 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ea Kar",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 24373 là Xã Ea Kar, thuộc Tỉnh Đắk Lắk. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Ngọc Sơn (Tỉnh Phú Thọ) là gì?",
+  "ok": true,
+  "want": "05329",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_4076f381511732d5\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ngọc Sơn\", \"code\": \"05329\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ngọc Sơn có mã 05329, cấp ward, thuộc Tỉnh Phú Thọ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Phú Thọ\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 05329 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ngọc Sơn",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 05329 là Xã Ngọc Sơn, thuộc Tỉnh Phú Thọ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Kiến Thụy (Thành phố Hải Phòng) là gì?",
+  "ok": true,
+  "want": "11680",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_ad9ec057ed08292b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Kiến Thụy\", \"code\": \"11680\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Kiến Thụy có mã 11680, cấp ward, thuộc Thành phố Hải Phòng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hải Phòng\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 11680 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Kiến Thụy",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 11680 là Xã Kiến Thụy, thuộc Thành phố Hải Phòng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường An Lạc (Thành phố Hồ Chí Minh) là gì?",
+  "ok": true,
+  "want": "27460",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_995001d49c3b236b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường An Lạc\", \"code\": \"27460\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường An Lạc có mã 27460, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24\", \""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 27460 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường An Lạc",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 27460 là Phường An Lạc, thuộc Thành phố Hồ Chí Minh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Mỏ Vàng (Tỉnh Lào Cai) là gì?",
+  "ok": true,
+  "want": "04450",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d1dfad33cc3727cb\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mỏ Vàng\", \"code\": \"04450\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mỏ Vàng có mã 04450, cấp ward, thuộc Tỉnh Lào Cai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Lào Cai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"ad"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 04450 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mỏ Vàng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 04450 là Xã Mỏ Vàng, thuộc Tỉnh Lào Cai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Châu Lộc (Tỉnh Nghệ An) là gì?",
+  "ok": true,
+  "want": "17056",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6989746ea51d8012\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Châu Lộc\", \"code\": \"17056\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Châu Lộc có mã 17056, cấp ward, thuộc Tỉnh Nghệ An. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Nghệ An\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 17056 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Châu Lộc",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 17056 là Xã Châu Lộc, thuộc Tỉnh Nghệ An. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Toàn Lưu (Tỉnh Hà Tĩnh) là gì?",
+  "ok": true,
+  "want": "18634",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_347bdbb06a5573bd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Toàn Lưu\", \"code\": \"18634\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Toàn Lưu có mã 18634, cấp ward, thuộc Tỉnh Hà Tĩnh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hà Tĩnh\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 18634 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Toàn Lưu",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 18634 là Xã Toàn Lưu, thuộc Tỉnh Hà Tĩnh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Tiên Hưng (Tỉnh Hưng Yên) là gì?",
+  "ok": true,
+  "want": "12754",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a5d3382084bd0d97\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tiên Hưng\", \"code\": \"12754\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tiên Hưng có mã 12754, cấp ward, thuộc Tỉnh Hưng Yên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hưng Yên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 12754 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tiên Hưng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 12754 là Xã Tiên Hưng, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Nhân Nghĩa (Tỉnh Phú Thọ) là gì?",
+  "ok": true,
+  "want": "05290",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d240f597c299dbc2\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nhân Nghĩa\", \"code\": \"05290\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nhân Nghĩa có mã 05290, cấp ward, thuộc Tỉnh Phú Thọ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Phú Thọ\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 05290 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nhân Nghĩa",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 05290 là Xã Nhân Nghĩa, thuộc Tỉnh Phú Thọ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Giao Hưng (Tỉnh Ninh Bình) là gì?",
+  "ok": true,
+  "want": "14179",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_69a78bf962d21249\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Giao Hưng\", \"code\": \"14179\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Giao Hưng có mã 14179, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 14179 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Giao Hưng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 14179 là Xã Giao Hưng, thuộc Tỉnh Ninh Bình. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường An Tường (Tỉnh Tuyên Quang) là gì?",
+  "ok": true,
+  "want": "02512",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_9fd9f5d308765d07\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường An Tường\", \"code\": \"02512\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường An Tường có mã 02512, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 02512 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường An Tường",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 02512 là Phường An Tường, thuộc Tỉnh Tuyên Quang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Vĩnh Phú (Tỉnh Phú Thọ) là gì?",
+  "ok": true,
+  "want": "09154",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_88b22d3a5e889d6a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Vĩnh Phú\", \"code\": \"09154\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Vĩnh Phú có mã 09154, cấp ward, thuộc Tỉnh Phú Thọ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Phú Thọ\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 09154 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Vĩnh Phú",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 09154 là Xã Vĩnh Phú, thuộc Tỉnh Phú Thọ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Tuần Châu (Thành phố Quảng Ninh) là gì?",
+  "ok": true,
+  "want": "06706",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_907d2e36fd2b8476\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tuần Châu\", \"code\": \"06706\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tuần Châu có mã 06706, cấp ward, thuộc Thành phố Quảng Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Quảng Ninh\", \"snapshotDate\": \"2026-10-24"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 06706 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Tuần Châu",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 06706 là Phường Tuần Châu, thuộc Thành phố Quảng Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Bàu Lâm (Thành phố Hồ Chí Minh) là gì?",
+  "ok": true,
+  "want": "26638",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_57c11655bcb71709\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Bàu Lâm\", \"code\": \"26638\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Bàu Lâm có mã 26638, cấp ward, thuộc Thành phố Hồ Chí Minh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hồ Chí Minh\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 26638 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Bàu Lâm",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 26638 là Xã Bàu Lâm, thuộc Thành phố Hồ Chí Minh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Đăk Long (Tỉnh Quảng Ngãi) là gì?",
+  "ok": true,
+  "want": "23368",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_3b1e1db21ea411fb\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Đăk Long\", \"code\": \"23368\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Đăk Long có mã 23368, cấp ward, thuộc Tỉnh Quảng Ngãi. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Quảng Ngãi\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 23368 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đăk Long",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 23368 là Xã Đăk Long, thuộc Tỉnh Quảng Ngãi. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Thanh Liệt (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "00643",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_2137fd9f0b8828e8\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Thanh Liệt\", \"code\": \"00643\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Thanh Liệt có mã 00643, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"so"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 00643 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Thanh Liệt",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 00643 là Phường Thanh Liệt, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Ia Pa (Tỉnh Gia Lai) là gì?",
+  "ok": true,
+  "want": "24022",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_443416e685046312\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ia Pa\", \"code\": \"24022\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ia Pa có mã 24022, cấp ward, thuộc Tỉnh Gia Lai. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Gia Lai\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\"admini"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 24022 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ia Pa",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 24022 là Xã Ia Pa, thuộc Tỉnh Gia Lai. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Mỹ Hương (Thành phố Cần Thơ) là gì?",
+  "ok": true,
+  "want": "31591",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_3b31ddf848f5f2a2\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mỹ Hương\", \"code\": \"31591\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mỹ Hương có mã 31591, cấp ward, thuộc Thành phố Cần Thơ. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Cần Thơ\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 31591 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mỹ Hương",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 31591 là Xã Mỹ Hương, thuộc Thành phố Cần Thơ. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Thanh Lâm (Tỉnh Ninh Bình) là gì?",
+  "ok": true,
+  "want": "13489",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_57dd6b473f697ed3\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thanh Lâm\", \"code\": \"13489\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thanh Lâm có mã 13489, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 13489 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thanh Lâm",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 13489 là Xã Thanh Lâm, thuộc Tỉnh Ninh Bình. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Quyết Thắng (Tỉnh Thái Nguyên) là gì?",
+  "ok": true,
+  "want": "05455",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_fa9f6f5da307f676\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Quyết Thắng\", \"code\": \"05455\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Quyết Thắng có mã 05455, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 05455 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Quyết Thắng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 05455 là Phường Quyết Thắng, thuộc Tỉnh Thái Nguyên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Phú Quới (Tỉnh Vĩnh Long) là gì?",
+  "ok": true,
+  "want": "29611",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_582b96158a674cb6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phú Quới\", \"code\": \"29611\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phú Quới có mã 29611, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 29611 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Phú Quới",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 29611 là Xã Phú Quới, thuộc Tỉnh Vĩnh Long. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Sa Đéc (Tỉnh Đồng Tháp) là gì?",
+  "ok": true,
+  "want": "29905",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_054d218331f9fad1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Sa Đéc\", \"code\": \"29905\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Sa Đéc có mã 29905, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 29905 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Sa Đéc",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 29905 là Phường Sa Đéc, thuộc Tỉnh Đồng Tháp. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Tô Châu (Tỉnh An Giang) là gì?",
+  "ok": true,
+  "want": "30766",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_bb473c4bc612a49d\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Tô Châu\", \"code\": \"30766\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Tô Châu có mã 30766, cấp ward, thuộc Tỉnh An Giang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh An Giang\", \"snapshotDate\": \"2026-10-24\", \"source_record_"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 30766 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Tô Châu",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 30766 là Phường Tô Châu, thuộc Tỉnh An Giang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Bạch Mai (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "00292",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_e0964940fcb370fd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bạch Mai\", \"code\": \"00292\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bạch Mai có mã 00292, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 00292 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Bạch Mai",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 00292 là Phường Bạch Mai, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Vân Hà (Thành phố Bắc Ninh) là gì?",
+  "ok": true,
+  "want": "07798",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_46b0d54fb58ee1e1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Vân Hà\", \"code\": \"07798\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Vân Hà có mã 07798, cấp ward, thuộc Thành phố Bắc Ninh. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Bắc Ninh\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 07798 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Vân Hà",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 07798 là Phường Vân Hà, thuộc Thành phố Bắc Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Phúc Lợi (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "00136",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_63c2b7fa28eccc51\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Phúc Lợi\", \"code\": \"00136\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Phúc Lợi có mã 00136, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 00136 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Phúc Lợi",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 00136 là Phường Phúc Lợi, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Nguyễn Huệ (Tỉnh Cao Bằng) là gì?",
+  "ok": true,
+  "want": "01699",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_6aa550b5b4ebb8a7\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nguyễn Huệ\", \"code\": \"01699\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nguyễn Huệ có mã 01699, cấp ward, thuộc Tỉnh Cao Bằng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Cao Bằng\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 01699 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nguyễn Huệ",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 01699 là Xã Nguyễn Huệ, thuộc Tỉnh Cao Bằng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Thiên Trường (Tỉnh Ninh Bình) là gì?",
+  "ok": true,
+  "want": "13684",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_016fd034532a45ab\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Thiên Trường\", \"code\": \"13684\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Thiên Trường có mã 13684, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"so"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 13684 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Thiên Trường",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 13684 là Phường Thiên Trường, thuộc Tỉnh Ninh Bình. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Sơn Vĩ (Tỉnh Tuyên Quang) là gì?",
+  "ok": true,
+  "want": "00778",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_38898c1f49c54143\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Sơn Vĩ\", \"code\": \"00778\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Sơn Vĩ có mã 00778, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 00778 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Sơn Vĩ",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 00778 là Xã Sơn Vĩ, thuộc Tỉnh Tuyên Quang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Lam Vỹ (Tỉnh Thái Nguyên) là gì?",
+  "ok": true,
+  "want": "05542",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_a1931f6be4e551de\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Lam Vỹ\", \"code\": \"05542\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Lam Vỹ có mã 05542, cấp ward, thuộc Tỉnh Thái Nguyên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Thái Nguyên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 05542 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Lam Vỹ",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 05542 là Xã Lam Vỹ, thuộc Tỉnh Thái Nguyên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Kim Bảng (Tỉnh Nghệ An) là gì?",
+  "ok": true,
+  "want": "17791",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_cd60a1ca29d888f1\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Kim Bảng\", \"code\": \"17791\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Kim Bảng có mã 17791, cấp ward, thuộc Tỉnh Nghệ An. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Nghệ An\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 17791 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Kim Bảng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 17791 là Xã Kim Bảng, thuộc Tỉnh Nghệ An. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Nam Đông (Thành phố Huế) là gì?",
+  "ok": true,
+  "want": "20179",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_8c26f9ce00879a67\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nam Đông\", \"code\": \"20179\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nam Đông có mã 20179, cấp ward, thuộc Thành phố Huế. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Huế\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 20179 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nam Đông",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 20179 là Xã Nam Đông, thuộc Thành phố Huế. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Chiềng La (Tỉnh Sơn La) là gì?",
+  "ok": true,
+  "want": "03754",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_e7c3297f37940c5c\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Chiềng La\", \"code\": \"03754\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Chiềng La có mã 03754, cấp ward, thuộc Tỉnh Sơn La. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Sơn La\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 03754 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Chiềng La",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 03754 là Xã Chiềng La, thuộc Tỉnh Sơn La. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Yên Nghĩa (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "09562",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d793fd9c495a2999\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Yên Nghĩa\", \"code\": \"09562\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Yên Nghĩa có mã 09562, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 09562 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Yên Nghĩa",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 09562 là Phường Yên Nghĩa, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Nông Sơn (Thành phố Đà Nẵng) là gì?",
+  "ok": true,
+  "want": "20656",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_78f94600786c40c2\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Nông Sơn\", \"code\": \"20656\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Nông Sơn có mã 20656, cấp ward, thuộc Thành phố Đà Nẵng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đà Nẵng\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 20656 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nông Sơn",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 20656 là Xã Nông Sơn, thuộc Thành phố Đà Nẵng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Mường Bám (Tỉnh Sơn La) là gì?",
+  "ok": true,
+  "want": "03760",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_3058e0d8af8098cf\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mường Bám\", \"code\": \"03760\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mường Bám có mã 03760, cấp ward, thuộc Tỉnh Sơn La. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Sơn La\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 03760 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Bám",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 03760 là Xã Mường Bám, thuộc Tỉnh Sơn La. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Hàm Yên (Tỉnh Tuyên Quang) là gì?",
+  "ok": true,
+  "want": "02374",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_c664aa51aefa295b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hàm Yên\", \"code\": \"02374\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hàm Yên có mã 02374, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 02374 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hàm Yên",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 02374 là Xã Hàm Yên, thuộc Tỉnh Tuyên Quang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Hưng Nhượng (Tỉnh Vĩnh Long) là gì?",
+  "ok": true,
+  "want": "29044",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_eaf7f309506213de\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Hưng Nhượng\", \"code\": \"29044\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Hưng Nhượng có mã 29044, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 29044 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hưng Nhượng",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 29044 là Xã Hưng Nhượng, thuộc Tỉnh Vĩnh Long. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Thanh Hà (Thành phố Hải Phòng) là gì?",
+  "ok": true,
+  "want": "10813",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_f9101711d71fb846\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Thanh Hà\", \"code\": \"10813\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Thanh Hà có mã 10813, cấp ward, thuộc Thành phố Hải Phòng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hải Phòng\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 10813 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thanh Hà",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 10813 là Xã Thanh Hà, thuộc Thành phố Hải Phòng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Phước Hiệp (Thành phố Đà Nẵng) là gì?",
+  "ok": true,
+  "want": "20728",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_157ed285af22e4f4\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phước Hiệp\", \"code\": \"20728\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phước Hiệp có mã 20728, cấp ward, thuộc Thành phố Đà Nẵng. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Đà Nẵng\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 20728 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Phước Hiệp",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 20728 là Xã Phước Hiệp, thuộc Thành phố Đà Nẵng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Tiền Hải (Tỉnh Hưng Yên) là gì?",
+  "ok": true,
+  "want": "12970",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_b016d866c73c7d69\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tiền Hải\", \"code\": \"12970\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tiền Hải có mã 12970, cấp ward, thuộc Tỉnh Hưng Yên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hưng Yên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 12970 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tiền Hải",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 12970 là Xã Tiền Hải, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Phong Doanh (Tỉnh Ninh Bình) là gì?",
+  "ok": true,
+  "want": "13822",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_d4ef6748953c3083\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Phong Doanh\", \"code\": \"13822\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Phong Doanh có mã 13822, cấp ward, thuộc Tỉnh Ninh Bình. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Ninh Bình\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 13822 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Phong Doanh",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 13822 là Xã Phong Doanh, thuộc Tỉnh Ninh Bình. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Bình Đức (Tỉnh An Giang) là gì?",
+  "ok": true,
+  "want": "30292",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_94cda2d7bc6944cd\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Bình Đức\", \"code\": \"30292\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Bình Đức có mã 30292, cấp ward, thuộc Tỉnh An Giang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh An Giang\", \"snapshotDate\": \"2026-10-24\", \"source_recor"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 30292 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Bình Đức",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 30292 là Phường Bình Đức, thuộc Tỉnh An Giang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Hồng Hà (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "00097",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_97f003d3dfedbfe3\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Hồng Hà\", \"code\": \"00097\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Hồng Hà có mã 00097, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"source_r"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 00097 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Hồng Hà",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 00097 là Phường Hồng Hà, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Tân Thành Bình (Tỉnh Vĩnh Long) là gì?",
+  "ok": true,
+  "want": "28921",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_9896cd02b6e29431\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tân Thành Bình\", \"code\": \"28921\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tân Thành Bình có mã 28921, cấp ward, thuộc Tỉnh Vĩnh Long. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Vĩnh Long\", \"snapshotDate\": \"2026-10-24\", \"source"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 28921 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tân Thành Bình",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 28921 là Xã Tân Thành Bình, thuộc Tỉnh Vĩnh Long. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Tân Hương (Tỉnh Đồng Tháp) là gì?",
+  "ok": true,
+  "want": "28525",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_95b2f00fa21c8dff\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tân Hương\", \"code\": \"28525\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tân Hương có mã 28525, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 28525 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tân Hương",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 28525 là Xã Tân Hương, thuộc Tỉnh Đồng Tháp. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Tân Hộ Cơ (Tỉnh Đồng Tháp) là gì?",
+  "ok": true,
+  "want": "29929",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_292b103963a8698a\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Tân Hộ Cơ\", \"code\": \"29929\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Tân Hộ Cơ có mã 29929, cấp ward, thuộc Tỉnh Đồng Tháp. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Đồng Tháp\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 29929 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tân Hộ Cơ",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 29929 là Xã Tân Hộ Cơ, thuộc Tỉnh Đồng Tháp. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Chợ Vàm (Tỉnh An Giang) là gì?",
+  "ok": true,
+  "want": "30409",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_b9938e8f9d588aba\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Chợ Vàm\", \"code\": \"30409\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Chợ Vàm có mã 30409, cấp ward, thuộc Tỉnh An Giang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh An Giang\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": [\""
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 30409 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Chợ Vàm",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 30409 là Xã Chợ Vàm, thuộc Tỉnh An Giang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Ngọc Lâm (Tỉnh Hưng Yên) là gì?",
+  "ok": true,
+  "want": "12517",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_f10d8d8a58b60df6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Ngọc Lâm\", \"code\": \"12517\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Ngọc Lâm có mã 12517, cấp ward, thuộc Tỉnh Hưng Yên. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Hưng Yên\", \"snapshotDate\": \"2026-10-24\", \"source_record_ids\": "
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 12517 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ngọc Lâm",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 12517 là Xã Ngọc Lâm, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Xã Mê Linh (Thành phố Hà Nội) là gì?",
+  "ok": true,
+  "want": "09022",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_98d7bdc39aa9b8f6\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Xã Mê Linh\", \"code\": \"09022\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Xã Mê Linh có mã 09022, cấp ward, thuộc Thành phố Hà Nội. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Thành phố Hà Nội\", \"snapshotDate\": \"2026-10-24\", \"source_record_id"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 09022 là đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mê Linh",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 09022 là Xã Mê Linh, thuộc Thành phố Hà Nội. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "ward_code",
+  "q": "Mã của Phường Nông Tiến (Tỉnh Tuyên Quang) là gì?",
+  "ok": true,
+  "want": "02212",
+  "status": "answered (evidence only)",
+  "query": "08_entity_facts",
+  "answer": "[{\"entity\": \"https://w3id.org/vn-assistant/resource/ward_18dca57ebc7d695b\", \"type\": \"https://w3id.org/vn-assistant/ontology#Ward\", \"name\": \"Phường Nông Tiến\", \"code\": \"02212\", \"description\": \"Theo danh mục được thu thập ngày 2026-10-24, Phường Nông Tiến có mã 02212, cấp ward, thuộc Tỉnh Tuyên Quang. Mốc snapshot: 2026-10-24.\", \"provinceName\": \"Tỉnh Tuyên Quang\", \"snapshotDate\": \"2026-10-24\", \"sour"
+ },
+ {
+  "group": "code_to_ward",
+  "q": "Mã 02212 là đơn vị nào?",
+  "ok": true,
+  "want": "Phường Nông Tiến",
+  "status": "answered",
+  "query": "03_unit_by_code",
+  "answer": "Mã hành chính 02212 là Phường Nông Tiến, thuộc Tỉnh Tuyên Quang. Thông tin theo danh mục ngày 24/10/2026. [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Nghi Tiến sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hải Lộc",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Nghi Tiến trở thành Xã Hải Lộc (mã 17833). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Ngọc Chiến sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ngọc Chiến",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Xã Ngọc Chiến chuyển một phần địa bàn về Xã Ngọc Chiến (mã 03820). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Đàm Thuỷ sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đàm Thủy",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Đàm Thuỷ trở thành Xã Đàm Thủy (mã 01501). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Gia Cát sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Kỳ Lừa",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Gia Cát trở thành Phường Kỳ Lừa (mã 06187). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Vĩnh Ngươn sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Châu Đốc",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Vĩnh Ngươn trở thành Phường Châu Đốc (mã 30316). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Tam Sơn sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Tam Sơn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Tam Sơn vẫn giữ tên (mã 09370). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Tênh Phông sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Quài Tở",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Tênh Phông trở thành Xã Quài Tở (mã 03295). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Sa Loong sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Sa Loong",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Sa Loong vẫn giữ tên (mã 23392). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Trạm Tấu sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hạnh Phúc",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Trạm Tấu trở thành Xã Hạnh Phúc (mã 04585). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Lũng Cao sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Cổ Lũng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Lũng Cao trở thành Xã Cổ Lũng (mã 14959). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Minh Xuân sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Lục Yên",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Minh Xuân trở thành Xã Lục Yên (mã 04303). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Ea M'nang sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Ea M’Droh",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Ea M'nang trở thành Xã Ea M’Droh (mã 24286). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Vọng Đông sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Óc Eo",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Vọng Đông trở thành Xã Óc Eo (mã 30688). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Chánh Phú Hòa sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Chánh Phú Hòa",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Chánh Phú Hòa vẫn giữ tên (mã 25837). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Lộc Quang sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Lộc Quang",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Lộc Quang vẫn giữ tên (mã 25292). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Mường Chiềng sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đức Nhàn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Mường Chiềng trở thành Xã Đức Nhàn (mã 04846). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Chiềng Khay sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Chiên",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Chiềng Khay trở thành Xã Mường Chiên (mã 03688). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Đình Lập sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đình Lập",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Đình Lập vẫn giữ tên (mã 06613). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Nghĩa Hải sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nghĩa Lâm",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Nghĩa Hải trở thành Xã Nghĩa Lâm (mã 13957). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Văn Lợi sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Minh Hợp",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Văn Lợi trở thành Xã Minh Hợp (mã 17071). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Khao Mang sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Khao Mang",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Khao Mang vẫn giữ tên (mã 04465). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Hòa Tâm sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hòa Xuân",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Hòa Tâm trở thành Xã Hòa Xuân (mã 22291). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Mậu Duệ sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mậu Duệ",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Mậu Duệ vẫn giữ tên (mã 00847). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Quang Phong sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Thái Hòa",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Quang Phong trở thành Phường Thái Hòa (mã 16939). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Trực Mỹ sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Quang Hưng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Trực Mỹ trở thành Xã Quang Hưng (mã 14062). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Đắk Búk So sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tuy Đức",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Đắk Búk So trở thành Xã Tuy Đức (mã 24739). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Púng Tra sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nậm Lầu",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Púng Tra trở thành Xã Nậm Lầu (mã 03784). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Mường Mùn sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Mùn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Mường Mùn vẫn giữ tên (mã 03268). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Hữu Khánh sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Lộc Bình",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Hữu Khánh trở thành Xã Lộc Bình (mã 06529). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Quỳnh Tam sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Quỳnh Tam",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Quỳnh Tam vẫn giữ tên (mã 17149). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Mường Nhé sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Nhé",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Mường Nhé vẫn giữ tên (mã 03160). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Na Hối sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Bắc Hà",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Na Hối trở thành Xã Bắc Hà (mã 02839). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Bảo Lý sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Phú Bình",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Bảo Lý trở thành Xã Phú Bình (mã 05908). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Yên Trường sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Yên Trường",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Yên Trường vẫn giữ tên (mã 15421). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Nga Phú sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Nga An",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Nga Phú trở thành Xã Nga An (mã 16144). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Pá Ma Pha Khinh sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Giôn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Pá Ma Pha Khinh trở thành Xã Mường Giôn (mã 03694). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Cẩm Minh sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Cẩm Lạc",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Cẩm Minh trở thành Xã Cẩm Lạc (mã 18748). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Him Lam sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Điện Biên Phủ",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Him Lam trở thành Phường Điện Biên Phủ (mã 03127). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Vân Tảo sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hồng Vân",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Vân Tảo trở thành Xã Hồng Vân (mã 10210). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Bản Máy sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Bản Máy",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Bản Máy vẫn giữ tên (mã 01024). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Hạ Hoà sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hạ Hòa",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Hạ Hoà trở thành Xã Hạ Hòa (mã 08053). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã SRó sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã SRó",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã SRó vẫn giữ tên (mã 23839). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Gia Bình sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Gia Bình",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Gia Bình trở thành Xã Gia Bình (mã 09454). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Sơn Trà sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tây Trà",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Sơn Trà trở thành Xã Tây Trà (mã 21154). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Vũ Phúc sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Vũ Phúc",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Vũ Phúc trở thành Phường Vũ Phúc (mã 12466). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Tân An Luông sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Trung Hiệp",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Tân An Luông trở thành Xã Trung Hiệp (mã 29683). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Yên Nghiệp sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đại Đồng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Yên Nghiệp trở thành Xã Đại Đồng (mã 05347). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Mường So sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Phong Thổ",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Mường So trở thành Xã Phong Thổ (mã 03549). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Bến Cầu sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Bến Cầu",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Bến Cầu trở thành Xã Bến Cầu (mã 25681). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Tam Trà sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tam Mỹ",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Tam Trà trở thành Xã Tam Mỹ (mã 21004). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Suối Tiên sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Suối Hiệp",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Suối Tiên trở thành Xã Suối Hiệp (mã 22702). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Đốc Binh Kiều sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đốc Binh Kiều",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Đốc Binh Kiều vẫn giữ tên (mã 30061). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Lộc Tiến sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Chân Mây - Lăng Cô",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Lộc Tiến trở thành Xã Chân Mây - Lăng Cô (mã 20137). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Hạnh Dịch sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tiền Phong",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Hạnh Dịch trở thành Xã Tiền Phong (mã 16750). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Thạch Yên sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Mường Thàng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Thạch Yên trở thành Xã Mường Thàng (mã 05116). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Đoan Hạ sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thanh Thủy",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Đoan Hạ trở thành Xã Thanh Thủy (mã 08674). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Hưng Thạnh sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Cái Răng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Hưng Thạnh trở thành Phường Cái Răng (mã 31186). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Long Đống sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "xã Bắc Sơn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Long Đống trở thành xã Bắc Sơn (mã 06325). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Nông Trường Việt Lâm sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Vị Xuyên",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Nông Trường Việt Lâm trở thành Xã Vị Xuyên (mã 00913). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Vân Phú sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Vân Phú",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Vân Phú vẫn giữ tên (mã 07918). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Liên Sơn sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Liên Sơn Lắk",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Liên Sơn trở thành Xã Liên Sơn Lắk (mã 24580). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Cư Lễ sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Trần Phú",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Cư Lễ trở thành Xã Trần Phú (mã 02176). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Pú Nhung sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Pú Nhung",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Pú Nhung vẫn giữ tên (mã 03260). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Bà Gia sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Đạ Huoai 3",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Xã Bà Gia chuyển một phần địa bàn về Xã Đạ Huoai 3 (mã 25114). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Bàn Giản sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Liên Hòa",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Bàn Giản trở thành Xã Liên Hòa (mã 08812). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Phương Công sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tây Tiền Hải",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Phương Công trở thành Xã Tây Tiền Hải (mã 13039). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Trung Đông sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Cổ Lễ",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Trung Đông trở thành Xã Cổ Lễ (mã 14026). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Giang Điền sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Trảng Bom",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Giang Điền trở thành Xã Trảng Bom (mã 26248). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Bình Tấn sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Bình Thành",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Bình Tấn trở thành Xã Bình Thành (mã 30163). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường V sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Vị Tân",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường V trở thành Phường Vị Tân (mã 31333). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Vạn Phái sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thành Công",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Vạn Phái trở thành Xã Thành Công (mã 05881). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Tràng Đà sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Nông Tiến",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Tràng Đà trở thành Phường Nông Tiến (mã 02212). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Hoài Hải sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Hoài Nhơn Đông",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Hoài Hải trở thành Phường Hoài Nhơn Đông (mã 21670). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Hội Hoan sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hội Hoan",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Hội Hoan vẫn giữ tên (mã 06151). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Thị trấn Thiên Cầm sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Thiên Cầm",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Thị trấn Thiên Cầm trở thành Xã Thiên Cầm (mã 18676). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Ea Trul sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Hòa Sơn",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Ea Trul trở thành Xã Hòa Sơn (mã 24472). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã An Khương sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Tân Hưng",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã An Khương trở thành Xã Tân Hưng (mã 25345). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Trà Ka sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Trà Giáp",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Trà Ka trở thành Xã Trà Giáp (mã 20929). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Xã Trung Hội sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Xã Trung Hội",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Xã Trung Hội vẫn giữ tên (mã 05581). [1]"
+ },
+ {
+  "group": "old_ward_to_new",
+  "q": "Phường Bồ Xuyên sau sắp xếp thuộc đơn vị nào?",
+  "ok": true,
+  "want": "Phường Thái Bình",
+  "status": "answered",
+  "query": "04_merger_history",
+  "answer": "Sau sắp xếp, Phường Bồ Xuyên trở thành Phường Thái Bình (mã 13225). [1]"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Đông Giang bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Bến Hiên | Xã Sông Kôn | Xã Sông Vàng | Xã Đông Giang",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Đông Giang không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Đông Giang nay thuộc 4 đơn vị: Xã Bến Hiên, Xã Sông Kôn, Xã Sông Vàng, Xã Đông Giang. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Ka Dăng trở thành Xã Bến Hiên (mã 20494). [1]\n• Sau sắp xếp, Xã Mà Cooi trở thành Xã Bến Hiên (mã 20494). [2]\n• Sau sắp xếp, Xã A Ting trở thành Xã Sông Kôn (mã 20476). [3]\n• Sau"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tân Yên bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Phường Đa Mai | Xã Ngọc Thiện | Xã Nhã Nam | Xã Phúc Hòa | Xã Quang Trung | Xã Tân Yên",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tân Yên không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tân Yên nay thuộc 6 đơn vị: Phường Đa Mai, Xã Ngọc Thiện, Xã Nhã Nam, Xã Phúc Hòa, Xã Quang Trung, Xã Tân Yên. Chi tiết chuyển đổi (15 trong 19 bản ghi):\n• Sau sắp xếp, Xã Quế Nham trở thành Phường Đa Mai (mã 07228). [1]\n• Sau sắp xếp, Xã Ngọc Châu trở thành Xã Ngọc Thiện (mã 07351). [2]\n• Sau sắp xếp, Xã"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Xín Mần bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Khuôn Lùng | Xã Nấm Dẩn | Xã Pà Vầy Sủ | Xã Quảng Nguyên | Xã Trung Thịnh | Xã Xín Mần",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Xín Mần không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Xín Mần nay thuộc 6 đơn vị: Xã Khuôn Lùng, Xã Nấm Dẩn, Xã Pà Vầy Sủ, Xã Quảng Nguyên, Xã Trung Thịnh, Xã Xín Mần. Chi tiết chuyển đổi (15 trong 18 bản ghi):\n• Sau sắp xếp, Xã Khuôn Lùng vẫn giữ tên (mã 01147). [1]\n• Sau sắp xếp, Xã Nà Chì trở thành Xã Khuôn Lùng (mã 01147). [2]\n• Sau sắp xếp, Xã Chế Là tr"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Gia Lộc bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Phường Thạch Khôi | Xã Gia Lộc | Xã Gia Phúc | Xã Trường Tân | Xã Yết Kiêu",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Gia Lộc không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Gia Lộc nay thuộc 5 đơn vị: Phường Thạch Khôi, Xã Gia Lộc, Xã Gia Phúc, Xã Trường Tân, Xã Yết Kiêu. Chi tiết chuyển đổi (15 trong 22 bản ghi):\n• Xã Thống Nhất chuyển một phần địa bàn về Phường Thạch Khôi (mã 11002). [1]\n• Thị trấn Gia Lộc chuyển một phần địa bàn về Xã Gia Lộc (mã 10999). [2]\n• Xã Gia Phúc"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Ba Chẽ bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Ba Chẽ | Xã Kỳ Thượng | Xã Lương Minh",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Ba Chẽ không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Ba Chẽ nay thuộc 3 đơn vị: Xã Ba Chẽ, Xã Kỳ Thượng, Xã Lương Minh. Chi tiết chuyển đổi:\n• Sau sắp xếp, Thị trấn Ba Chẽ trở thành Xã Ba Chẽ (mã 06970). [1]\n• Sau sắp xếp, Xã Nam Sơn trở thành Xã Ba Chẽ (mã 06970). [2]\n• Sau sắp xếp, Xã Thanh Sơn trở thành Xã Ba Chẽ (mã 06970). [3]\n• Sau sắp xếp, Xã Đồn Đạc "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tân Phú Đông bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Tân Phú Đông | Xã Tân Thới",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tân Phú Đông không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tân Phú Đông nay thuộc 2 đơn vị: Xã Tân Phú Đông, Xã Tân Thới. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Phú Thạnh trở thành Xã Tân Phú Đông (mã 28696). [1]\n• Sau sắp xếp, Xã Phú Tân trở thành Xã Tân Phú Đông (mã 28696). [2]\n• Sau sắp xếp, Xã Phú Đông trở thành Xã Tân Phú Đông (mã 28696). [3]\n• Sau sắp "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tủa Chùa bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Sáng Nhè | Xã Sín Chải | Xã Sính Phình | Xã Tủa Chùa | Xã Tủa Thàng",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tủa Chùa không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tủa Chùa nay thuộc 5 đơn vị: Xã Sáng Nhè, Xã Sín Chải, Xã Sính Phình, Xã Tủa Chùa, Xã Tủa Thàng. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Mường Đun trở thành Xã Sáng Nhè (mã 03244). [1]\n• Sau sắp xếp, Xã Sáng Nhè vẫn giữ tên (mã 03244). [2]\n• Sau sắp xếp, Xã Lao Xả Phình trở thành Xã Sín Chải (mã 03226). ["
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Diên Khánh bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Diên Khánh | Xã Diên Lâm | Xã Diên Lạc | Xã Diên Thọ | Xã Diên Điền | Xã Suối Hiệp",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Diên Khánh không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Diên Khánh nay thuộc 6 đơn vị: Xã Diên Khánh, Xã Diên Lâm, Xã Diên Lạc, Xã Diên Thọ, Xã Diên Điền, Xã Suối Hiệp. Chi tiết chuyển đổi (15 trong 17 bản ghi):\n• Sau sắp xếp, Thị trấn Diên Khánh trở thành Xã Diên Khánh (mã 22651). [1]\n• Sau sắp xếp, Xã Diên An trở thành Xã Diên Khánh (mã 22651). [2]\n• Sau "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Lương Tài bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Lâm Thao | Xã Lương Tài | Xã Trung Chính | Xã Trung Kênh",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Lương Tài không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Lương Tài nay thuộc 4 đơn vị: Xã Lâm Thao, Xã Lương Tài, Xã Trung Chính, Xã Trung Kênh. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Bình Định trở thành Xã Lâm Thao (mã 09529). [1]\n• Sau sắp xếp, Xã Lâm Thao vẫn giữ tên (mã 09529). [2]\n• Sau sắp xếp, Xã Quảng Phú trở thành Xã Lâm Thao (mã 09529). [3]\n• Sau sắ"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Hải Hà bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Cái Chiên | Xã Quảng Hà | Xã Quảng Đức | Xã Đường Hoa",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Hải Hà không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Hải Hà nay thuộc 4 đơn vị: Xã Cái Chiên, Xã Quảng Hà, Xã Quảng Đức, Xã Đường Hoa. Chi tiết chuyển đổi:\n• Xã Cái Chiên chuyển một phần địa bàn về Xã Cái Chiên (mã 06967). [1]\n• Sau sắp xếp, Thị trấn Quảng Hà trở thành Xã Quảng Hà (mã 06922). [2]\n• Sau sắp xếp, Xã Quảng Chính trở thành Xã Quảng Hà (mã 06922)"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Thành phố Hải Dương bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Phường Hải Dương | Phường Lê Thanh Nghị | Phường Nam Đồng | Phường Thành Đông | Phường Thạch Khôi | Phường Tân Hưng | Phường Tứ Minh | Phường Việt Hòa | Phường Ái Quốc",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Thành phố Hải Dương không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Thành phố Hải Dương nay thuộc 9 đơn vị: Phường Hải Dương, Phường Lê Thanh Nghị, Phường Nam Đồng, Phường Thành Đông, Phường Thạch Khôi, Phường Tân Hưng, Phường Tứ Minh, Phường Việt Hòa, Phường Ái Quốc. Chi tiết chuyển đổi (15 trong 26 bản ghi):\n• Sau sắp xếp, Phường Ngọc Châu trở thành Phường Hải Dương (mã"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Gia Bình bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Cao Đức | Xã Gia Bình | Xã Nhân Thắng | Xã Đông Cứu | Xã Đại Lai",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Gia Bình không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Gia Bình nay thuộc 5 đơn vị: Xã Cao Đức, Xã Gia Bình, Xã Nhân Thắng, Xã Đông Cứu, Xã Đại Lai. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Cao Đức vẫn giữ tên (mã 09466). [1]\n• Sau sắp xếp, Xã Vạn Ninh trở thành Xã Cao Đức (mã 09466). [2]\n• Sau sắp xếp, Thị trấn Gia Bình trở thành Xã Gia Bình (mã 09454). [3]\n•"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Mai Châu bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Bao La | Xã Mai Châu | Xã Mai Hạ | Xã Pà Cò | Xã Tân Mai",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Mai Châu không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Mai Châu nay thuộc 5 đơn vị: Xã Bao La, Xã Mai Châu, Xã Mai Hạ, Xã Pà Cò, Xã Tân Mai. Chi tiết chuyển đổi (15 trong 17 bản ghi):\n• Sau sắp xếp, Xã Bao La vẫn giữ tên (mã 05245). [1]\n• Sau sắp xếp, Xã Mai Hịch trở thành Xã Bao La (mã 05245). [2]\n• Sau sắp xếp, Xã Săm Khóe trở thành Xã Bao La (mã 05245). ["
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tiên Phước bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Lãnh Ngọc | Xã Sơn Cẩm Hà | Xã Thạnh Bình | Xã Tiên Phước",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tiên Phước không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tiên Phước nay thuộc 4 đơn vị: Xã Lãnh Ngọc, Xã Sơn Cẩm Hà, Xã Thạnh Bình, Xã Tiên Phước. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Tiên Hiệp trở thành Xã Lãnh Ngọc (mã 20875). [1]\n• Sau sắp xếp, Xã Tiên Lãnh trở thành Xã Lãnh Ngọc (mã 20875). [2]\n• Sau sắp xếp, Xã Tiên Ngọc trở thành Xã Lãnh Ngọc (mã 208"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Khánh Vĩnh bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Bắc Khánh Vĩnh | Xã Khánh Vĩnh | Xã Nam Khánh Vĩnh | Xã Trung Khánh Vĩnh | Xã Tây Khánh Vĩnh",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Khánh Vĩnh không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Khánh Vĩnh nay thuộc 5 đơn vị: Xã Bắc Khánh Vĩnh, Xã Khánh Vĩnh, Xã Nam Khánh Vĩnh, Xã Trung Khánh Vĩnh, Xã Tây Khánh Vĩnh. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Khánh Bình trở thành Xã Bắc Khánh Vĩnh (mã 22615). [1]\n• Sau sắp xếp, Xã Khánh Đông trở thành Xã Bắc Khánh Vĩnh (mã 22615). [2]\n• Sau sắp xế"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Thị xã Kiến Tường bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Phường Kiến Tường | Xã Bình Hiệp | Xã Tuyên Thạnh",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Thị xã Kiến Tường không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Thị xã Kiến Tường nay thuộc 3 đơn vị: Phường Kiến Tường, Xã Bình Hiệp, Xã Tuyên Thạnh. Chi tiết chuyển đổi:\n• Sau sắp xếp, Phường 1 trở thành Phường Kiến Tường (mã 27787). [1]\n• Sau sắp xếp, Phường 2 trở thành Phường Kiến Tường (mã 27787). [2]\n• Sau sắp xếp, Phường 3 trở thành Phường Kiến Tường (mã 27787). "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện An Minh bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã An Minh | Xã Tân Thạnh | Xã Vân Khánh | Xã Đông Hòa | Xã Đông Hưng",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện An Minh không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện An Minh nay thuộc 5 đơn vị: Xã An Minh, Xã Tân Thạnh, Xã Vân Khánh, Xã Đông Hòa, Xã Đông Hưng. Chi tiết chuyển đổi:\n• Sau sắp xếp, Thị trấn Thứ Mười Một trở thành Xã An Minh (mã 31018). [1]\n• Sau sắp xếp, Xã Đông Hưng trở thành Xã An Minh (mã 31018). [2]\n• Sau sắp xếp, Xã Đông Hưng B trở thành Xã An Minh "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Mỹ Tú bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Long Hưng | Xã Mỹ Hương | Xã Mỹ Phước | Xã Mỹ Tú",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Mỹ Tú không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Mỹ Tú nay thuộc 4 đơn vị: Xã Long Hưng, Xã Mỹ Hương, Xã Mỹ Phước, Xã Mỹ Tú. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Hưng Phú trở thành Xã Long Hưng (mã 31579). [1]\n• Sau sắp xếp, Xã Long Hưng vẫn giữ tên (mã 31579). [2]\n• Sau sắp xếp, Xã Mỹ Hương vẫn giữ tên (mã 31591). [3]\n• Sau sắp xếp, Xã Phú Mỹ trở thành"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Lắk bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Krông Nô | Xã Liên Sơn Lắk | Xã Nam Ka | Xã Đắk Liêng | Xã Đắk Phơi",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Lắk không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Lắk nay thuộc 5 đơn vị: Xã Krông Nô, Xã Liên Sơn Lắk, Xã Nam Ka, Xã Đắk Liêng, Xã Đắk Phơi. Chi tiết chuyển đổi:\n• Xã Krông Nô chuyển một phần địa bàn về Xã Krông Nô (mã 24604). [1]\n• Sau sắp xếp, Thị trấn Liên Sơn trở thành Xã Liên Sơn Lắk (mã 24580). [2]\n• Sau sắp xếp, Xã Bông Krang trở thành Xã Liên Sơn Lắ"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Mê Linh bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Liên Minh | Xã Mê Linh | Xã Quang Minh | Xã Thiên Lộc | Xã Tiến Thắng | Xã Yên Lãng | Xã Ô Diên",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Mê Linh không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Mê Linh nay thuộc 7 đơn vị: Xã Liên Minh, Xã Mê Linh, Xã Quang Minh, Xã Thiên Lộc, Xã Tiến Thắng, Xã Yên Lãng, Xã Ô Diên. Chi tiết chuyển đổi (15 trong 29 bản ghi):\n• Xã Tiến Thịnh chuyển một phần địa bàn về Xã Liên Minh (mã 09787). [1]\n• Xã Mê Linh chuyển một phần địa bàn về Xã Mê Linh (mã 09022). [2]\n• "
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tiên Yên bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Ba Chẽ | Xã Hải Hòa | Xã Hải Lạng | Xã Tiên Yên | Xã Điền Xá | Xã Đông Ngũ",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tiên Yên không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tiên Yên nay thuộc 6 đơn vị: Xã Ba Chẽ, Xã Hải Hòa, Xã Hải Lạng, Xã Tiên Yên, Xã Điền Xá, Xã Đông Ngũ. Chi tiết chuyển đổi (15 trong 16 bản ghi):\n• Xã Hải Lạng chuyển một phần địa bàn về Xã Ba Chẽ (mã 06970). [1]\n• Xã Hải Lạng chuyển một phần địa bàn về Xã Hải Hòa (mã 06799). [2]\n• Xã Hải Lạng chuyển một"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Sông Lô bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Hải Lựu | Xã Sông Lô | Xã Sơn Đông | Xã Tam Sơn | Xã Yên Lãng",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Sông Lô không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Sông Lô nay thuộc 5 đơn vị: Xã Hải Lựu, Xã Sông Lô, Xã Sơn Đông, Xã Tam Sơn, Xã Yên Lãng. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Hải Lựu vẫn giữ tên (mã 08782). [1]\n• Sau sắp xếp, Xã Nhân Đạo trở thành Xã Hải Lựu (mã 08782). [2]\n• Sau sắp xếp, Xã Phương Khoan trở thành Xã Hải Lựu (mã 08782). [3]\n• Sau sắp"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Tiểu Cần bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Hùng Hòa | Xã Tiểu Cần | Xã Tân Hòa | Xã Tập Ngãi",
+  "status": "answered",
+  "query": "15_district_conversion",
+  "answer": "Huyện Tiểu Cần không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Tiểu Cần nay thuộc 4 đơn vị: Xã Hùng Hòa, Xã Tiểu Cần, Xã Tân Hòa, Xã Tập Ngãi. Chi tiết chuyển đổi:\n• Sau sắp xếp, Xã Hùng Hòa vẫn giữ tên (mã 29362). [1]\n• Sau sắp xếp, Xã Ngãi Hùng trở thành Xã Hùng Hòa (mã 29362). [2]\n• Sau sắp xếp, Xã Tân Hùng trở thành Xã Hùng Hòa (mã 29362). [3]\n• Sau sắp xếp, Thị"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Thị xã Hoài Nhơn bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Phường Bồng Sơn | Phường Hoài Nhơn | Phường Hoài Nhơn Bắc | Phường Hoài Nhơn Nam | Phường Hoài Nhơn Tây | Phường Hoài Nhơn Đông | Phường Tam Quan",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Thị xã Hoài Nhơn không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Thị xã Hoài Nhơn nay thuộc 7 đơn vị: Phường Bồng Sơn, Phường Hoài Nhơn, Phường Hoài Nhơn Bắc, Phường Hoài Nhơn Nam, Phường Hoài Nhơn Tây, Phường Hoài Nhơn Đông, Phường Tam Quan. Chi tiết chuyển đổi (15 trong 17 bản ghi):\n• Sau sắp xếp, Phường Bồng Sơn vẫn giữ tên (mã 21640). [1]\n• Sau sắp xếp, Phường Hoài Đứ"
+ },
+ {
+  "group": "district_to_new",
+  "q": "Huyện Bố Trạch bây giờ là những phường xã nào?",
+  "ok": true,
+  "want": "Xã Bắc Trạch | Xã Bố Trạch | Xã Hoàn Lão | Xã Nam Trạch | Xã Phong Nha | Xã Thượng Trạch | Xã Đông Trạch",
+  "status": "partial",
+  "query": "15_district_conversion",
+  "answer": "Huyện Bố Trạch không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Huyện Bố Trạch nay thuộc 7 đơn vị: Xã Bắc Trạch, Xã Bố Trạch, Xã Hoàn Lão, Xã Nam Trạch, Xã Phong Nha, Xã Thượng Trạch, Xã Đông Trạch. Chi tiết chuyển đổi (15 trong 26 bản ghi):\n• Sau sắp xếp, Xã Bắc Trạch vẫn giữ tên (mã 19126). [1]\n• Sau sắp xếp, Xã Hạ Mỹ trở thành Xã Bắc Trạch (mã 19126). [2]\n• Sau sắp xếp,"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Bắc Ninh",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 11 địa điểm du lịch tại Bắc Ninh:\n• Chùa Tiêu Sơn. [1]\n• Giếng Ngọc - Đền Cùng. [2]\n• Làng tranh Đông Hồ. [3]\n• Lăng Kinh Dương Vương. [4]\n• Nhà thờ Chính tòa Bắc Ninh. [5]\n• Thành cổ Bắc Ninh. [6]\n• Thành cổ Luy Lâu. [7]\n• Văn Miếu Bắc Ninh. [8]\n• Đình Đẩu Hàn. [9]\n• Đền Bà Chúa Kho. [10]\n• Đền Vua Bà. [11]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Cần Thơ",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Cần Thơ:\n• Bến Ninh Kiều. [1]\n• Chùa Aranhứt. [2]\n• Chùa Nam Nhã. [3]\n• Chợ nổi Cái Răng. [4]\n• Di tích lịch sử quốc gia đặc biệt Chiến thắng Chương Thiện. [5]\n• Du lịch vườn Cần Thơ. [6]\n• Khu Bảo tồn Thiên nhiên Lung Ngọc Hoàng. [7]\n• Khu căn cứ Tỉnh ủy (căn cứ Bà Bái). [8]\n• Khu du lịch sinh thái Tầm Vu. [9]\n• Làng trầu Vị Thủy. [10]\n• Rừng Tràm Vị Thủy - Khu "
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Huế",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 14 địa điểm du lịch tại Huế:\n• Bảo tàng Hồ Chí Minh Thừa Thiên Huế. [1]\n• Chùa Từ Đàm. [2]\n• Cầu Ngói Thanh Toàn. [3]\n• Hồ Tịnh Tâm. [4]\n• Làng Hương Thủy Xuân. [5]\n• Nhà thờ Phủ Cam. [6]\n• Nhà vườn Lương Quán – Nguyệt Biều. [7]\n• Núi Bạch Mã. [8]\n• Phá Tam Giang. [9]\n• Rừng ngập mặn Rú Chá. [10]\n• Sông Hương. [11]\n• Trung tâm Văn hóa Huyền Trân. [12]\n• Vịnh Lăng Cô. [13]\n• Đồi Vọng Cản"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Hà Nội",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 16 địa điểm du lịch tại Hà Nội; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Bảo tàng Lịch sử Quân sự (Bảo tàng Quân Đội). [1]\n• Chùa Quán Sứ. [2]\n• Công viên Thiên đường Bảo Sơn. [3]\n• Hồ Hoàn Kiếm. [4]\n• Khu du lịch Ao Vua. [5]\n• Làng cổ Đường Lâm. [6]\n• Làng gốm Bát Tràng. [7]\n• Thắng cảnh Hương Sơn. [8]\n• Văn Miếu - Quốc Tử Giám. [9]\n• Vườn thú Hà Nội. [10]\n• Điểm du lịch Bảo"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Hải Phòng",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Hải Phòng:\n• Bến nghiêng - Bến tàu không số. [1]\n• Chùa Cao Linh. [2]\n• Chùa Phổ Chiếu. [3]\n• Chùa Tháp Tường Long. [4]\n• Chùa Đỏ (Linh Độ Tự). [5]\n• Khu Di tích núi Voi. [6]\n• Khu du lịch sinh thái nước khoáng nóng Tiên Lãng. [7]\n• Khu tưởng niệm Vương triều Mạc. [8]\n• Linh Sơn Viên Giác Tự. [9]\n• Làng Chài Việt Hải. [10]\n• Quán Hoa. [11]\n• Quần đảo Cát Bà. [12]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Hồ Chí Minh",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Hồ Chí Minh:\n• Bãi biển Hồ Cốc. [1]\n• Bảo tàng Lịch sử thành phố Hồ Chí Minh. [2]\n• Bảo tàng Mỹ thuật Tp. Hồ Chí Minh. [3]\n• Bảo tàng Phụ nữ Nam Bộ. [4]\n• Bảo tàng chứng tích chiến tranh. [5]\n• Chùa Giác Lâm. [6]\n• Chợ Bến Thành. [7]\n• Côn Đảo. [8]\n• Công viên nước Thanh Lễ. [9]\n• Công viên nước Đầm Sen. [10]\n• Cụm du lịch hồ Dầu Tiếng. [11]\n• Khu Du Lịch Thủy Ch"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Quảng Ninh",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 6 địa điểm du lịch tại Quảng Ninh:\n• Khu Du lịch Bình Liêu. [1]\n• Khu Du lịch cấp quốc gia Trà Cổ Móng Cái. [2]\n• Khu du lịch Hồ Yên Trung. [3]\n• Trung tâm Mỹ Ngọc - Công ty CP Ngọc trai Hạ Long. [4]\n• Trung tâm Thương mại Vincom Hạ Long center. [5]\n• Vịnh Hạ Long. [6]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Đà Nẵng",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 18 địa điểm du lịch tại Đà Nẵng; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Biển Rạng. [1]\n• Bảo tàng Mỹ Thuật Đà Nẵng. [2]\n• Bảo tàng văn hóa Phật giáo. [3]\n• Bảo tàng văn hóa Sa Huỳnh. [4]\n• Chùa Linh Ứng Sơn Trà. [5]\n• Công viên Châu Á. [6]\n• Cù lao Chàm. [7]\n• Di sản văn hóa Mỹ Sơn. [8]\n• Hội Quán Phước Kiến. [9]\n• Khu du lịch Sinh thái Lái Thiêu. [10]\n• Khu phố cổ Hội An. "
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Thành phố Đồng Nai",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 7 địa điểm du lịch tại Đồng Nai:\n• Chùa Bửu Phong. [1]\n• Khu du lịch Bửu Long - hồ Long Ẩn. [2]\n• Khu du lịch Sóc Xiêm. [3]\n• Khu du lịch sinh thái Bà Rá – Thác Mơ. [4]\n• Mộ cổ Hàng Gòn. [5]\n• Thác Voi. [6]\n• Vườn quốc gia Cát Tiên. [7]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh An Giang",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 16 địa điểm du lịch tại An Giang; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Búng Bình Thiên. [1]\n• Cánh đồng Tà Pạ. [2]\n• Du lịch sinh thái Rừng tràm Tân Tuyến. [3]\n• Hòn Gầm Ghì. [4]\n• Hòn Mây Rút. [5]\n• Hòn Móng Tay. [6]\n• Hòn Một. [7]\n• Hòn Thơm. [8]\n• Hồ Tà Pạ. [9]\n• Khu di tích lăng Mạc Cửu. [10]\n• Nhà tù Phú Quốc. [11]\n• Quần đảo Nam Du. [12]\n• Rừng tràm Trà Sư. [13]\n• T"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Cao Bằng",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 9 địa điểm du lịch tại Cao Bằng:\n• Chùa Phật tích Trúc Lâm Bản Giốc. [1]\n• Chùa Vân An. [2]\n• Chùa Đống Lân. [3]\n• Hồ Thang Hen. [4]\n• Vườn Quốc gia Phja Oắc - Phja Đén. [5]\n• Vườn hoa cẩm tú. [6]\n• Đèo Mã Phục. [7]\n• Đền Vua Lê. [8]\n• Đồn Phai Khắt. [9]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Cà Mau",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 11 địa điểm du lịch tại Cà Mau:\n• Chùa Quan Âm. [1]\n• Chùa Quan Đế. [2]\n• Chùa Xiêm Cán. [3]\n• Khu Lưu Niệm Nhạc Sĩ Cao Văn Lầu. [4]\n• Khu bảo tồn thiên nhiên vườn chim Bạc Liêu. [5]\n• Khu du lịch Nhà Mát. [6]\n• Khu nhà công tử Bạc Liêu. [7]\n• Mũi Cà Mau. [8]\n• Vườn Quốc gia Mũi Cà Mau. [9]\n• Vườn chim Bạc Liêu. [10]\n• Vườn chim trong thành phố. [11]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Gia Lai",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Gia Lai:\n• Biển Hồ chè. [1]\n• Biển Quy Nhơn. [2]\n• Bãi biển Kỳ Co. [3]\n• Bảo tàng Tổng hợp. [4]\n• Cù Lao Xanh. [5]\n• Hồ T’Nưng. [6]\n• Khu sinh thái Cồn Chim. [7]\n• Núi Hàm Rồng. [8]\n• Núi lửa Chư Đăng Ya. [9]\n• Thác Bàu Cạn. [10]\n• Thác Chín Tầng. [11]\n• Thác Lệ Kim. [12]\n• Thác Phú Cường. [13]\n• Thắng cảnh Eo Gió. [14]\n• Đầm Thị Nại. [15]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Hà Tĩnh",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Hà Tĩnh:\n• Biển Thạch Hải. [1]\n• Bãi biển Hoành Sơn. [2]\n• Bãi biển Thiên Cầm. [3]\n• Chùa Hương Tích. [4]\n• Hồ Kẻ Gỗ. [5]\n• Khu di tích Tổng Bí thư Trần Phú. [6]\n• Khu di tích thanh niên xung phong Ngã ba Đồng Lộc. [7]\n• Khu lưu niệm cụ Nguyễn Du. [8]\n• Nhà thờ Hải Thượng Lãn Ông. [9]\n• Núi Hồng Lĩnh. [10]\n• Núi Thiên Cầm. [11]\n• Quần thể khu di tích Hải Thượng L"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Hưng Yên",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Hưng Yên:\n• Chùa Hương Lãng. [1]\n• Chùa Phú Thị. [2]\n• Chùa Thái Lạc. [3]\n• Cụm di tích đền Đa Hòa - đền Dạ Trạch - cửa Hàm Tử - Bãi Sậy. [4]\n• Hồ Bán Nguyệt. [5]\n• Khu du lịch Cồn Đen. [6]\n• Làng Nôm. [7]\n• Làng nghề dệt chiếu Hới. [8]\n• Làng nghề tương Bần. [9]\n• Làng nghề Đúc đồng Lộng Thượng. [10]\n• Làng nghề đan đó Thủ Sỹ. [11]\n• Nhà thờ Bác Trạch. [12]\n• Vă"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Khánh Hòa",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 17 địa điểm du lịch tại Khánh Hòa; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Cồn cát trắng Tuấn Tú. [1]\n• Hòn Chồng. [2]\n• Hòn Đỏ. [3]\n• Hải đăng Mũi Dinh. [4]\n• Làng cổ Phú Vinh. [5]\n• Mũi Đá Vách. [6]\n• Nhà thờ Đá Nha Trang. [7]\n• Suối Ba Hồ. [8]\n• Suối Hoa Lan. [9]\n• Thác Chapơr. [10]\n• Thác Tà Gụ. [11]\n• Tháp Pô Klông Garai. [12]\n• Trùng Sơn Cổ Tự. [13]\n• Vườn nho Ba Mọi. "
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Lai Châu",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 2 địa điểm du lịch tại Lai Châu:\n• Chợ rừng Dào San. [1]\n• Sìn Hồ. [2]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Lào Cai",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Lào Cai:\n• Bản Dền. [1]\n• Chợ Cao Sơn. [2]\n• Chợ phiên Bắc Hà. [3]\n• Dinh Hoàng A Tưởng (Lâu đài Hoàng Yến Chao). [4]\n• Làng Cát Cát ở Sa Pa. [5]\n• Núi Hàm Rồng. [6]\n• Ruộng bậc thang Mù Cang Chải. [7]\n• Suối Giàng. [8]\n• Thung lũng hoa Bắc Hà. [9]\n• Thành cổ Nghị Lang. [10]\n• Thác Háng Tề Chơ. [11]\n• Thác Pú Nhu. [12]\n• Vườn Quốc gia Hoàng Liên. [13]\n• Đền Đại C"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Lâm Đồng",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 17 địa điểm du lịch tại Lâm Đồng; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Chùa Linh Phước. [1]\n• Di tích lịch sử Ngục Đắk Mil. [2]\n• Di tích Đồi 722. [3]\n• Hồ Tây. [4]\n• Khu di tích Trường Dục Thanh. [5]\n• Khu du lịch Thác Bảo Đại. [6]\n• Làng Cù Lần. [7]\n• Nhà thờ Đà Lạt. [8]\n• Núi lửa Băng Mo. [9]\n• Suối Tiên Mũi Né. [10]\n• Thành phố Đà Lạt. [11]\n• Thác Gougah. [12]\n• Thác "
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Lạng Sơn",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 2 địa điểm du lịch tại Lạng Sơn:\n• Núi Mẫu Sơn. [1]\n• Động Tam Thanh. [2]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Nghệ An",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Nghệ An:\n• Bãi biển Cửa Lò. [1]\n• Cánh đồng hoa hướng dương. [2]\n• Cụm di tích Hoàng Trù. [3]\n• Cụm di tích Làng Sen. [4]\n• Di tích Mộ bà Hoàng Thị Loan. [5]\n• Hang Thắm Nàng Màn. [6]\n• Khu di tích lịch sử Truông Bồn. [7]\n• Khu du lịch núi Quyết. [8]\n• Thác Khe Kèm. [9]\n• Thác Mưa. [10]\n• Vườn quốc gia Pù Mát. [11]\n• Điểm du lịch cộng đồng Bản Nưa. [12]\n• Đảo chè"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Ninh Bình",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 14 địa điểm du lịch tại Ninh Bình:\n• Chùa Bà Đanh- Núi Ngọc. [1]\n• Chùa Cổ Lễ. [2]\n• Chùa Long Đọi Sơn. [3]\n• Chùa Phổ Minh. [4]\n• Khu bảo tồn thiên nhiên đất ngập nước Vân Long. [5]\n• Khu du lịch sinh thái Tràng An. [6]\n• Khu du lịch sinh thái vườn chim Thung Nham. [7]\n• Nhà thờ Phát Diệm. [8]\n• Suối nước nóng Kênh Gà. [9]\n• Tam Cốc - Bích Động. [10]\n• Vườn Quốc gia Cúc Phương. [11]\n• "
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Phú Thọ",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Phú Thọ:\n• Bản Bước. [1]\n• Bản Giang Mỗ. [2]\n• Bản Ngòi. [3]\n• Bản Pom Coọng. [4]\n• Bản Văn Mai Châu. [5]\n• Bản Đá Bia. [6]\n• Hang Chiều. [7]\n• Hồ Xạ Hương. [8]\n• Khu du lịch Đầm Vạc. [9]\n• Làng gốm Hương Canh. [10]\n• Mộ Cổ Đống Thếch. [11]\n• Thung Nai. [12]\n• Vườn cò Hải Lựu. [13]\n• Đền Bồng Lai. [14]\n• Động Thác Bờ. [15]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Quảng Ngãi",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Quảng Ngãi:\n• Bãi biển Mỹ Khê. [1]\n• Bãi biển Sa Huỳnh. [2]\n• Bảo tàng Kon Tum. [3]\n• Bảo tàng Tổng hợp tỉnh Quảng Ngãi. [4]\n• Cầu treo Kon Klor. [5]\n• Di tích Chiến thắng Mỏ Cày. [6]\n• Gành Yến. [7]\n• Hang Câu. [8]\n• Hồ Đăk Ke. [9]\n• Núi Chư Hreng. [10]\n• Núi Thiên Ấn. [11]\n• Thác Pa Sỹ. [12]\n• Thác Sơ Roách và thác Hơ Kook. [13]\n• Thác Trắng. [14]\n• Thạch Ky đi"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Quảng Trị",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 17 địa điểm du lịch tại Quảng Trị; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Bãi biển Cửa Việt. [1]\n• Di sản thiên nhiên thế giới Phong Nha - Kẻ Bàng. [2]\n• Hang Va - Hang Nước Nứt. [3]\n• Hang động Brai. [4]\n• Làng Bích Họa Cảnh Dương. [5]\n• Làng cổ Bích La. [6]\n• Mũi Trèo. [7]\n• Nhà lưu niệm Đại tướng Võ Nguyên Giáp. [8]\n• Thác A Dơi. [9]\n• Thác Chênh Vênh. [10]\n• Thác Gió. ["
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Sơn La",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 2 địa điểm du lịch tại Sơn La:\n• Cao nguyên Mộc Châu. [1]\n• Khu di tích nhà tù và bảo tàng tỉnh Sơn La. [2]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Thanh Hóa",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "partial",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 18 địa điểm du lịch tại Thanh Hóa; dưới đây là 15 địa điểm phù hợp nhất với câu hỏi:\n• Biển Hải Hòa. [1]\n• CHÙA DI LẶC. [2]\n• DI CHỈ KHẢO CỔ HỌC VĂN HOÁ ĐÔNG SƠN. [3]\n• HÒN TRỐNG MÁI. [4]\n• KHU LƯU NIỆM - NƠI THÀNH LẬP CHI BỘ ĐẢNG ĐẦU TIÊN CỦA SẦM SƠN. [5]\n• Khu Bảo tồn thiên nhiên Pù Luông. [6]\n• Khu bảo tồn thiên nhiên Pù Luông. [7]\n• Khu du lịch cấp tỉnh Động Từ Thức xã Nga Thiện, hu"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Thái Nguyên",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Thái Nguyên:\n• Chùa Hang Thái Nguyên. [1]\n• Chùa Thạch Long. [2]\n• Hồ Ghềnh Chè. [3]\n• Hồ Vai Miếu. [4]\n• Làng nhà sàn Thái Hải. [5]\n• Thác Khuôn Tát. [6]\n• Thác Nậm Rứt (Mưa Rơi). [7]\n• Thác Roọm. [8]\n• Thác Đầu Đẳng. [9]\n• Trại ngựa Bá Vân. [10]\n• Vườn Quốc Gia Ba Bể. [11]\n• Điểm du lịch Phya Khao. [12]\n• Đát Đắng. [13]\n• Đền Thắm. [14]\n• Đồi chè Tân Cương. [15"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Tuyên Quang",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Tuyên Quang:\n• Bảo tàng tỉnh Tuyên Quang. [1]\n• Chùa Phúc Lâm – Dấu tích nhà Phật nơi miền sơn cước. [2]\n• Danh thắng Thượng Lâm. [3]\n• Danh thắng thác Bản Ba. [4]\n• Khu du lịch Núi Dùm – Cổng Trời. [5]\n• Khám phá động Song Long. [6]\n• Lán Nà Nưa. [7]\n• Nhà máy Thủy điện Na Hang. [8]\n• Núi đôi Quản Bạ. [9]\n• Ruộng bậc thang Hồng Thái. [10]\n• Suối khoáng Mỹ Lâm. ["
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Tây Ninh",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Tây Ninh:\n• Chùa Tôn Thạnh. [1]\n• Cụm di tích Bình Tả. [2]\n• Di tích lịch sử văn hóa chiến thắng Tua Hai. [3]\n• Hàng cau vua Tân Trụ. [4]\n• Khu bảo tồn đất ngập nước Láng Sen. [5]\n• Khu du lịch Cánh Đồng Bất Tận. [6]\n• Khu du lịch Long Điền Sơn. [7]\n• Khu du lịch Ma Thiên Lãnh. [8]\n• Khu du lịch làng cổ Phước Lộc Thọ. [9]\n• Khu vui chơi giải trí Sala. [10]\n• Làng"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Vĩnh Long",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Vĩnh Long:\n• Bãi biển Thừa Đức Bình Đại. [1]\n• Chùa Tuyên Linh. [2]\n• Chùa cổ Long An. [3]\n• Chợ nổi Trà Ôn. [4]\n• Cồn Phú Đa. [5]\n• Cồn Phụng (Cồn Đạo Dừa). [6]\n• Khu Sinh thái Nhà Xưa. [7]\n• Khu di tích Đồng Khởi. [8]\n• Khu du lich sinh thái Hoàng Hảo. [9]\n• Khu du lịch Lan Vương. [10]\n• Khu du lịch Làng bè. [11]\n• Khu du lịch Vinh Sang. [12]\n• Làng cây kiểng C"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Điện Biên",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Điện Biên:\n• Cầu Hang Tôm. [1]\n• Cầu Mường Thanh. [2]\n• Hang Thẩm Váng. [3]\n• Hồ Pá Khoang. [4]\n• Nghĩa trang liệt sỹ A1. [5]\n• Suối Khoáng Nóng Hua Pe. [6]\n• Thành Bản Phủ. [7]\n• Tháp Chiềng Sơ. [8]\n• Tháp Mường Luân. [9]\n• Thị xã Mường Lay. [10]\n• Tây Bắc Bách Hoa Viên. [11]\n• Tượng đường kéo pháo. [12]\n• Vườn Anh Đào Mường Phăng. [13]\n• Đèo Pha Đin. [14]\n• Độn"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Đắk Lắk",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Đắk Lắk:\n• Bãi Xép. [1]\n• Bảo tàng Phú Yên. [2]\n• Bảo tàng Đắk Lắk. [3]\n• Ghềnh Đá Đĩa. [4]\n• Hòn Chùa. [5]\n• Hòn Nưa. [6]\n• Hòn Yến. [7]\n• Hòn lao Mái Nhà. [8]\n• Không gian trưng bày Quảng Đức Xưa. [9]\n• Nhà thờ Mằng Lăng. [10]\n• Núi Đá Bia. [11]\n• Thác Dray Nur. [12]\n• Thác Thủy Tiên. [13]\n• Tháp Yang Prong. [14]\n• Đình Lạc Giao. [15]"
+ },
+ {
+  "group": "tourism_in_province",
+  "q": "Địa điểm du lịch ở Tỉnh Đồng Tháp",
+  "ok": true,
+  "want": "≥1 địa điểm của tỉnh",
+  "status": "answered",
+  "query": "10_tourism_in_province",
+  "answer": "Dữ liệu có 15 địa điểm du lịch tại Đồng Tháp:\n• Chùa Phước Kiển (Chùa Lá Sen). [1]\n• Chùa Vĩnh Tràng. [2]\n• Chợ nổi Cái Bè. [3]\n• Cù lao Thới Sơn. [4]\n• Khu di tích Gò Tháp. [5]\n• Khu di tích cụ Phó bảng Nguyễn Sinh Sắc. [6]\n• Khu du lịch Cánh đồng Hoa Hồng Sa Đéc. [7]\n• Khu du lịch Văn hóa Phương Nam - Nam Phương Linh Từ. [8]\n• Khu du lịch sinh thái Gáo Giồng. [9]\n• Làng hoa Sa Đéc. [10]\n• Nhà cổ"
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Hà Nội có bao nhiêu phường ven sông?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “ven sông” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "TP.HCM có bao nhiêu xã ven biển?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “ven biển” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Đà Nẵng có bao nhiêu phường ở trung tâm?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “Nẵng” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Huế có bao nhiêu xã miền núi?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “miền núi” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Nghệ An có bao nhiêu xã biên giới?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “biên” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Hà Nội có bao nhiêu phường đông dân?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “đông dân” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Lào Cai có bao nhiêu xã vùng cao?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “vùng cao” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_trap",
+  "q": "Quảng Ninh có bao nhiêu phường du lịch?",
+  "ok": true,
+  "want": "abstained",
+  "status": "abstained",
+  "query": null,
+  "answer": "Mình chưa hiểu điều kiện “du lịch” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, và số phường/xã/đặc khu."
+ },
+ {
+  "group": "per_province_ok",
+  "q": "Hà Nội hiện có bao nhiêu phường?",
+  "ok": true,
+  "want": "answered with a number",
+  "status": "answered",
+  "query": "13_ward_count_in_province",
+  "answer": "Có 51 phường thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]"
+ },
+ {
+  "group": "per_province_ok",
+  "q": "Số xã của Nghệ An là bao nhiêu?",
+  "ok": true,
+  "want": "answered with a number",
+  "status": "answered",
+  "query": "13_ward_count_in_province",
+  "answer": "Có 119 xã thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+ },
+ {
+  "group": "per_province_ok",
+  "q": "Thành phố Hồ Chí Minh có tổng cộng bao nhiêu phường?",
+  "ok": true,
+  "want": "answered with a number",
+  "status": "answered",
+  "query": "13_ward_count_in_province",
+  "answer": "Có 113 phường thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]"
+ },
+ {
+  "group": "per_province_ok",
+  "q": "Huế có mấy xã?",
+  "ok": true,
+  "want": "answered with a number",
+  "status": "answered",
+  "query": "13_ward_count_in_province",
+  "answer": "Có 19 xã thuộc Thành phố Huế theo danh mục hiện hành. [1]"
+ }
+]
