@@ -222,7 +222,7 @@ def test_limited_list_is_marked_partial():
     processor = FakeProcessor(processed(kg=rows, query="02_wards_in_province"))
     result = AnswerService(processor, FakeGenerator()).answer("question")
     assert result["status"] == "partial"
-    assert "có 20 phường/xã" in result["answer"] and "dưới đây là 15 kết quả đầu tiên" in result["answer"]
+    assert "có 20 phường/xã" in result["answer"] and "mình liệt kê 15 kết quả đầu" in result["answer"]
     assert any("danh sách đầy đủ" in warning for warning in result["warnings"])
 
 
@@ -321,7 +321,7 @@ def test_distinct_homonym_uris_are_partial_and_explained_to_user():
     result = AnswerService(FakeProcessor(data), FakeGenerator()).answer("question")
     assert result["status"] == "partial"
     assert "ambiguous_entity" in result["warnings"]
-    assert "khớp với nhiều thực thể" in result["answer"]
+    assert "trùng với nhiều nơi" in result["answer"]
 
 
 def test_multiple_rdf_types_of_same_uri_do_not_trigger_homonym_warning():

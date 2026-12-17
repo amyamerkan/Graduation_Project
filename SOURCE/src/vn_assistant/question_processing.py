@@ -136,7 +136,7 @@ class QuestionProcessor:
                         moved = self._province_successor(plan["kg"]["params"]["province"])
                         if moved:
                             plan["kg"]["params"]["province"] = moved[1]
-                            plan["notes"] = [f"{moved[0]} đã được sắp xếp vào {moved[1]} từ năm 2025; dưới đây là thông tin của {moved[1]}."]
+                            plan["notes"] = [f"{moved[0]} đã nhập vào {moved[1]} từ năm 2025, nên mình trả lời theo {moved[1]}."]
                             kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
                     if plan["kg"]["query"] == "19_ward_count_by_province":
                         # A province merged in 2025 has no count of its own; name its successor instead of reporting it as unknown.

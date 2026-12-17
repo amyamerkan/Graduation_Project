@@ -42,12 +42,12 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         head = f"Có {len(olds)} tỉnh/thành phố cũ đã sáp nhập thành {len(news)} tỉnh/thành phố mới trong đợt sắp xếp năm 2025"
         if total > len(olds):
             head += f". Có {total} liên kết vì một tỉnh cũ có thể chuyển một phần địa bàn sang nhiều nơi"
-        return head + (f"; dưới đây là {shown} trong {total} chuyển đổi" if shown < total else "") + ":\n"
+        return head + (f", mình liệt kê {shown} trong {total} chuyển đổi" if shown < total else "") + ":\n"
     if total <= 1:
         return ""
     # A capped page cannot prove the size of the complete catalogue.
     if query == "10_tourism_in_province" and len(rows) >= kg_plan.get("params", {}).get("limit", len(rows) + 1):
-        return f"Truy vấn tại {where} đã chạm giới hạn. Dưới đây là {shown} địa điểm trong phần dữ liệu đã lấy.\n"
+        return f"{where} có nhiều địa điểm hơn số mình lấy được trong một lần tra. Đây là {shown} địa điểm trong số đó.\n"
     head = {
         "18_unmerged_provinces": f"Có {total} tỉnh/thành phố giữ nguyên, không sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025",
         "01_list_provinces": f"Danh mục hiện hành có {total} tỉnh/thành phố",
@@ -60,9 +60,9 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         units = len({row.get("oldUnit") for row in rows})
         # Two communes can share a name; they are different units, not one unit split in two.
         head = f"{old_names.pop()} được chuyển về {total} đơn vị sau sắp xếp" if units == 1 else f"Có {units} đơn vị cũ cùng tên {old_names.pop()}"
-    head = head or f"Tìm thấy {total} kết quả"
+    head = head or f"Có {total} kết quả"
     if shown < total:
-        head += f"; dưới đây là {shown} " + ("địa điểm phù hợp nhất với câu hỏi" if query == "10_tourism_in_province" else "kết quả đầu tiên")
+        head += f", mình liệt kê {shown} " + ("địa điểm sát với câu hỏi nhất" if query == "10_tourism_in_province" else "kết quả đầu")
     return head + ":\n"
 
 
@@ -338,13 +338,13 @@ class AnswerService:
                 **base,
                 "status": "abstained",
                 "answer": {
-                    "unsupported_constraints": "Dữ liệu hiện có chưa đủ để xác nhận điều kiện thời gian hoặc khoảng cách trong câu hỏi. Bạn có thể hỏi mã đơn vị, tỉnh/thành trực thuộc hoặc tra mã tại một ngày cụ thể; truy vấn bán kính cần bổ sung tọa độ.",
-                    "out_of_scope": "Mình hỗ trợ tra cứu địa giới hành chính cũ–mới và du lịch Việt Nam trong bộ dữ liệu. Câu hỏi này nằm ngoài phạm vi đó; bạn có thể chọn một câu hỏi gợi ý để bắt đầu.",
-                    "missing_verified_code": "Mình chưa tìm được bản ghi khớp mã đơn vị và các điều kiện bạn yêu cầu. Bạn kiểm tra lại mã hoặc thay đổi ngày, địa phương cần tra cứu nhé.",
-                    "no_eligible_evidence": "Mình chưa tìm được minh chứng đủ phù hợp trong dữ liệu hiện có. Bạn có thể bổ sung tên đầy đủ, địa phương hoặc mã đơn vị để mình tra cứu chính xác hơn.",
-                }.get(reason, "Mình chưa có đủ minh chứng phù hợp để trả lời câu hỏi này một cách đáng tin cậy.")
+                    "unsupported_constraints": "Dữ liệu không đủ để kiểm tra điều kiện thời gian hay khoảng cách trong câu này. Bạn có thể hỏi mã đơn vị, tỉnh trực thuộc, hoặc tra mã theo một ngày cụ thể. Tìm theo bán kính thì cần tọa độ, mà dữ liệu hiện chưa có.",
+                    "out_of_scope": "Câu này nằm ngoài phần mình tra được. Mình chỉ có dữ liệu về địa giới hành chính trước và sau đợt sắp xếp năm 2025, cùng các điểm du lịch trong nước.",
+                    "missing_verified_code": "Không có bản ghi nào khớp mã và điều kiện bạn đưa. Bạn xem lại mã, hoặc đổi ngày hay tỉnh cần tra nhé.",
+                    "no_eligible_evidence": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé.",
+                }.get(reason, "Mình chưa đủ dữ liệu để trả lời chắc câu này.")
                 if not (topic and reason in {"no_eligible_evidence", "missing_verified_count"}) else
-                f"Bộ dữ liệu của mình chưa có thông tin về {topic}. Mình tra cứu được tỉnh/thành, phường/xã, lịch sử sáp nhập và địa điểm du lịch, di sản.",
+                f"Dữ liệu của mình chưa có thông tin về {topic}. Mình chỉ tra được tỉnh, phường xã, lịch sử sáp nhập và điểm du lịch.",
                 "citations": [],
                 "claims": [],
                 "cross_check": cross_check or _check_result(check_status, reason),
@@ -365,9 +365,9 @@ class AnswerService:
             if isinstance(unsupported, list) else []
         if unread:
             result = abstain("unsupported_condition")
-            result["answer"] = (f"Mình chưa hiểu điều kiện “{unread[0]}” trong câu hỏi nên không trả lời, để tránh đưa ra con số sai. "
-                                "Mình đếm và liệt kê được tỉnh/thành hiện hành, trước sắp xếp, đã hoặc không sáp nhập, tỉnh hay thành phố, "
-                                "và số phường/xã/đặc khu.")
+            result["answer"] = (f"Dữ liệu không có điều kiện “{unread[0]}”, nên mình không đưa ra con số kẻo sai. "
+                                "Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, "
+                                "tách riêng tỉnh với thành phố, và số phường, xã, đặc khu.")
             return result
         if processed.get("status") == "unsupported_constraints" or unsupported:
             return abstain("unsupported_constraints")
@@ -383,7 +383,7 @@ class AnswerService:
                 return abstain("missing_verified_code")
             if len(rows) != 1:
                 result = abstain("ambiguous_code_records")
-                result.update(status="needs_clarification", answer="Mã này khớp nhiều bản ghi hành chính. Bạn hãy thêm ngày cụ thể và tỉnh/thành phố cần tra để xác định đúng đơn vị.")
+                result.update(status="needs_clarification", answer="Mã này khớp nhiều bản ghi. Bạn thêm ngày và tỉnh cần tra để mình tìm đúng đơn vị nhé.")
                 return result
         if planned_kg and _count_required(question, planned_kg):
             if not any(isinstance(row, dict) and str(row.get("count", "")).isdigit() for row in processed.get("kg_results", [])):
@@ -540,7 +540,7 @@ class AnswerService:
         requested = processed.get("plan", {}).get("requested_limit", available)
         if kg_plan.get("query") in _LIST_QUERIES and len(referenced_kg) < requested:
             partial = True
-            warnings.append("Câu trả lời chỉ trình bày các bản ghi đã chọn; chưa phải danh sách đầy đủ.")
+            warnings.append("Đây chưa phải danh sách đầy đủ, chỉ gồm các bản ghi được chọn.")
             warnings.append("evidence_truncated")
         sources = []
         for citation in citations:
@@ -554,7 +554,7 @@ class AnswerService:
             else:
                 location = "tài liệu trong bộ dữ liệu cục bộ"
             sources.append(f"[{citation['number']}] {title} — {location}")
-        introduction = "Tên bạn hỏi khớp với nhiều thực thể khác nhau; bạn cho mình thêm địa phương hoặc mã để xác định chính xác nhé. Thông tin tìm được:\n" if ambiguous else ""
+        introduction = "Tên bạn hỏi trùng với nhiều nơi. Bạn cho mình thêm tỉnh hoặc mã để tìm đúng nhé. Các kết quả tìm được:\n" if ambiguous else ""
         if kg_plan.get("query") in _LIST_QUERIES and not ambiguous:
             introduction = _list_intro(kg_plan, processed.get("kg_results", []), len(referenced_kg))
         elif kg_plan.get("query") == "19_ward_count_by_province":
@@ -569,9 +569,9 @@ class AnswerService:
             partial = True
             warnings.append("tourism_query_limit")
         if requested > available and kg_plan.get("query") in _LIST_QUERIES and not capped:
-            introduction = f"Dữ liệu chỉ có {available} kết quả trong số {requested} bạn yêu cầu.\n" + introduction
+            introduction = f"Dữ liệu chỉ có {available} kết quả, ít hơn {requested} như bạn hỏi.\n" + introduction
         if missing_fields:
-            introduction = "Mình chưa xác nhận được " + ", ".join(missing_fields.values()) + " từ dữ liệu. Đây là phần đã kiểm tra được:\n" + introduction
+            introduction = "Mình chưa xác nhận được " + ", ".join(missing_fields.values()) + " từ dữ liệu. Phần tra được:\n" + introduction
         body = rendered[0] if len(rendered) == 1 else "\n".join("• " + line for line in rendered)
         text = introduction + body + "\n\nNguồn minh chứng:\n" + "\n".join(sources)
         timings["total"] = round((perf_counter() - started) * 1000, 3)

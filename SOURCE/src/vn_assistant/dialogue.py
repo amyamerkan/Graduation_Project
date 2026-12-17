@@ -54,13 +54,13 @@ def resolve_question(question: str, history: list[dict]) -> dict:
 _EXAMPLES = "Ví dụ: “00008 thuộc địa phương nào?”, “Tỉnh Hà Giang sau sáp nhập thuộc tỉnh nào?” hoặc “Giới thiệu Hồ Hoàn Kiếm”."
 _SMALL_TALK = [
     (re.compile(r"(?:xin )?chao(?: ban| bot| viego| tri viet| ad)?(?: nhe| a)?|hi|hello|alo|hey"),
-     "Xin chào! Mình là VieGo, trợ lý tra cứu địa giới hành chính cũ–mới và du lịch Việt Nam. " + _EXAMPLES),
+     "Chào bạn, mình là VieGo. Mình tra cứu địa giới hành chính trước và sau sắp xếp năm 2025, và các điểm du lịch trong nước. " + _EXAMPLES),
     (re.compile(r"(?:cam on|thank(?:s| you)|tks|ok cam on)(?: ban| nhieu| nhe| nha)*"),
-     "Không có gì! Bạn cần tra cứu thêm địa phương hay điểm đến nào cứ hỏi mình nhé."),
+     "Không có gì nha. Cần tra thêm nơi nào thì cứ hỏi mình."),
     (re.compile(r"(?:ban la ai|ban la gi|ban (?:co the )?lam (?:duoc )?gi|ban giup (?:duoc )?gi|viego la gi|tri viet la gi|huong dan|help)"),
-     "Mình là VieGo. Mình trả lời dựa trên đồ thị tri thức và tài liệu đã thu thập, kèm nguồn để bạn đối chiếu: "
-     "tra mã đơn vị hành chính, đơn vị cũ sau sắp xếp thuộc đâu, và thông tin điểm đến du lịch. " + _EXAMPLES),
-    (re.compile(r"(?:tam biet|bye|goodbye)(?: ban| nhe)*"), "Tạm biệt bạn, hẹn gặp lại!"),
+     "Mình là VieGo. Mình tra được mã đơn vị hành chính, nơi một đơn vị cũ chuyển về sau sắp xếp, và thông tin điểm du lịch. "
+     "Câu trả lời nào cũng có ghi nguồn để bạn xem lại. " + _EXAMPLES),
+    (re.compile(r"(?:tam biet|bye|goodbye)(?: ban| nhe)*"), "Tạm biệt bạn nha."),
 ]
 
 

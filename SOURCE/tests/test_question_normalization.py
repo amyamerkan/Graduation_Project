@@ -61,7 +61,7 @@ def test_list_for_a_gone_province_lists_its_successor_with_a_note(tmp_path):
     kg = KG()
     result = QuestionProcessor(QuestionRouter(tmp_path / "missing"), kg, RAG()).process("Các địa điểm du lịch tại Tỉnh Bình Dương?")
     assert result["plan"]["kg"]["params"]["province"] == "Thành phố Hồ Chí Minh"
-    assert result["plan"]["notes"] == ["Tỉnh Bình Dương đã được sắp xếp vào Thành phố Hồ Chí Minh từ năm 2025; dưới đây là thông tin của Thành phố Hồ Chí Minh."]
+    assert result["plan"]["notes"] == ["Tỉnh Bình Dương đã nhập vào Thành phố Hồ Chí Minh từ năm 2025, nên mình trả lời theo Thành phố Hồ Chí Minh."]
     assert result["kg_results"]
 
 
