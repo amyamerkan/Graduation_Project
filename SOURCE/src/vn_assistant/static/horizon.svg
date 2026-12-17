@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="corona">
+      <stop stop-color="#FEFCFA"/>
+      <stop offset=".09" stop-color="#D23800"/>
+      <stop offset=".26" stop-color="#D23800" stop-opacity=".78"/>
+      <stop offset=".56" stop-color="#D23800" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#D23800" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#FEFCFA"/>
+      <stop offset=".095" stop-color="#FEFCFA" stop-opacity=".92"/>
+      <stop offset=".36" stop-color="#D23800" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#D23800" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="surface" cx="50%" cy="0%" r="64%">
+      <stop stop-color="#D23800"/>
+      <stop offset=".13" stop-color="#D23800" stop-opacity=".49"/>
+      <stop offset=".46" stop-color="#D23800" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#010002" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#D23800" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#D23800"/>
+      <stop offset=".38" stop-color="#FEFCFA" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#FEFCFA"/>
+      <stop offset=".65" stop-color="#D23800"/>
+      <stop offset="1" stop-color="#D23800" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#010002" stop-opacity="0"/>
+      <stop offset="1" stop-color="#010002"/>
+    </linearGradient>
+    <pattern id="stars" width="377" height="243" patternUnits="userSpaceOnUse">
+      <g fill="#FEFCFA">
+        <circle cx="19" cy="15" r=".8" opacity=".37"/>
+        <circle cx="218" cy="95" r=".75" opacity=".4"/>
+        <circle cx="45" cy="142" r="1" opacity=".27"/>
+        <circle cx="327" cy="17" r=".65" opacity=".55"/>
+        <circle cx="193" cy="174" r=".9" opacity=".27"/>
+        <circle cx="301" cy="220" r=".7" opacity=".6"/>
+        <circle cx="319" cy="132" r=".85" opacity=".3"/>
+        <circle cx="121" cy="59" r=".65" opacity=".5"/>
+        <circle cx="101" cy="220" r=".65" opacity=".55"/>
+      </g>
+    </pattern>
+    <path id="horizon" d="M-1200 282 Q0 -282 1200 282"/>
+    <path id="globe" d="M-1200 282 Q0 -282 1200 282 V970 H-1200Z"/>
+    <clipPath id="land"><use xlink:href="#globe"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#010002"/>
+  <g transform="translate(1180 688) rotate(-16)">
+    <ellipse rx="1210" ry="778" fill="url(#corona)"/>
+    <ellipse rx="840" ry="270" fill="url(#flare)" style="mix-blend-mode:screen"/>
+    <ellipse rx="500" ry="125" fill="url(#flare)" style="mix-blend-mode:screen"/>
+    <ellipse rx="260" ry="80" fill="url(#flare)" style="mix-blend-mode:screen"/>
+    <rect x="-1300" y="-900" width="2100" height="1600" fill="url(#stars)"/>
+    <g fill="none" stroke="#FEFCFA" stroke-width="1">
+      <path d="M-950 290 Q-46 -349 931 -48" opacity=".25"/>
+      <path d="M-840 128 Q-57 -137 700 -43" opacity=".24" stroke-dasharray="2 8"/>
+      <path d="M-760 26 Q-244 -106 576 79" opacity=".27"/>
+    </g>
+    <g fill="#FEFCFA">
+      <circle cx="177" cy="-139.59" r="3.2"/>
+      <circle cx="177" cy="-139.59" r="8" fill="none" stroke="#FEFCFA" stroke-opacity=".5"/>
+      <circle cx="-376" cy="-27.03" r="2.8"/>
+    </g>
+    <use xlink:href="#globe" fill="#010002"/>
+    <use xlink:href="#globe" fill="url(#surface)"/>
+    <g clip-path="url(#land)" fill="none" stroke="url(#rim)" stroke-width="1">
+      <g opacity=".25">
+        <path d="M-1200 720 Q-275 -230 1200 102"/>
+        <path d="M-1200 43 Q-200 -25 1200 552"/>
+        <path d="M-1200 280 Q0 -56 1200 280" stroke-dasharray="2 7"/>
+      </g>
+      <g opacity=".11">
+        <use xlink:href="#horizon" y="13"/>
+        <use xlink:href="#horizon" y="32"/>
+        <use xlink:href="#horizon" y="60"/>
+        <use xlink:href="#horizon" y="101"/>
+        <use xlink:href="#horizon" y="164"/>
+        <use xlink:href="#horizon" y="257"/>
+      </g>
+    </g>
+    <use xlink:href="#horizon" stroke="url(#rim)" stroke-width="14" fill="none" filter="url(#glow)"/>
+    <use xlink:href="#horizon" stroke="url(#rim)" stroke-width="3" fill="none"/>
+    <ellipse rx="330" ry="28" fill="url(#flare)" style="mix-blend-mode:screen"/>
+    <ellipse rx="185" ry="8" fill="url(#flare)" style="mix-blend-mode:screen"/>
+  </g>
+  <rect y="770" width="1600" height="230" fill="url(#fade)"/>
+</svg>

@@ -9,26 +9,21 @@
 @font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/be-vietnam-pro-latin-800.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  /* Stamp paper and postal blue carry the shell; cinnabar is reserved for verified state only. */
-  --paper: #f4efe2;
-  --paper-face: #fbf8ef;
-  --paper-deep: #ebe3cf;
-  --rule: #d8ccb1;
-  --ink: #1c1a17;
-  --ink-2: #4a463e;
-  --muted: #6b6455;
-  --postal: #1f4e79;
-  --postal-deep: #163a5c;
-  --postal-soft: #dfe7ef;
-  --cinnabar: #b8322a;
-  --ochre-text: #7a5a0c;
-  --ink-sage: #bccfb2;
-  --ink-ochre: #e6d098;
-  --ink-slate: #bccbdc;
-  --ink-brick: #e0b8a8;
+  --white: #FEFCFA;
+  --black: #010002;
+  --accent: #D23800;
+  --ink: var(--white);
+  --muted: rgb(254 252 250 / 74%);
+  --ink-2: rgb(254 252 250 / 88%);
+  --rule: rgb(254 252 250 / 20%);
+  --soft: rgb(210 56 0 / 24%);
+  --light-accent: color-mix(in srgb, var(--accent) 55%, var(--white));
+  --orange-ink: color-mix(in srgb, var(--accent) 84%, var(--black));
+  --line-on-dark: rgb(254 252 250 / 24%);
+  --glass: rgb(254 252 250 / 7%);
   --font: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -37,21 +32,34 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  isolation: isolate;
+  background: var(--black);
   color: var(--ink);
   font: 400 15px/1.55 var(--font);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--postal); color: var(--paper-face); }
-:focus-visible { outline: 2.5px solid var(--postal); outline-offset: 2px; }
-a { color: var(--postal); text-underline-offset: 0.18em; }
+/* A single backdrop for both panes. Tone it down once the conversation starts. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: url("horizon.svg") center / 100% 100% no-repeat;
+  opacity: .32;
+  transition: opacity .55s ease;
+}
+body:has(.suggestions):not(:has(.stamp.open))::before { opacity: 1; }
+::selection { background: var(--accent); color: var(--white); }
+:focus-visible { outline: 2.5px solid var(--light-accent); outline-offset: 2px; }
+a { color: var(--light-accent); text-underline-offset: 0.18em; }
 button, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 * { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 
-/* Top bar: the postal-blue shell. */
+/* Shared navigation */
 .bar {
   flex: none;
   height: 64px;
@@ -59,38 +67,44 @@ button:disabled { cursor: default; }
   align-items: center;
   gap: 20px;
   padding: 0 28px;
-  background: var(--postal);
-  color: var(--paper-face);
+  background: rgb(1 0 2 / 38%);
+  border-bottom: 1px solid rgb(254 252 250 / 12%);
+  color: var(--white);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
-.brand-mark { width: 30px; height: 30px; }
-.brand-name { font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
-.brand-line { margin: 0; flex: 1; font-size: 14px; color: #c9d7e5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-mark { width: 34px; height: 34px; }
+.brand-mark path { stroke: var(--accent); }
+.brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.055em; }
+.brand-line { margin: 0; flex: 1; padding-left: 20px; border-left: 1px solid var(--line-on-dark); font-size: 14px; color: rgb(254 252 250 / 78%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-size: 13px;
-  color: #dbe5ef;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.25;
 }
-.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e6d098; }
-.status[data-state="ready"]::before { background: #9fd3a8; }
-.status[data-state="down"]::before { background: #f0a39b; }
+.status::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--white); }
+.status[data-state="ready"]::before { background: var(--accent); box-shadow: 0 0 0 4px rgb(210 56 0 / 19%), 0 0 12px rgb(210 56 0 / 54%); }
+.status[data-state="down"]::before { border: 1px solid var(--white); background: transparent; }
 .bar-button {
-  border: 1.5px solid #8fb0cf;
-  background: transparent;
-  color: var(--paper-face);
-  border-radius: 8px;
-  padding: 8px 14px;
+  flex: none;
+  white-space: nowrap;
+  border: 1px solid rgb(254 252 250 / 42%);
+  background: rgb(254 252 250 / 6%);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 9px 14px;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.2s var(--ease-out);
+  transition: background 0.2s var(--ease-out), border-color 0.2s;
 }
-.bar-button:hover { background: var(--postal-deep); }
-.bar-button:focus-visible { outline-color: var(--paper-face); }
-
-/* Desk: stamp map left, conversation right. */
+#new-chat { background: var(--white); color: var(--black); }
+#new-chat:hover { background: var(--accent); color: var(--white); }
+#new-chat::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 9px; vertical-align: -1px; background: linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat; }
+.bar-button:hover { background: var(--accent); border-color: var(--accent); }
+.bar-button:focus-visible { outline-color: var(--white); }
+/* Map and conversation */
 .desk {
   flex: 1;
   min-height: 0;
@@ -100,89 +114,122 @@ button:disabled { cursor: default; }
   padding: 24px 28px 20px;
 }
 
-/* The stamp. Perforations come from a radial mask on the face's edge. */
+/* Light map panel with a separate color scheme for native controls. */
 .stamp { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.stamp-sheet { flex: 1; min-height: 0; display: flex; filter: drop-shadow(0 6px 14px rgba(28, 26, 23, 0.13)); }
+.stamp-sheet { flex: 1; min-height: 0; display: flex; }
 .stamp-face {
-  --hole: 5.5px;
-  --step: 15px;
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 16px;
-  background: var(--paper-face);
-  /* Holes only along the edge band: the solid inner layer fills every hole inside it. */
-  -webkit-mask:
-    radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 96%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round,
-    linear-gradient(#000 0 0) var(--hole) var(--hole) / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat;
-  mask:
-    radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 96%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / var(--step) var(--step) round,
-    linear-gradient(#000 0 0) var(--hole) var(--hole) / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat;
+  color-scheme: light;
+  /* Stamp inks follow the original ink index in vn-map.json. */
+  --ink-sage: #bccfb2;
+  --ink-ochre: #e6d098;
+  --ink-slate: #bccbdc;
+  --ink-brick: #e0b8a8;
+  --map-rule: rgb(1 0 2 / 19%);
+  --map-muted: rgb(1 0 2 / 67%);
+  background: linear-gradient(145deg, var(--white), rgb(254 252 250 / 94%));
+  border: 1px solid var(--white);
+  backdrop-filter: blur(18px);
+  color: var(--black);
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgb(1 0 2 / 28%);
 }
-.stamp-face > .denom, .stamp-face > .map-body { border-inline: 2px solid var(--postal); }
 .denom {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  padding: 12px 16px 4px;
-  border-top: 2px solid var(--postal);
-  color: var(--postal);
+  padding: 8px 10px 16px;
 }
-.denom h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.denom-value { font-size: 15px; font-weight: 600; margin-left: auto; }
+.denom h2 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.denom h2::before {
+  content: ""; width: 19px; height: .83em; display: inline-block;
+  margin-right: 12px; transform: skew(-18deg);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px);
+}
+.denom-value { font-size: 14px; font-weight: 600; margin-left: auto; color: var(--map-muted); }
 .map-toggle { display: none; }
 .map-body {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 0 16px 14px;
-  border-bottom: 2px solid var(--postal);
+  padding: 0 8px 8px;
 }
-.map-frame { flex: 1; min-height: 0; position: relative; }
+.map-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background:
+    linear-gradient(rgb(1 0 2 / 4%) 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, rgb(1 0 2 / 4%) 1px, transparent 1px) center / 32px 32px,
+    repeating-radial-gradient(circle at 51% 46%, transparent 0 84px, rgb(210 56 0 / 11%) 84px 85px),
+    radial-gradient(ellipse at 100% 97%, rgb(210 56 0 / 16%), transparent 69%),
+    color-mix(in srgb, var(--white) 94%, var(--black));
+  box-shadow: inset 0 0 0 1px rgb(1 0 2 / 9%);
+}
+.map-frame::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  --tick: linear-gradient(var(--accent) 0 0);
+  background:
+    var(--tick) top left, var(--tick) top right, var(--tick) bottom left, var(--tick) bottom right,
+    var(--tick) top left, var(--tick) top right, var(--tick) bottom left, var(--tick) bottom right;
+  background-size: 14px 2px, 14px 2px, 14px 2px, 14px 2px, 2px 14px, 2px 14px, 2px 14px, 2px 14px;
+  background-repeat: no-repeat;
+}
 .vn-map { width: 100%; height: 100%; display: block; overflow: visible; }
+#vn-map > g:last-of-type { filter: drop-shadow(0 3px 4px rgb(1 0 2 / 12%)); }
 .vn-map .province {
-  stroke: var(--paper-face);
-  stroke-width: 0.9;
+  stroke: var(--white);
+  stroke-width: .9;
   stroke-linejoin: round;
   cursor: pointer;
-  transition: fill 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+  transition: fill .14s ease-out, stroke .14s ease-out;
 }
 .vn-map .ink-0 { fill: var(--ink-sage); }
 .vn-map .ink-1 { fill: var(--ink-ochre); }
 .vn-map .ink-2 { fill: var(--ink-slate); }
 .vn-map .ink-3 { fill: var(--ink-brick); }
-.vn-map .province:hover, .vn-map .province.hover { fill: var(--postal); }
-.vn-map .province.mentioned { fill: var(--postal); opacity: 0.78; }
-.vn-map .province.focus { fill: var(--postal); opacity: 1; }
-.vn-map .focus-ring { fill: none; stroke: var(--cinnabar); stroke-width: 2.4; pointer-events: none; }
-.vn-map .islet { fill: var(--postal); }
-.vn-map .sea-label { fill: var(--postal); font: 600 15px var(--font); letter-spacing: 0.04em; }
-.vn-map .sea-label.big { font-size: 13px; font-weight: 400; letter-spacing: 0.32em; fill: #4d6b87; }
+.vn-map .province.mentioned { stroke: var(--orange-ink); }
+.vn-map .focus-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; pointer-events: none; }
+.vn-map .province:active { fill: var(--accent); stroke: var(--black); stroke-width: 2; }
+@media (hover: hover) {
+  .vn-map .province:hover { fill: var(--accent); stroke: var(--black); stroke-width: 2; }
+}
+.vn-map .islet { fill: var(--map-muted); }
+.vn-map .sea-label { fill: var(--black); font: 600 16px var(--font); letter-spacing: 0.02em; }
+.vn-map .sea-label.big { font-size: 14px; font-weight: 400; letter-spacing: 0.32em; fill: var(--map-muted); }
 .mini-map { display: none; }
-.map-hint { margin: 6px 0 10px; min-height: 1.55em; font-size: 14px; color: var(--ink-2); }
-.map-hint strong { color: var(--postal); font-weight: 600; }
-.province-form label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 4px; }
+/* Keep the map stationary when a long province name wraps under the pointer. */
+.map-hint { margin: 6px 0; min-height: 3.1em; align-content: center; font-size: 14px; }
+.map-hint strong { color: var(--orange-ink); font-weight: 600; }
+.province-form label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--map-muted); margin-bottom: 6px; }
 .province-row { display: flex; gap: 8px; }
 .province-row select {
   flex: 1;
   min-width: 0;
-  padding: 8px 10px;
-  border: 1.5px solid var(--rule);
-  border-radius: 8px;
-  background: #fffdf7;
+  padding: 9px 12px;
+  border: 1px solid var(--map-rule);
+  border-radius: 9px;
+  background: var(--white);
 }
 .ghost-button {
-  border: 1.5px solid var(--postal);
-  background: transparent;
-  color: var(--postal);
-  border-radius: 8px;
-  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 9px;
+  padding: 8px 18px;
   font-weight: 600;
 }
-.ghost-button:hover:not(:disabled) { background: var(--postal-soft); }
-.ghost-button:disabled { border-color: var(--rule); color: var(--muted); }
+.ghost-button:hover:not(:disabled) { background: var(--orange-ink); }
+.province-row .ghost-button:disabled { background: rgb(1 0 2 / 4%); border-color: var(--map-rule); color: var(--map-muted); }
+.stamp-face :focus-visible { outline-color: var(--orange-ink); }
 .credit { margin: 0; padding: 0 6px; font-size: 12px; color: var(--muted); }
 
 /* Conversation. */
@@ -200,27 +247,31 @@ button:disabled { cursor: default; }
 .message.user {
   align-self: flex-end;
   padding: 10px 16px;
-  background: var(--postal);
-  color: var(--paper-face);
+  background: var(--accent);
+  color: var(--white);
   border-radius: 14px 14px 3px 14px;
 }
 .message.assistant {
   align-self: flex-start;
   padding: 14px 18px;
-  background: #fffdf7;
+  background: linear-gradient(135deg, var(--glass), transparent), rgb(1 0 2 / 85%);
   border: 1px solid var(--rule);
   border-radius: 3px 14px 14px 14px;
-  box-shadow: 0 2px 6px rgba(28, 26, 23, 0.05);
+  box-shadow: 0 2px 6px rgb(1 0 2 / 5%);
 }
-.message.greeting { background: transparent; border-color: transparent; box-shadow: none; padding: 4px 2px; font-size: 16px; color: var(--ink-2); }
+.message.greeting { background: transparent; border: 0; box-shadow: none; padding: 5px 2px; font-size: 16px; color: var(--muted); }
+.greeting-title { display: block; font-size: 20px; color: var(--white); letter-spacing: -.045em; font-weight: 600; margin-bottom: 6px; }
+.greeting-title span { color: var(--light-accent); }
+.messages:has(.suggestions) .greeting { max-width: 630px; line-height: 1.72; }
+.messages:has(.suggestions) .greeting-title { font-size: clamp(31px, 3.2vw, 52px); line-height: 1.25; margin: 8px 0 12px; }
 .answer-text { font-size: 15.5px; }
-.place { color: var(--postal); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ink-ochre); text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
-.place.former { color: var(--ink-2); font-weight: 400; text-decoration: line-through; text-decoration-color: var(--ochre-text); text-decoration-thickness: 1.5px; }
-.place.current { background: var(--ink-ochre); text-decoration: none; padding: 0 3px; border-radius: 2px; }
+.place { color: var(--light-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 26%, var(--white)); text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.place.former { color: var(--ink-2); font-weight: 400; text-decoration: line-through; text-decoration-color: var(--light-accent); text-decoration-thickness: 1.5px; }
+.place.current { background: var(--soft); text-decoration: none; padding: 0 3px; border-radius: 2px; }
 .error-text { color: var(--ink); }
-.error-text::before { content: "Chưa gửi được · "; font-weight: 600; color: var(--ochre-text); }
+.error-text::before { content: "Chưa gửi được · "; font-weight: 600; color: var(--light-accent); }
 
-/* The postmark: the one place, with the verified label, where cinnabar appears. */
+/* Verified answer stamp */
 .message.assistant { position: relative; }
 .message.postmarked { padding-right: 72px; margin-top: 18px; }
 /* Struck across the card's corner, like a cancellation across envelope and stamp. */
@@ -231,7 +282,7 @@ button:disabled { cursor: default; }
   width: 96px;
   height: 96px;
   pointer-events: none;
-  color: var(--cinnabar);
+  color: var(--light-accent);
   transform: rotate(-11deg);
   opacity: 0.94;
 }
@@ -256,36 +307,46 @@ button:disabled { cursor: default; }
   color: var(--muted);
   white-space: normal;
 }
-.answer-status { font-weight: 600; color: var(--postal); }
-.answer-status.verified { color: var(--cinnabar); }
-.answer-status.partial, .answer-status.abstained, .answer-status.needs_clarification { color: var(--ochre-text); }
-.link-button { margin-left: auto; border: 0; background: none; padding: 2px 0; font-size: 12.5px; font-weight: 600; color: var(--postal); }
+.answer-status { font-weight: 600; color: var(--white); }
+.answer-status.verified { color: var(--light-accent); }
+.answer-status.partial, .answer-status.abstained, .answer-status.needs_clarification { color: var(--ink-2); }
+.link-button { margin-left: auto; border: 0; background: none; padding: 2px 0; font-size: 12.5px; font-weight: 600; color: var(--white); }
 .link-button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
 .sources { margin-top: 8px; font-size: 13px; white-space: normal; }
 .sources summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
-.sources summary:hover { color: var(--postal); }
+.sources summary:hover { color: var(--light-accent); }
 .source-card { margin: 8px 0 0; padding: 6px 0 6px 12px; border-left: 1px solid var(--rule); }
 .source-card small { display: block; color: var(--muted); }
 .source-card strong { display: block; font-weight: 600; }
 .source-card a, .source-card span { display: block; overflow-wrap: anywhere; }
 .retry { margin-top: 10px; }
 
-.suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 2px; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 2px 8px; }
 .chip {
-  border: 1.5px solid var(--postal);
-  background: transparent;
-  color: var(--postal);
-  border-radius: 999px;
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: linear-gradient(110deg, var(--glass), rgb(254 252 250 / 3%)), rgb(1 0 2 / 48%);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 11px 15px;
   font-size: 14px;
-  transition: background 0.2s var(--ease-out);
+  transition: background .2s, border-color .2s;
 }
-.chip:hover { background: var(--postal-soft); }
-
+.chip::before {
+  content: ""; flex: none; width: 14px; height: 14px;
+  background: var(--light-accent);
+  clip-path: polygon(8% 82%, 68% 22%, 21% 22%, 21% 9%, 91% 9%, 91% 79%, 78% 79%, 78% 32%, 18% 92%);
+}
+.chip:not(:disabled):hover { background: var(--accent); border-color: var(--light-accent); }
+.chip:not(:disabled):hover::before { background: var(--white); }
 #pending { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
 .typing { display: inline-flex; gap: 4px; }
-.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--postal); opacity: 0.25; animation: blink 1.2s infinite; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0.25; animation: blink 1.2s infinite; }
 .typing i:nth-child(2) { animation-delay: 0.2s; }
 .typing i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes blink { 40% { opacity: 1; } }
@@ -300,16 +361,19 @@ button:disabled { cursor: default; }
 textarea {
   flex: 1;
   resize: none;
+  min-height: 48px;
   max-height: 160px;
   padding: 12px 14px;
-  border: 2px solid var(--postal);
+  border: 1px solid var(--rule);
+  box-shadow: 0 3px 14px rgb(1 0 2 / 5%);
+  min-width: 0;
   border-radius: 10px;
-  background: #fffdf7;
+  background: linear-gradient(100deg, var(--glass), rgb(254 252 250 / 4%)), rgb(1 0 2 / 80%);
   line-height: 1.45;
-  caret-color: var(--postal);
+  caret-color: var(--accent);
 }
 textarea::placeholder { color: var(--muted); }
-textarea:focus-visible { outline: 3px solid var(--postal-soft); outline-offset: 0; }
+textarea:focus-visible { border-color: var(--accent); outline: 3px solid var(--soft); outline-offset: 0; }
 #send {
   display: inline-flex;
   align-items: center;
@@ -318,52 +382,66 @@ textarea:focus-visible { outline: 3px solid var(--postal-soft); outline-offset: 
   padding: 0 20px;
   border: 0;
   border-radius: 10px;
-  background: var(--postal);
-  color: var(--paper-face);
+  background: var(--accent);
+  color: var(--white);
   font-weight: 600;
   transition: background 0.2s var(--ease-out);
 }
 #send svg { width: 18px; height: 18px; }
-#send:hover:not(:disabled) { background: var(--postal-deep); }
-#send:disabled { background: #a9b8c6; }
+#send:hover:not(:disabled) { background: var(--orange-ink); }
+#send:disabled { background: var(--glass); color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+#send:not(:disabled) { box-shadow: 0 0 22px rgb(210 56 0 / 35%); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Narrow screens: the stamp folds into a strip above the chat and opens on demand. */
 @media (max-width: 820px) {
-  .bar { height: 56px; gap: 12px; padding: 0 14px; }
+  body::before {
+    background-size: 185% 78%;
+    background-position: 93% bottom;
+    mask-image: linear-gradient(transparent 22%, var(--black) 43%);
+  }
+  .bar { height: auto; min-height: 56px; flex-wrap: wrap; gap: 5px 8px; padding: 7px 12px; }
+  .brand { margin-right: auto; }
   .brand-name { font-size: 20px; }
   .brand-line { display: none; }
-  .status { margin-left: auto; font-size: 12px; }
+  .status { order: 4; flex-basis: 100%; font-size: 12px; }
   .bar-button { padding: 6px 10px; font-size: 13px; }
   .desk { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 12px; }
   .stamp { flex: none; }
-  .stamp-face { padding: 10px; }
-  .denom { padding: 8px 12px; border-bottom: 2px solid var(--postal); align-items: center; }
+  .stamp-face { padding: 10px; border-radius: 14px; }
+  .denom { padding: 6px 10px; gap: 8px; }
+  .denom h2::before { display: none; }
   .denom h2 { font-size: 18px; white-space: nowrap; }
   .denom-value { display: none; }
-  .map-toggle { margin-left: auto; white-space: nowrap; }
   .map-toggle {
+    margin-left: auto; white-space: nowrap;
     display: inline-block;
-    border: 1.5px solid var(--postal);
-    background: transparent;
-    color: var(--postal);
-    border-radius: 999px;
+    border: 1px solid var(--map-rule);
+    background: var(--white);
+    color: var(--black);
+    border-radius: 9px;
     padding: 4px 12px;
     font-size: 13px;
     font-weight: 600;
   }
   .map-body { display: none; padding-top: 6px; border-top: 0; }
-  .mini-map { display: block; flex: none; width: 62px; height: 64px; margin: -4px 0; pointer-events: none; }
+  .mini-map { display: block; flex: none; width: 62px; height: 64px; margin: -4px 0; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(1 0 2 / 24%)); }
   .mini-map text, .mini-map .focus-ring { display: none; }
-  .mini-map .province { stroke-width: 0; fill: var(--postal); opacity: 1; }
+  .mini-map .province { stroke-width: 3px; }
   .mini-map .islet { r: 13px; } /* viewBox units: ~1.3px at strip size, so both archipelagos still read */
   .stamp.open { flex: 1; min-height: 0; }
   .stamp.open .mini-map { display: none; }
-  .stamp.open .denom { border-bottom: 0; }
+  .stamp.open .map-toggle { background: var(--accent); color: var(--white); border-color: var(--accent); }
   .stamp.open .map-body { display: flex; flex: 1; }
   .credit { display: none; }
   .stamp.open + .talk { display: none; }
   .talk { flex: 1; }
+  .message.greeting { font-size: 14px; }
+  .messages:has(.suggestions) .greeting-title { font-size: clamp(21px, 6.7vw, 31px); margin: 0 0 8px; }
+  .suggestions { gap: 8px; }
+  .chip { background: rgb(1 0 2 / 68%); font-size: 13px; padding: 9px 11px; }
+  textarea { font-size: 16px; padding: 11px 12px; }
+  .composer { align-items: center; }
   .message { max-width: 94%; }
   .postmark { width: 74px; height: 74px; top: -18px; right: -12px; }
   .message.postmarked { padding-right: 52px; margin-top: 20px; }
@@ -373,21 +451,22 @@ textarea:focus-visible { outline: 3px solid var(--postal-soft); outline-offset: 
   #send { padding: 0 14px; }
 }
 
+@media (max-width: 820px) and (max-height: 740px) {
+  body::before { background-size: 185% 54%; mask-image: linear-gradient(transparent 46%, var(--black) 62%); }
+  .chip { background: rgb(1 0 2 / 78%); }
+}
+@media (min-width: 821px) and (max-width: 1230px), (max-height: 660px) {
+  .chip { background: rgb(1 0 2 / 68%); }
+}
 @media (prefers-reduced-motion: reduce) {
   .typing i { animation: none; opacity: 0.6; }
   .postmark.fresh { animation: none; }
-  * { transition: none !important; }
+  *, body::before { transition: none !important; }
 }
 
-.bar-button { flex: none; white-space: nowrap; }
-.status { min-width: 0; white-space: normal; line-height: 1.25; }
-@media (max-width: 820px) {
-  .bar { height: auto; min-height: 56px; flex-wrap: wrap; gap: 5px 8px; padding: 7px 12px; }
-  .status { order: 4; flex-basis: 100%; }
-  .brand { margin-right: auto; }
-}
 @media (max-width: 380px) {
   .mini-map { display: none; }
+  .map-hint { min-height: 4.65em; }
   .denom { padding: 6px 4px; gap: 4px; }
   .bar-button { padding: 6px; font-size: 12px; }
   .brand { gap: 4px; }

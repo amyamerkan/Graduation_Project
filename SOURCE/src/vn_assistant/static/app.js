@@ -2,8 +2,9 @@
 const $ = (id) => document.getElementById(id);
 const SVG = "http://www.w3.org/2000/svg";
 const STORE = "triviet.chat.v2";
+const GREETING_TITLE = "Xin chào, mình là VieGo";
 const GREETING =
-  "Xin chào, mình là VieGo. Bạn hỏi mình về địa giới hành chính cũ–mới hoặc điểm đến du lịch Việt Nam, bấm một tỉnh trên bản đồ, hoặc chọn một gợi ý bên dưới.";
+  "Bạn hỏi mình về địa giới hành chính cũ–mới hoặc điểm đến du lịch Việt Nam, bấm một tỉnh trên bản đồ, hoặc chọn một gợi ý bên dưới.";
 const SUGGESTIONS = [
   "00008 thuộc địa phương nào?",
   "Tỉnh Hà Giang sau sáp nhập thuộc tỉnh nào?",
@@ -224,7 +225,13 @@ function sources(citations) {
 }
 function view(m) {
   const el = make("div", "message " + m.role + (m.greeting ? " greeting" : ""));
-  if (m.role === "user" || m.greeting) {
+  if (m.greeting) {
+    const heading = make("strong", "greeting-title", GREETING_TITLE);
+    heading.append(make("span", "", "."));
+    el.append(heading, m.content);
+    return el;
+  }
+  if (m.role === "user") {
     el.textContent = m.content;
     return el;
   }
@@ -261,7 +268,7 @@ function view(m) {
       ? verified ? "Đã kiểm tra mã và điều kiện tra cứu" : kgChecked ? "Đã đối chiếu đồ thị tri thức" : "Có minh chứng trích dẫn"
       : STATUS[r.status];
   const meta = make("div", "meta");
-  // Cinnabar only where a postmark is struck; checked answers without a dated fact stay postal blue.
+  // Use the verified style only for a postmarked answer.
   if (label) meta.append(make("span", `answer-status ${r.status}${stamped ? " verified" : ""}`, label));
   if (r.context_resolution?.resolved) meta.append(make("span", "", "Đã liên kết ngữ cảnh"));
   if (Number.isFinite(r.timings_ms?.total)) meta.append(make("span", "", `${(r.timings_ms.total / 1000).toFixed(2)} giây${r.cached ? " · đã trả lời trước đó" : ""}`));
@@ -318,14 +325,16 @@ function render() {
     }, 1000);
     $("messages").append(wait);
   }
-  $("messages").scrollTop = $("messages").scrollHeight;
   if (map.provinces.length && !pending) syncMap();
   inputState();
+  $("messages").scrollTop = messages.length ? $("messages").scrollHeight : 0;
 }
 function inputState() {
   const input = $("question");
-  input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight + 4, 160) + "px"; // +4: border-box borders
+  if (input.offsetWidth) {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight + 2, 160) + "px";
+  }
   $("send").disabled = pending || input.value.trim().length < 2;
   $("province-ask").disabled = pending || !$("province-select").value;
 }
@@ -447,6 +456,7 @@ $("map-toggle").onclick = () => {
   const open = document.querySelector(".stamp").classList.toggle("open");
   $("map-toggle").setAttribute("aria-expanded", String(open));
   $("map-toggle").textContent = open ? "Đóng bản đồ" : "Xem bản đồ";
+  if (!open) inputState();
 };
 $("new-chat").onclick = () => {
   if (pending) return;
@@ -463,4 +473,5 @@ render();
 loadMap();
 $("reconnect").onclick = () => connect();
 connect();
+addEventListener("resize", inputState);
 addEventListener("load", inputState); // re-measure the textarea once fonts/CSS are applied
