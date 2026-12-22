@@ -21,7 +21,7 @@ Tên “hybrid” mô tả phối hợp KG với RAG, không có nghĩa runtime 
 | Tiền xử lý | NFC, gộp khoảng trắng, mở rộng thuật ngữ mặc định bật |
 | Chunk | 900 ký tự, overlap 150 |
 | FAISS | `IndexIDMap2(IndexFlatIP)` |
-| Corpus hiện có | 31.949 tài liệu, 33.169 vector |
+| Corpus hiện có | 31.948 tài liệu, 33.176 vector |
 
 Độ tương tự là `score(q,d) = qᵀd`; với vector chuẩn hóa L2, đây là cosine. Score đo độ tương tự biểu diễn, không phải xác suất đúng của tài liệu hay câu trả lời. Backend kiểm thử `HashingEncoder` có trong code để smoke test, không dùng làm embedding sản xuất hoặc so trực tiếp điểm với E5.
 

@@ -1,0 +1,163 @@
+[
+  {
+    "question": "Có bao nhiêu tỉnh chưa được sáp nhập?",
+    "query": "18_unmerged_provinces",
+    "status": "answered",
+    "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh bị sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh mới hình thành sau sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Trước năm 2025 có bao nhiêu tỉnh?",
+    "query": "12_legacy_province_count",
+    "status": "answered",
+    "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu thành phố trực thuộc trung ương?",
+    "query": "11_province_count",
+    "status": "answered",
+    "answer": "Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [1]",
+    "passed": true
+  },
+  {
+    "question": "Hà Tĩnh có bị sáp nhập không?",
+    "query": "04_merger_history",
+    "status": "answered",
+    "answer": "Sau sắp xếp, Tỉnh Hà Tĩnh không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 42). [1]",
+    "passed": true
+  },
+  {
+    "question": "Bao nhiêu tỉnh cũ đã sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 52 tỉnh/thành phố cũ đã sáp nhập với tỉnh khác trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh ven biển?",
+    "query": "",
+    "status": "abstained",
+    "answer": "Dữ liệu không có điều kiện “ven biển”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu.",
+    "passed": true
+  },
+  {
+    "question": "Hà Nội có bao nhiêu phường ven sông?",
+    "query": "",
+    "status": "abstained",
+    "answer": "Dữ liệu không có điều kiện “ven sông”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu.",
+    "passed": true
+  },
+  {
+    "question": "Hà Nội hiện có bao nhiêu phường?",
+    "query": "13_ward_count_in_province",
+    "status": "answered",
+    "answer": "Có 51 phường thuộc Thành phố Hà Nội theo danh mục hiện hành. [1]",
+    "passed": true
+  },
+  {
+    "question": "Quảng Ninh có bao nhiêu phường?",
+    "query": "13_ward_count_in_province",
+    "status": "answered",
+    "answer": "Có 30 phường thuộc Thành phố Quảng Ninh theo danh mục hiện hành. [1]",
+    "passed": true
+  },
+  {
+    "question": "Phường V sau sắp xếp thuộc đơn vị nào?",
+    "query": "04_merger_history",
+    "status": "answered",
+    "answer": "Sau sắp xếp, Phường V trở thành Phường Vị Tân (mã 31333). [1]",
+    "passed": true
+  },
+  {
+    "question": "Thành phố Hải Dương bây giờ là những phường, xã nào?",
+    "query": "15_district_conversion",
+    "status": "partial",
+    "answer": "Thành phố Hải Dương không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của Thành phố Hải Dương nay thuộc 9 đơn vị: Phường Hải Dương, Phường Lê Thanh Nghị, Phường Nam Đồng, Phường Thành Đông, Phường Thạch Khôi, Phường Tân Hưng, Phường Tứ Minh, Phường Việt Hòa, Phường Ái Quốc. Chi tiết chuyển đổi (15 trong 26 bản ghi):\n• Sau sắp xếp, Phường Ngọc Châu trở thành Phường Hải Dương (mã 10525). [1]\n• Sau sắp xếp, Phường Nhị Châu trở thành Phường Hải Dương (mã 10525). [2]\n• Sau sắp xếp, Phường Quang Trung trở thành Phường Hải Dương (mã 10525). [3]\n• Sau sắp xếp, Phường Trần Hưng Đạo trở thành Phường Hải Dương (mã 10525). [4]\n• Sau sắp xếp, Phường Lê Thanh Nghị vẫn giữ tên (mã 10532). [5]\n• Sau sắp xếp, Phường Thanh Bình trở thành Phường Lê Thanh Nghị (mã 10532). [6]\n• Phường Trần Phú chuyển một phần địa bàn về Phường Lê Thanh Nghị (mã 10532). [7]\n• Sau sắp xếp, Phường Tân Bình trở thành Phường Lê Thanh Nghị (mã 10532). [8]\n• Sau sắp xếp, Phường Nam Đồng vẫn giữ tên (mã 10837). [9]\n• Sau sắp xếp, Xã Tiền Tiến trở thành Phường Nam Đồng (mã 10837). [10]\n• Sau sắp xếp, Phường Bình Hàn trở thành Phường Thành Đông (mã 10507). [11]\n• Sau sắp xếp, Phường Cẩm Thượng trở thành Phường Thành Đông (mã 10507). [12]\n• Sau sắp xếp, Phường Nguyễn Trãi trở thành Phường Thành Đông (mã 10507). [13]\n• Sau sắp xếp, Xã An Thượng trở thành Phường Thành Đông (mã 10507). [14]\n• Sau sắp xếp, Phường Thạch Khôi vẫn giữ tên (mã 11002). [15]",
+    "passed": true
+  },
+  {
+    "question": "Phường Thái Bình thuộc tỉnh nào?",
+    "query": "08_entity_facts",
+    "status": "answered",
+    "answer": "Mã hành chính 13225 là Phường Thái Bình, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]",
+    "passed": true
+  },
+  {
+    "question": "Tỉnh Tiền Giang sáp nhập vào tỉnh nào?",
+    "query": "04_merger_history",
+    "status": "answered",
+    "answer": "Sau sắp xếp, Tỉnh Tiền Giang hợp nhất với Tỉnh Đồng Tháp thành Tỉnh Đồng Tháp (mã 82). [1]",
+    "passed": true
+  },
+  {
+    "question": "Trước khi sáp nhập có bao nhiêu tỉnh không sáp nhập?",
+    "query": "18_unmerged_provinces",
+    "status": "answered",
+    "answer": "Có 11 tỉnh/thành phố không sáp nhập. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh mới được hình thành từ sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh mới được thành lập sau sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh mới được tạo ra sau sáp nhập?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 23 tỉnh/thành phố mới hình thành từ sáp nhập nhiều tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Xã Phù Mỹ thuộc tỉnh nào?",
+    "query": "08_entity_facts",
+    "status": "answered",
+    "answer": "Mã hành chính 21730 là Xã Phù Mỹ, thuộc Tỉnh Gia Lai. Thông tin theo danh mục ngày 24/10/2026. [1]",
+    "passed": true
+  },
+  {
+    "question": "Tây Ninh được sáp nhập từ những tỉnh nào?",
+    "query": "14_merged_from",
+    "status": "answered",
+    "answer": "Tỉnh Tây Ninh được hình thành từ 2 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Long An. [1]\n• Tỉnh Tây Ninh. [2]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh hình thành từ hai tỉnh?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 17 tỉnh/thành phố mới hình thành từ sáp nhập 2 tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  },
+  {
+    "question": "Có bao nhiêu tỉnh hình thành từ ba tỉnh?",
+    "query": "20_merged_provinces",
+    "status": "answered",
+    "answer": "Có 6 tỉnh/thành phố mới hình thành từ sáp nhập 3 tỉnh trong đợt sắp xếp năm 2025. [1]",
+    "passed": true
+  }
+]

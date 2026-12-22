@@ -1,12 +1,12 @@
 {
   "status": "complete",
-  "vectors": 33177,
-  "total": 33177,
-  "reused_vectors": 33168,
-  "encoded_vectors": 9,
-  "new_vectors_total": 9,
-  "elapsed_seconds": 24.797,
-  "device": "cpu",
-  "dataset": "D:\\Graduation_Project\\data\\rag_dataset_final.jsonl",
-  "updated_at": "2026-11-26T07:45:04.653487+00:00"
+  "vectors": 33176,
+  "total": 33176,
+  "reused_vectors": 33175,
+  "encoded_vectors": 1,
+  "new_vectors_total": 1,
+  "elapsed_seconds": 13.869,
+  "device": "mps",
+  "dataset": "data/rag_dataset_final.jsonl",
+  "updated_at": "2026-12-21T06:00:04.207304+00:00"
 }

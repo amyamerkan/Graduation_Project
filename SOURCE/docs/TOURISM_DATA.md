@@ -5,7 +5,7 @@
 
 ## 1. Phạm vi và độ phủ
 
-Miền `tourism` hiện có **453 hồ sơ điểm đến**: 452 từ Cơ sở dữ liệu ngành Du lịch và một hồ sơ bổ sung Vịnh Hạ Long từ trang điểm đến của cơ quan du lịch. Sau chunking có **1.673 đoạn văn**; KG có **453 node `TourismPlace`**.
+Miền `tourism` hiện có **453 hồ sơ điểm đến**: 452 từ Cơ sở dữ liệu ngành Du lịch và một hồ sơ bổ sung Vịnh Hạ Long từ trang điểm đến của cơ quan du lịch. Sau chunking có **1.681 đoạn văn**; KG có **453 node `TourismPlace`**.
 
 Tập ban đầu sau lọc có 186 hồ sơ; bước bổ sung 16 đưa tổng lên 202. Lượt crawl tiếp theo lấy 440 hồ sơ, ghép theo URL để thêm 251 điểm đến, tạo tổng 453. Toàn bộ 202 ID điểm đến cũ được giữ; bộ lọc đã loại 52 câu thuộc chủ đề phi vật thể trong 29 hồ sơ sau khi ghép. Các di tích, bảo tàng và nội dung tham quan được giữ lại.
 

@@ -106,3 +106,27 @@ def test_tourism_alias_binds_kg_to_the_canonical_place(tmp_path):
     assert router.match_tourism_places("Giới thiệu Hồ Gươm") == ["Hồ Hoàn Kiếm"]
     assert kg.last == ("08_entity_facts", {"keyword":"Hồ Hoàn Kiếm", "limit":10})
     assert result["plan"]["kg"]["params"]["keyword"] == "Hồ Hoàn Kiếm"
+
+
+def test_province_mergers_against_resolution_202(catalogue):
+    # Resolution 202/2025/QH15, Art. 1: first name is the successor.
+    groups = [
+        "Tuyên Quang|Hà Giang", "Lào Cai|Yên Bái", "Thái Nguyên|Bắc Kạn",
+        "Phú Thọ|Vĩnh Phúc|Hoà Bình", "Bắc Ninh|Bắc Giang", "Hưng Yên|Thái Bình",
+        "Hải Phòng|Hải Dương", "Ninh Bình|Hà Nam|Nam Định", "Quảng Trị|Quảng Bình",
+        "Đà Nẵng|Quảng Nam", "Quảng Ngãi|Kon Tum", "Gia Lai|Bình Định",
+        "Khánh Hòa|Ninh Thuận", "Lâm Đồng|Đắk Nông|Bình Thuận", "Đắk Lắk|Phú Yên",
+        "Hồ Chí Minh|Bình Dương|Bà Rịa - Vũng Tàu", "Đồng Nai|Bình Phước",
+        "Tây Ninh|Long An", "Cần Thơ|Sóc Trăng|Hậu Giang", "Vĩnh Long|Bến Tre|Trà Vinh",
+        "Đồng Tháp|Tiền Giang", "Cà Mau|Bạc Liêu", "An Giang|Kiên Giang",
+        "Hà Nội", "Huế", "Cao Bằng", "Điện Biên", "Hà Tĩnh", "Lai Châu",
+        "Lạng Sơn", "Nghệ An", "Quảng Ninh", "Sơn La", "Thanh Hóa",
+    ]
+    expected = {old: group.split("|")[0] for group in groups for old in group.split("|")}
+    rows = [r["data"] for r in catalogue if r["record_type"] == "administrative_conversion"
+            and r["data"]["level"] == "province"]
+    def core(x):
+        return x.removeprefix("Tỉnh ").removeprefix("Thành phố ")
+    assert len(rows) == len(expected) == 63
+    assert not any(r["is_partial"] for r in rows)
+    assert {core(r["old_name"]): core(r["new_name"]) for r in rows} == expected

@@ -1,0 +1,130 @@
+{
+  "created_at": "2026-12-21T06:07:58.863876+00:00",
+  "scope": "Chromium UI with live lookup, follow-up and map selection; explicit network fault simulation for exception tests.",
+  "checks": [
+    {
+      "name": "greeting_visible",
+      "passed": true
+    },
+    {
+      "name": "map_has_34_provinces",
+      "passed": true
+    },
+    {
+      "name": "map_shows_hoang_sa_truong_sa",
+      "passed": true
+    },
+    {
+      "name": "empty_send_disabled",
+      "passed": true
+    },
+    {
+      "name": "real_kg_response",
+      "passed": true
+    },
+    {
+      "name": "verified_code_badge",
+      "passed": true
+    },
+    {
+      "name": "answer_postmarked_and_mapped",
+      "passed": true
+    },
+    {
+      "name": "real_sources_visible",
+      "passed": true
+    },
+    {
+      "name": "real_conversational_context",
+      "passed": true
+    },
+    {
+      "name": "context_resolution_displayed",
+      "passed": true
+    },
+    {
+      "name": "mobile_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile_send_visible",
+      "passed": true
+    },
+    {
+      "name": "history_persisted",
+      "passed": true
+    },
+    {
+      "name": "verified_code_badge_persisted",
+      "passed": true
+    },
+    {
+      "name": "shift_enter_newline",
+      "passed": true
+    },
+    {
+      "name": "pending_prevents_duplicate",
+      "passed": true
+    },
+    {
+      "name": "enter_does_not_duplicate_pending",
+      "passed": true
+    },
+    {
+      "name": "server_503_is_explained",
+      "passed": true
+    },
+    {
+      "name": "retry_restores_question",
+      "passed": true
+    },
+    {
+      "name": "malformed_json_is_explained",
+      "passed": true
+    },
+    {
+      "name": "offline_is_explained",
+      "passed": true
+    },
+    {
+      "name": "html_is_text_not_executed",
+      "passed": true
+    },
+    {
+      "name": "unsafe_source_link_rejected",
+      "passed": true
+    },
+    {
+      "name": "generic_answer_does_not_claim_question_verified",
+      "passed": true
+    },
+    {
+      "name": "new_chat_clears_conversation",
+      "passed": true
+    },
+    {
+      "name": "cleared_chat_stays_cleared",
+      "passed": true
+    },
+    {
+      "name": "province_list_asks_about_province",
+      "passed": true
+    },
+    {
+      "name": "no_browser_javascript_errors",
+      "passed": true
+    }
+  ],
+  "mobile_widths": {
+    "320": 320,
+    "360": 360,
+    "375": 375,
+    "412": 412,
+    "430": 430,
+    "768": 768,
+    "390": 390
+  },
+  "browser_errors": [],
+  "passed": true,
+  "check_count": 28
+}

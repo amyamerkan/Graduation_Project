@@ -232707,8 +232707,7 @@ res:historicalprovince_e3a1d8e90b92b19d a vn:HistoricalProvince ;
     vn:description "Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Tiền Giang có mã 82, cấp province, thuộc Tỉnh Tiền Giang. Mốc snapshot: 2025-06-30."@vi ;
     vn:isCurrentSnapshot false ;
     vn:name "Tỉnh Tiền Giang" ;
-    vn:partlyMergedInto res:province_8e3695ed7cbefee8,
-        res:province_a078d46281ad00a6 ;
+    vn:reorganizedInto res:province_a078d46281ad00a6 ;
     vn:snapshotDate "2025-06-30"^^xsd:date ;
     vn:sourceName "vietnam-provinces" ;
     vn:sourceRecordId "administrative_snapshot_85246a0e7435fb30" ;
@@ -239144,18 +239143,6 @@ res:province_61f7ffc9edfac94b a vn:Province ;
     vn:sourceUrl "https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm" ;
     vn:validFrom "2025-07-01"^^xsd:date .
 
-res:province_ffdce3eed2953c2b a vn:Province ;
-    rdfs:label "Tỉnh Quảng Ngãi"@vi ;
-    vn:code "51" ;
-    vn:description "Danh mục sau sắp xếp 2025: Tỉnh Quảng Ngãi, mã 51, thuộc Tỉnh Quảng Ngãi. Mốc snapshot: 2025-07-01; không dùng tên cập nhật năm 2026 để suy ngược cho năm 2025."@vi ;
-    vn:isCurrentSnapshot false ;
-    vn:name "Tỉnh Quảng Ngãi" ;
-    vn:snapshotDate "2025-07-01"^^xsd:date ;
-    vn:sourceName "Báo Điện tử Chính phủ — danh mục 2025" ;
-    vn:sourceRecordId "administrative_snapshot_14a35f767438afe5" ;
-    vn:sourceUrl "https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm" ;
-    vn:validFrom "2025-07-01"^^xsd:date .
-
 res:province_8e3695ed7cbefee8 a vn:Province ;
     rdfs:label "Tỉnh Tây Ninh"@vi ;
     vn:code "80" ;
@@ -239165,6 +239152,18 @@ res:province_8e3695ed7cbefee8 a vn:Province ;
     vn:snapshotDate "2025-07-01"^^xsd:date ;
     vn:sourceName "Báo Điện tử Chính phủ — danh mục 2025" ;
     vn:sourceRecordId "administrative_snapshot_6d63ac10aeafbb53" ;
+    vn:sourceUrl "https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm" ;
+    vn:validFrom "2025-07-01"^^xsd:date .
+
+res:province_ffdce3eed2953c2b a vn:Province ;
+    rdfs:label "Tỉnh Quảng Ngãi"@vi ;
+    vn:code "51" ;
+    vn:description "Danh mục sau sắp xếp 2025: Tỉnh Quảng Ngãi, mã 51, thuộc Tỉnh Quảng Ngãi. Mốc snapshot: 2025-07-01; không dùng tên cập nhật năm 2026 để suy ngược cho năm 2025."@vi ;
+    vn:isCurrentSnapshot false ;
+    vn:name "Tỉnh Quảng Ngãi" ;
+    vn:snapshotDate "2025-07-01"^^xsd:date ;
+    vn:sourceName "Báo Điện tử Chính phủ — danh mục 2025" ;
+    vn:sourceRecordId "administrative_snapshot_14a35f767438afe5" ;
     vn:sourceUrl "https://baochinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-3321-don-vi-hanh-chinh-cap-xa-moi-102250704153652947.htm" ;
     vn:validFrom "2025-07-01"^^xsd:date .
 

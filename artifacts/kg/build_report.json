@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-26",
-  "dataset": "D:\\Graduation_Project\\data\\structured_records.jsonl",
-  "records_seen": 31949,
+  "generated_at": "2026-12-21",
+  "dataset": "data/structured_records.jsonl",
+  "records_seen": 31948,
   "nodes": 17973,
-  "relationships": 28460,
+  "relationships": 28459,
   "counts": {
     "node:District": 696,
     "node:HistoricalAdministrativeUnit": 10051,
@@ -11,9 +11,9 @@
     "node:Province": 68,
     "node:TourismPlace": 453,
     "node:Ward": 6642,
-    "records_seen": 31949,
+    "records_seen": 31948,
     "relationship:LOCATED_IN": 17842,
-    "relationship:PARTLY_MERGED_INTO": 1105,
-    "relationship:REORGANIZED_INTO": 9513
+    "relationship:PARTLY_MERGED_INTO": 1103,
+    "relationship:REORGANIZED_INTO": 9514
   }
 }

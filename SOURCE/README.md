@@ -75,7 +75,7 @@ Các phép tra mã, đếm và liệt kê được hỗ trợ có thể chọn m
 
 ## Dữ liệu dùng cho phiên bản hiện tại
 
-Tập đang dùng có 31.949 tài liệu: 28.138 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 453 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.177 vector 768 chiều, gồm 31.496 đoạn hành chính và 1.681 đoạn du lịch. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
+Tập đang dùng có 31.948 tài liệu: 28.137 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 453 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.176 vector 768 chiều, gồm 31.495 đoạn hành chính và 1.681 đoạn du lịch. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
 
 - `Graduation_Project/data/structured_records.jsonl`: đầu vào KG có cấu trúc, ba snapshot riêng.
 - `Graduation_Project/data/rag_dataset_final.jsonl`: văn bản dùng để mã hóa E5 và tìm kiếm FAISS.
@@ -107,7 +107,7 @@ Chỉ chạy một lượt build FAISS với cùng cấu hình. Tiến độ ở
 
 ## Kiểm thử
 
-Ngày 17/12/2026, bản làm việc cục bộ đạt 577/577 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP và 28/28 bước Chrome. Sau đợt sửa cùng ngày, bộ pytest có 584 ca (579/579 đạt trên máy chưa cài `vietnam_provinces`); hai tập lệnh `scripts/verify_answers_province.py` và `scripts/verify_answers_ward.py` đối chiếu câu trả lời với đáp án tính từ đồ thị, đạt 559/559 và 391/391. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
+Ngày 21/12/2026, bản cục bộ đạt 589/589 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP, 23/23 câu hồi quy bổ sung và 28/28 bước Chrome. Hai tập lệnh đối chiếu với đồ thị đạt 559/559 ca cấp tỉnh và 391/391 ca cấp xã khi tắt LLM và FAISS. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
 
 Chạy trong `SOURCE` từ cửa sổ thứ hai. Hai lệnh cuối cần máy chủ đang hoạt động và bước kiểm tra giao diện dùng Chrome đã cài.
 

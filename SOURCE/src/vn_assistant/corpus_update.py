@@ -81,6 +81,23 @@ def _record(kind, data, domain="administration", source="vietnam-provinces", url
             "record_type": kind, "domain": domain, "source_name": source, "source_url": url, "data": data}
 
 
+def conversion_record(data):
+    # Article 1(21), Resolution 202/2025/QH15 supersedes the package's
+    # inferred 82→80 crosswalk. Ward-level splits have separate rules.
+    if data["level"] == "province" and data["old_code"] == "82":
+        if data["new_code"] == "80":
+            return None
+        if data["new_code"] != "82":
+            raise ValueError("Unexpected Tiền Giang destination")
+        data = dict(data, is_partial=False, description=(
+            "Theo khoản 21 Điều 1 Nghị quyết 202/2025/QH15, toàn bộ diện tích và dân số "
+            "tỉnh Tiền Giang và tỉnh Đồng Tháp được sắp xếp thành tỉnh Đồng Tháp. "
+            "Chính quyền mới hoạt động từ ngày 01/07/2025."))
+        return _record("administrative_conversion", data, source="Quốc hội, Nghị quyết 202/2025/QH15",
+                       url="https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/202qh.signed.pdf")
+    return _record("administrative_conversion", data)
+
+
 def collect_administration():
     import importlib.metadata
     from vietnam_provinces import Province, Ward, legacy
@@ -160,7 +177,9 @@ def collect_administration():
                     f"{new_name}, mã mới {data['new_code']}. " +
                     ("Chỉ chuyển một phần hoặc có nhiều đơn vị kế tiếp; không được suy ra chuyển toàn bộ địa bàn." if partial else "Đây là liên kết chuyển đổi giữa hai snapshot danh mục.") +
                     f" Mốc chuyển đổi được nguồn ghi nhận: {EFFECTIVE_DATE}.")
-                records.append(_record("administrative_conversion", data))
+                record = conversion_record(data)
+                if record is not None:
+                    records.append(record)
     report = {"current_provinces": len(provinces), "current_wards": len(wards), "legacy_provinces": len(old_provinces),
               "legacy_districts": len(districts), "legacy_wards": len(old_wards), "records": len(records),
               "conversion_links": sum(row["record_type"] == "administrative_conversion" for row in records), "skipped_conversion_links": skipped,

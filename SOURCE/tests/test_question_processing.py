@@ -404,3 +404,18 @@ def test_catalogue_lookups_read_the_unit_that_was_asked_about(tmp_path):
     QuestionProcessor(QuestionRouter(tmp_path / "missing"), kg).process("Thành phố Hải Dương thuộc tỉnh nào?")
     assert ("15_district_conversion", {"district": "Thành phố Hải Dương"}) in kg.calls
     assert ("04_merger_history", {"old_name": "Tỉnh Hải Dương"}) not in kg.calls
+
+
+@pytest.mark.parametrize("q,expected", [
+    ("Có bao nhiêu tỉnh mới hình thành sau sáp nhập?", "20_merged_provinces"),
+    ("Có bao nhiêu tỉnh mới được thành lập sau sáp nhập?", "20_merged_provinces"),
+    ("Có bao nhiêu tỉnh mới được tạo ra sau sáp nhập?", "20_merged_provinces"),
+    ("Trước khi sáp nhập có bao nhiêu tỉnh không sáp nhập?", "18_unmerged_provinces"),
+])
+def test_report_merger_wording(tmp_path, q, expected):
+    router = QuestionRouter(tmp_path / "missing")
+    kg = extract_query_plan(q, router.classify(q))["kg"]
+    assert kg["query"] == expected
+    assert kg["params"]["count_only"]
+    if expected == "20_merged_provinces":
+        assert kg["params"]["side"] == "new"

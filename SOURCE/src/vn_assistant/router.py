@@ -201,7 +201,7 @@ _GUARDED_QUERIES = _NATIONAL_QUERIES | {"02_wards_in_province", "13_ward_count_i
 _NATIONAL_WORDS = set("""thi tran dia ban toan bo it nhat hien thuoc tai co bao nhieu may so luong tong cong la gi nao nhung cac danh sach liet ke ke ten cho biet hay vui long minh toi em ban
     duoc khong a vay the nhi oi giup voi ca nuoc da dang se roi lai nua het tat thi viet nam ta dat toan quoc tren hien nay tai bay gio theo danh muc hanh chinh don vi cap
     tinh thanh pho tp xa phuong dac khu truc thuoc trung uong sau truoc khi sap nhap sap xep hop nhat gop bi chua phai can tu tung he
-    giu nguyen van thay doi rieng doc lap moi cu day hinh nhieu hoac va gom bao ke tru chi con lai ra o cua trong dot nam thang hien hanh
+    giu nguyen van thay doi rieng doc lap moi cu day hinh tao nhieu hoac va gom bao ke tru chi con lai ra o cua trong dot nam thang hien hanh
     voi khac nhau dia gioi""".split())
 _KIND = r"(phường|xã|đặc khu|đơn vị (?:hành chính )?cấp xã)"
 _PLACE = r"(?:tỉnh(?:\s+thành)?|thành phố|địa phương)"
@@ -331,8 +331,8 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
     # "Có bao nhiêu tỉnh bị sáp nhập?" asks about every merged province, not the 34 current ones (query 20).
     merged_all = None
     if not (code or unmerged or merged_from or province) and not re.search(r"\btruoc\b", folded) and has_tinh and re.search(
-            r"\b(?:bi|da|duoc)\s+(?:(?:bi|duoc)\s+)?(?:sap nhap|gop|hop nhat)\b|\bhinh thanh tu\b|\bhop nhat tu\b|\bsap nhap tu\s+(?:nhieu|hai|ba|\d)", folded):
-        side = "new" if re.search(r"\btinh(?:\s+thanh)?(?:\s+pho)?\s+moi\b|\bhinh thanh\b|\bhop nhat tu\b|\btu\s+(?:nhieu|hai|ba|\d)", folded) else "old"
+            r"\b(?:bi|da|duoc)\s+(?:(?:bi|duoc)\s+)?(?:sap nhap|gop|hop nhat)\b|\b(?:hinh thanh|thanh lap|tao ra) (?:tu|sau)\b|\bhop nhat tu\b|\bsap nhap tu\s+(?:nhieu|hai|ba|\d)", folded):
+        side = "new" if re.search(r"\btinh(?:\s+thanh)?(?:\s+pho)?\s+moi\b|\b(?:hinh thanh|thanh lap|tao ra)\b|\bhop nhat tu\b|\btu\s+(?:nhieu|hai|ba|\d)", folded) else "old"
         counting = bool(re.search(r"\b(?:bao nhieu|may|so luong)\b", folded))
         merged_all = {"query": "20_merged_provinces", "params": {"side": side, **({"count_only": True} if counting else {})}}
     ward_list = not code and bool(province or subject) and bool(re.search(r"\b(?:phường|xã|đặc khu)\b", lowered)) and bool(
@@ -360,7 +360,7 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
             kg = {"query": "03_unit_by_code", "params": {"code": code}}
         elif merged_all:
             kg = merged_all
-        elif unmerged and province_count and not legacy:
+        elif unmerged and province_count:
             kg = {"query": "18_unmerged_provinces", "params": {"count_only": True}}
         elif city_count and not legacy:
             kg = {"query": "11_province_count", "params": {"city_only": True}}
@@ -414,9 +414,15 @@ def extract_query_plan(question: str, classification: Classification) -> dict[st
         # Districts were abolished in 2025; "Quận 1 bây giờ là phường nào?" is answered by where its wards went.
         name = kg["params"].get("keyword") or kg["params"]["old_name"]
         kg_fallback, kg = kg, {"query": "15_district_conversion", "params": {"district": name[0].upper() + name[1:]}}
+    if kg and kg["query"] == "19_ward_count_by_province":
+        # A ranking cannot qualify the population by geography or demographics.
+        qualifier = re.search(r"\b(?:ven biển|ven sông|miền (?:bắc|trung|nam|núi)|biên giới|đông dân|vùng cao|du lịch)\b", lowered)
+        if qualifier:
+            constraints["unsupported"].append("điều kiện chưa hỗ trợ: " + qualifier.group())
+            warnings = list(constraints["unsupported"])
+            kg = None
     if kg and kg["query"] in _GUARDED_QUERIES and not kg["params"].get("exact_name"):
         # A count or list must not silently drop a condition it cannot read ("tỉnh ven biển", "phường ven sông").
-        # shortcut: multi-province comparisons (19) are not guarded; their wording (hơn, trừ, top) needs its own list.
         allowed = _NATIONAL_WORDS | set(fold_query(str(kg["params"].get("province", ""))).split())
         # Only clauses about units are read; "… và dân số bao nhiêu?" is a separate aspect the answer reports as missing.
         clauses = [c for c in re.split(r"\s*(?:[,;]|\bvà\b|\bcòn\b)\s*", question)

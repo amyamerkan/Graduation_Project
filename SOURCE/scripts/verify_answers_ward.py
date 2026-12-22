@@ -59,13 +59,13 @@ cases = []
 
 
 def has_all(group, q, items, status=("answered",)):
-    cases.append((group, q, lambda body, st: st in status and all(x in body for x in items), " | ".join(items)))
+    cases.append((group, q, lambda body, st: st in status and all(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", body) for x in items), " | ".join(items)))
 
 
 for w in rnd.sample(unique_wards, 120):
-    has_all("ward_to_province", f"{name(w)} thuộc tỉnh nào?", [ward_prov[w]])
+    has_all("ward_to_province", f"{name(w)} thuộc tỉnh nào?", [name(w), ward_prov[w]])
 for w in rnd.sample(unique_wards, 60):
-    has_all("ward_code", f"Mã của {name(w)} ({ward_prov[w]}) là gì?", [code(w)])
+    has_all("ward_code", f"Mã của {name(w)} ({ward_prov[w]}) là gì?", [name(w), ward_prov[w], code(w)])
     has_all("code_to_ward", f"Mã {code(w)} là đơn vị nào?", [name(w)])
 for u in rnd.sample(old_single, 80):
     t = next(t for p in MOVES for t in g.objects(u, p))
@@ -81,9 +81,14 @@ for q in ["Hà Nội có bao nhiêu phường ven sông?", "TP.HCM có bao nhiê
           "Huế có bao nhiêu xã miền núi?", "Nghệ An có bao nhiêu xã biên giới?", "Hà Nội có bao nhiêu phường đông dân?",
           "Lào Cai có bao nhiêu xã vùng cao?", "Quảng Ninh có bao nhiêu phường du lịch?"]:
     cases.append(("per_province_trap", q, lambda body, st: st == "abstained", "abstained"))
-for q, want in [("Hà Nội hiện có bao nhiêu phường?", None), ("Số xã của Nghệ An là bao nhiêu?", None),
-                ("Thành phố Hồ Chí Minh có tổng cộng bao nhiêu phường?", None), ("Huế có mấy xã?", None)]:
-    cases.append(("per_province_ok", q, lambda body, st: st == "answered" and re.search(r"\d", body), "answered with a number"))
+for q, province, kind in [
+    ("Hà Nội hiện có bao nhiêu phường?", "Thành phố Hà Nội", "Phường"),
+    ("Số xã của Nghệ An là bao nhiêu?", "Tỉnh Nghệ An", "Xã"),
+    ("Thành phố Hồ Chí Minh có tổng cộng bao nhiêu phường?", "Thành phố Hồ Chí Minh", "Phường"),
+    ("Huế có mấy xã?", "Thành phố Huế", "Xã"),
+]:
+    n = sum(p == province and name(w).startswith(kind + " ") for w, p in ward_prov.items())
+    has_all("per_province_ok", q, [str(n), province])
 
 results, started = [], time.time()
 for group, q, check, want in cases:
@@ -91,14 +96,21 @@ for group, q, check, want in cases:
         r = svc.answer(q)
         body = str(r.get("answer", "")).split("Nguồn minh chứng")[0]
         ok = bool(check(body, r.get("status")))
+        if group in {"ward_to_province", "ward_code"}:
+            ok = ok and (r.get("plan", {}).get("kg") or {}).get("query") == "08_entity_facts"
         results.append({"group": group, "q": q, "ok": ok, "want": want, "status": r.get("status"),
                         "query": (r.get("plan", {}).get("kg") or {}).get("query"), "answer": body.strip()[:400]})
     except RuntimeError as e:
-        # 08_entity_facts needs the LLM to phrase the answer; check the KG evidence it would be given instead.
+        if str(e) != "LLM disabled" or group != "ward_code":
+            raise
+        # Grade the exact name, province and code on a single current Ward record.
         p = proc.process(q)
-        body = json.dumps(p.get("kg_results"), ensure_ascii=False, default=str)
+        expected = want.split(" | ")
+        matches = [row for row in p["kg_results"] if row.get("type") == str(VN.Ward)
+                   and [row.get(k) for k in ("name", "provinceName", "code")] == expected]
+        body = json.dumps(matches, ensure_ascii=False, default=str)
         st = "answered" if p.get("kg_results") else "abstained"
-        results.append({"group": group, "q": q, "ok": bool(check(body, st)), "want": want, "status": st + " (evidence only)",
+        results.append({"group": group, "q": q, "ok": len(matches) == 1 and p["plan"]["kg"]["query"] == "08_entity_facts" and bool(check(body, st)), "want": want, "status": st + " (evidence only)",
                         "query": (p.get("plan", {}).get("kg") or {}).get("query"), "answer": body[:400]})
     except Exception as e:
         results.append({"group": group, "q": q, "ok": False, "want": want, "status": "ERROR", "answer": f"{type(e).__name__}: {e}"})

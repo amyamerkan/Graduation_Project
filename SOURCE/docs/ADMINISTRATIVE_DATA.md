@@ -5,7 +5,7 @@
 
 ## 1. Phạm vi
 
-Miền `administration` có **31.496** bản ghi: 17.520 snapshot đơn vị, 10.618 liên kết chuyển đổi, 37 hồ sơ thuộc tính văn bản và 3.321 dòng đối chiếu Cục Thống kê. Danh mục gốc từ `vietnam-provinces==2026.9.0`; đợt bổ sung đã đối chiếu đủ 34 tỉnh và 3.321 đơn vị cấp xã hiện tại với nguồn chính thức, cập nhật 29 tên/cách ghi khác nhau. 34 tên tỉnh ở baseline 2025 được đối chiếu riêng với bảng năm 2025.
+Miền `administration` có **31.495** bản ghi: 17.520 snapshot đơn vị, 10.617 liên kết chuyển đổi, 37 hồ sơ thuộc tính văn bản và 3.321 dòng đối chiếu Cục Thống kê. Danh mục gốc từ `vietnam-provinces==2026.9.0`; đợt bổ sung đã đối chiếu đủ 34 tỉnh và 3.321 đơn vị cấp xã hiện tại với nguồn chính thức, cập nhật 29 tên/cách ghi khác nhau. 34 tên tỉnh ở baseline 2025 được đối chiếu riêng với bảng năm 2025.
 
 Không có dữ liệu polygon ranh giới, tọa độ đầy đủ hoặc hồ sơ pháp lý hoàn chỉnh cho từng sự kiện. Hai tên/mã giống nhau ở hai snapshot không đồng nghĩa đó là cùng thực thể lịch sử liên tục.
 
@@ -65,7 +65,9 @@ Cha/con phải tồn tại cùng snapshot. Cấu trúc lịch sử: xã → huy�
 | `is_partial=false` | `REORGANIZED_INTO` | Liên kết chuyển đổi sau sắp xếp |
 | `is_partial=true` | `PARTLY_MERGED_INTO` | Chuyển một phần địa bàn; không kết luận nhập toàn bộ |
 
-Builder nối từ node `legacy` tới node `reorganized2025`. Tên đích dùng baseline 2025, không lấy tên cập nhật 2026 thay vào. Dữ liệu có 9.513 quan hệ chuyển đổi thông thường và 1.105 quan hệ chuyển một phần. Báo cáo collector còn lưu 10 mục chuyển đổi bị bỏ qua do không khớp đơn vị tham chiếu; không được tự tạo cạnh để bù.
+Ở cấp tỉnh, khoản 21 Điều 1 [Nghị quyết 202/2025/QH15](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/202qh.signed.pdf) xác định Tiền Giang hợp nhất toàn bộ với Đồng Tháp. Hàm `conversion_record` loại liên kết 82 → 80 do gói danh mục suy ra và giữ 82 → 82 dưới dạng chuyển toàn bộ. 63 tỉnh, thành phố cũ có đúng 63 cạnh. Trong 23 đích hợp nhất, 17 đích nhận hai nguồn và 6 đích nhận ba nguồn. Các chuyển đổi cấp xã được xử lý riêng.
+
+Builder nối từ node `legacy` tới node `reorganized2025`. Tên đích dùng baseline 2025, không lấy tên cập nhật 2026 thay vào. Dữ liệu có 9.514 quan hệ chuyển đổi thông thường và 1.103 quan hệ chuyển một phần. Báo cáo collector còn lưu 10 mục chuyển đổi bị bỏ qua do không khớp đơn vị tham chiếu; không được tự tạo cạnh để bù.
 
 Một liên kết có thể giữ cùng mã/tên qua hai snapshot; quan hệ đó chưa đủ để khẳng định có một vụ sáp nhập thực địa. Nên trình bày là chuyển đổi danh mục theo nguồn, giữ trường `transitionType` và dẫn nguồn.
 

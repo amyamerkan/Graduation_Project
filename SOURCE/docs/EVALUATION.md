@@ -48,7 +48,7 @@ Các đường dẫn dữ liệu/artifacts còn lại trong tài liệu tính t�
 | KG exact-set metrics | Precision/Recall/F1 đều 1,0 | Chỉ tính 14 ca có `expected_rows`; tổng 9 binding dương trong các ca này |
 | Router chạy lại, sau áp quy tắc | Route/domain/joint accuracy đều 1,0 trên 26 câu | Tập phát triển nhỏ, thủ công, có mẫu gần dữ liệu huấn luyện |
 | Router Logistic Regression trước quy tắc | Route 0,8846; domain 0,9231 | Cùng 26 câu; phải tách khỏi kết quả sau quy tắc |
-| Corpus/index hiện có | 31.949 tài liệu; 33.169 vector, 768 chiều | Kiểm kê dữ liệu/config/SQLite, không phải accuracy |
+| Corpus/index hiện có | 31.948 tài liệu; 33.176 vector, 768 chiều | Kiểm kê dữ liệu/config/SQLite, không phải accuracy |
 | Unit test sau sửa tra mã | 350/350 | `artifacts/admin_code_fix_2026-10-25/unit_report.xml`; gồm 86 ca hồi quy mới |
 | UI sau sửa tra mã | 33/33 | `artifacts/admin_code_fix_2026-10-25/ui/ui_report.json`; Chromium, trao đổi KG thật, kiểm tra nhãn/lưu lịch sử và mô phỏng lỗi |
 | HTTP sau sửa tra mã | 65/65 | `artifacts/admin_code_fix_2026-10-25/backend_report.json`, mode `full_faiss`; KG thật, E5/Qwen cho câu du lịch, tra mã dùng `structured_kg` |

@@ -89,7 +89,7 @@ Router đã được huấn luyện lại với 3.402 câu trong artifacts hiệ
 | Router | `artifacts/router/router.joblib` | Nạp mô hình và danh sách alias điểm đến |
 | Neo4j tùy chọn | `SOURCE/docker-compose.yml`, CSV KG | Nạp graph để khảo sát; API hiện không truy vấn Neo4j |
 
-Thống kê đối chiếu trực tiếp: **31.949 tài liệu**, **33.169 vector**, **17.973 node**, **28.460 quan hệ xuất CSV**. Số node bao gồm nhiều phiên bản của cùng mã hành chính. Bảng và quan hệ chi tiết ở [DATABASE.md](DATABASE.md).
+Thống kê đối chiếu trực tiếp: **31.948 tài liệu**, **33.176 vector**, **17.973 node**, **28.459 quan hệ xuất CSV**. Số node bao gồm nhiều phiên bản của cùng mã hành chính. Bảng và quan hệ chi tiết ở [DATABASE.md](DATABASE.md).
 
 ## 6. Ba luồng truy vấn
 

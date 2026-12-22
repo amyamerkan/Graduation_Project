@@ -1,0 +1,32 @@
+﻿VIEGO — NHẬT KÝ SỬA LỖI VÀ KIỂM THỬ
+Kiểm thử ngày 21/12/2026. Chốt ghi chú ngày 22/12/2026.
+Nhánh codex/viego-qa-2026-12-16, mốc 0da22ea. Chỉ sửa local, chưa commit hoặc push.
+
+1. Dữ liệu và chỉ mục
+- Sửa quy trình nhập dữ liệu trong corpus_update.py để loại liên kết sai Tiền Giang → Tây Ninh. Ghi nhận toàn bộ Tiền Giang hợp nhất với Đồng Tháp theo khoản 21 Điều 1 Nghị quyết 202/2025/QH15. Thêm kiểm thử đích đến của cả 63 đơn vị cấp tỉnh cũ.
+- Nguồn đối chiếu https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/202qh.signed.pdf#page=4
+- Đồng bộ dữ liệu có cấu trúc và kho RAG. Tổng 31.948 bản ghi gồm 31.495 hành chính và 453 du lịch. Giữ nguyên các tập nghiên cứu lịch sử D0, D1.
+- Dựng lại đồ thị với 17.973 nút, 28.459 quan hệ gồm 17.842 locatedIn, 9.514 reorganizedInto và 1.103 partlyMergedInto. Cập nhật OWL, TTL, CSV và thống kê.
+- Cập nhật FAISS và SQLite. Dùng lại 33.175 vector, mã hóa lại 1 đoạn bằng E5. Tổng 33.176 vector 768 chiều. ID khớp với SQLite. Đã đối chiếu lại 5 mã SHA-256 trong manifest.
+- Phân biệt 52 đơn vị cũ hợp nhất thành 23 đơn vị mới và 11 đơn vị không sáp nhập. Danh mục ngày 24/10/2026 gồm 25 tỉnh và 9 thành phố. Không áp số liệu này ngược về năm 2025.
+
+2. Xử lý câu hỏi và kiểm tra đáp án
+- Sửa nhận diện câu phủ định và các cách hỏi về đơn vị hình thành, được tạo ra hoặc thành lập sau sáp nhập. Phân biệt số đơn vị tham gia với số đơn vị mới.
+- Ưu tiên đúng cấp hành chính, tránh hiểu phường Thái Bình là tỉnh cũ. Chọn tên khớp đầy đủ khi truy vấn SPARQL để Xã Phù Mỹ không khớp nhầm tên dài hơn. Hỏi lại khi còn nhiều địa danh phù hợp. Bổ sung kiểm tra phạm vi câu hỏi.
+- Siết kiểm tra ranh giới tên, tuyến truy vấn và số liệu theo tỉnh. Kiểm tra tên xã, tỉnh và mã trên cùng một dòng bằng chứng. Bổ sung kiểm thử hồi quy và tập lệnh verify_report_examples.py.
+
+3. Kết quả kiểm thử
+- pytest đạt 589/589. Có 1 cảnh báo Starlette về việc dùng httpx với TestClient. Chưa thay thư viện kiểm thử.
+- Đồ thị đạt 17/17. Định tuyến đạt 26/26. Chrome đạt 28/28 bước, gồm 7 bước trên kích thước màn hình di động.
+- HTTP chạy với Qwen3-0.6B, E5 và full_faiss đạt 65/65. Có 29 câu trả lời đầy đủ, 1 câu trả lời một phần, 5 cần làm rõ, 27 từ chối và 3 yêu cầu sai nhận HTTP 422 đúng dự kiến.
+- Thời gian API trên máy thử có trung vị 8,557 ms, phân vị 95 là 3.341,331 ms và tối đa 6.843,053 ms. Không suy rộng cho máy chủ khác.
+- Kiểm tra HTTP bổ sung đạt 23/23, gồm đủ 13 câu Bảng 4.14 và 10 câu hồi quy.
+- Đối chiếu đồ thị đạt 559/559 ca cấp tỉnh và 391/391 ca cấp xã. Bộ cấp xã gồm 306 trả lời, 60 chỉ kiểm tra bằng chứng, 17 trả lời một phần và 8 từ chối. Hai bộ này tắt LLM và FAISS, dùng đáp án suy từ đồ thị nên không đo độc lập độ chính xác đầu cuối.
+- Kết quả và ảnh kiểm thử nằm trong thư mục artifacts/qa_2026-12-21 của dự án. Máy chủ tạm phục vụ kiểm thử đã dừng.
+
+4. Báo cáo và sơ đồ
+- Giữ khung Word, hai bìa, bố cục chương và phụ lục. Để trống ngày, tháng ở hai dòng ký năm 2026 để nhóm điền khi ký. Sửa lời cảm ơn, thuật ngữ, trích dẫn và mốc dữ liệu.
+- Cập nhật mô tả dữ liệu, thuật toán chọn địa danh, các tuyến truy vấn, bảng 9 điểm cuối API, kết quả, giới hạn đánh giá, Bảng 4.2, 4.14 và Phụ lục A.1. Tách kết quả lịch sử khỏi lần chạy mới.
+- Vẽ lại Hình 2.3 về lược đồ đồ thị và Hình 4.1 về phân loại câu hỏi sáp nhập. Thay ảnh giao diện Hình 3.2. Đã kiểm tra cả 6 sơ đồ nhúng trùng với các tệp PNG trong Diagrams.
+- Bản kết xuất kiểm tra có 75 trang, 47 bảng Word, 9 hình nội tuyến, 21 công thức và 192 tham chiếu số trang. Phân trang có thể thay đổi khi Word cập nhật trường hoặc dùng phông khác.
+- Đồng bộ hai README và tài liệu kỹ thuật về dữ liệu, kiến trúc, RAG và đánh giá. Giữ nguyên nhật ký lịch sử. Chưa triển khai lên máy chủ.

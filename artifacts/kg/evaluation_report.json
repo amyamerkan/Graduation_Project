@@ -20,7 +20,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 57.434900001680944,
+      "latency_ms": 45.87883299973328,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_5020725bc169a062",
@@ -57,7 +57,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 518.7392000007094,
+      "latency_ms": 406.3177080024616,
       "sample": [
         {
           "ward": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -94,7 +94,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 27.917600000364473,
+      "latency_ms": 20.54150000185473,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_520d15edd9e66a8d",
@@ -114,7 +114,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 607.7685000018391,
+      "latency_ms": 367.17245900217677,
       "sample": [
         {
           "oldUnit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_fa1157a0af391867",
@@ -123,7 +123,8 @@
           "newName": "Xã Cờ Đỏ",
           "newCode": "31261",
           "validFrom": "2025-07-01",
-          "transitionType": "liên kết chuyển đổi sau sắp xếp"
+          "transitionType": "liên kết chuyển đổi sau sắp xếp",
+          "mergedWith": ""
         }
       ]
     },
@@ -135,7 +136,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 24.033199999394128,
+      "latency_ms": 19.19554099731613,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -155,7 +156,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 22.2713000002841,
+      "latency_ms": 19.894625002052635,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_3f337c1dcc70a82d",
@@ -175,7 +176,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 23.38170000075479,
+      "latency_ms": 18.240041004901286,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_162cb752de2843a8",
@@ -195,7 +196,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 23.348900002019946,
+      "latency_ms": 18.261625002196524,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_e5429e52e8eaa28e",
@@ -215,7 +216,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 18.662100002984516,
+      "latency_ms": 15.467790995899122,
       "sample": []
     },
     {
@@ -226,7 +227,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 18.389600001682993,
+      "latency_ms": 17.82104200538015,
       "sample": []
     },
     {
@@ -237,7 +238,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 20.48110000032466,
+      "latency_ms": 14.045832998817787,
       "sample": []
     },
     {
@@ -248,7 +249,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 47.85070000070846,
+      "latency_ms": 34.3120409961557,
       "sample": []
     },
     {
@@ -259,7 +260,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 77.41609999720822,
+      "latency_ms": 53.72633300430607,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_454ac54af3e12762",
@@ -280,7 +281,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 72.32379999913974,
+      "latency_ms": 49.99149999639485,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_8d73d3235d23bbcb",
@@ -300,7 +301,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 68.7672999993083,
+      "latency_ms": 48.43249999976251,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_63b239eed266f02a",
@@ -319,7 +320,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 64.22000000020489,
+      "latency_ms": 53.04095899919048,
       "sample": []
     },
     {
@@ -330,7 +331,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 1092.324400000507,
+      "latency_ms": 1045.2581249992363,
       "sample": [
         {
           "entity": "https://w3id.org/vn-assistant/resource/tourismplace_61b3193f33b8a1a5",

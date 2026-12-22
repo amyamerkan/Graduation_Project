@@ -388,6 +388,22 @@ class AnswerService:
         if planned_kg and _count_required(question, planned_kg):
             if not any(isinstance(row, dict) and str(row.get("count", "")).isdigit() for row in processed.get("kg_results", [])):
                 return abstain("missing_verified_count")
+        # Only direct, exact ward lookups can reuse the deterministic fact renderer.
+        # A name shared by multiple provinces requires clarification.
+        if planned_kg.get("query") == "08_entity_facts":
+            keyword = planned_kg["params"].get("keyword", "")
+            direct = re.fullmatch(r"((?:phường|xã|đặc khu) .+?) thuộc (?:tỉnh|thành phố) nào[?.!]*", question.strip(), re.I)
+            if direct and direct[1].casefold() == keyword.casefold():
+                matches = [row for row in processed.get("kg_results", [])
+                           if str(row.get("name", "")).casefold() == keyword.casefold()
+                           and str(row.get("type", "")).endswith("#Ward")]
+                if len(matches) > 1:
+                    result = abstain("ambiguous_ward_name")
+                    result.update(status="needs_clarification", answer="Có nhiều đơn vị trùng tên. Bạn cho biết thêm tỉnh hoặc mã hành chính nhé.")
+                    return result
+                if len(matches) == 1 and matches[0].get("code") and matches[0].get("provinceName"):
+                    processed = {**processed, "kg_results": matches}
+                    structured_code = True
         evidence_input = {**processed, "rag_results": []} if structured_code else processed
         evidence = build_evidence(evidence_input, max_evidence=self.max_evidence, min_rag_score=self.min_rag_score)
         if not evidence:

@@ -136,15 +136,16 @@ Hai lệnh sau cần máy chủ đang chạy trên cổng 8001. Nếu dùng Chro
 ```bash
 python scripts/verify_system.py --output ../artifacts/system_tests/local/backend_report.json
 python scripts/verify_ui.py --channel chrome --output ../artifacts/system_tests/local/ui
+python scripts/verify_report_examples.py --output ../artifacts/system_tests/local/report_examples.json
 ```
 
-### Kết quả kiểm tra ngày 17/12/2026
+### Kết quả kiểm tra ngày 21/12/2026
 
-Bản làm việc cục bộ dựa trên commit `a50fe3b` có các chỉnh sửa về đếm, xếp hạng và kiểm tra minh chứng. Lần chạy dùng máy chủ HTTP thật, Qwen, E5 và chỉ mục `full_faiss`.
+Bản local dựa trên `0da22ea` điều chỉnh chuyển đổi cấp tỉnh, phân loại câu hỏi và kiểm tra thực thể. Xem [kết quả chạy lại](artifacts/qa_2026-12-21/). Lần chạy dùng máy chủ HTTP thật, Qwen, E5 và chỉ mục `full_faiss`.
 
 | Nhóm | Đạt | Phạm vi |
 |---|---:|---|
-| pytest | 584 ca; 579/579 trên máy chưa cài `vietnam_provinces` | Kiểm thử tự động và hồi quy; 5 ca của mô-đun cập nhật kho cần thư viện này |
+| pytest | 589/589 | Kiểm thử tự động và hồi quy; 5 ca của mô-đun cập nhật kho cần thư viện này |
 | KG | 17/17 | Truy vấn mẫu và các điều kiện bắt buộc |
 | Định tuyến | 26/26 | Đúng cả miền và tuyến sau áp dụng quy tắc |
 | API | 65/65 | [Kịch bản HTTP](SOURCE/evaluation/system_queries.json), gồm cả đầu vào sai |
@@ -156,11 +157,11 @@ Trong 65 ca API, có 29 câu được trả lời đầy đủ, 1 câu được 
 
 ![Quy trình xây dựng đồ thị và chỉ mục](BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png)
 
-[Thống kê đồ thị](artifacts/kg/build_report.json) ghi nhận 17.973 nút và 28.460 quan hệ. [Cấu hình FAISS](artifacts/faiss/index_config.json) ghi nhận 33.177 vector 768 chiều, gồm 31.496 đoạn hành chính và 1.681 đoạn du lịch. Một tài liệu có thể tạo nhiều đoạn. Số vector vì thế khác số tài liệu.
+[Thống kê đồ thị](artifacts/kg/build_report.json) ghi nhận 17.973 nút và 28.459 quan hệ. [Cấu hình FAISS](artifacts/faiss/index_config.json) ghi nhận 33.176 vector 768 chiều, gồm 31.495 đoạn hành chính và 1.681 đoạn du lịch. Một tài liệu có thể tạo nhiều đoạn. Số vector vì thế khác số tài liệu.
 
 - **Hành chính:** gói [vietnam-provinces 2026.9.0](https://pypi.org/project/vietnam-provinces/2026.9.0/), đối chiếu với [danh mục Cục Thống kê](https://danhmuchanhchinh.nso.gov.vn/) (34 tỉnh/thành, 3.321 đơn vị cấp xã) và bảng chuyển đổi đơn vị hành chính năm 2025.
 - **Du lịch:** 453 hồ sơ điểm đến, chủ yếu từ [Cơ sở dữ liệu ngành Du lịch](https://csdl.vietnamtourism.gov.vn/).
-- **Tổng cộng:** 31.949 bản ghi.
+- **Tổng cộng:** 31.948 bản ghi.
 - Nguồn, thời điểm thu thập và giới hạn: [SOURCE/docs/DATA_SOURCES.md](SOURCE/docs/DATA_SOURCES.md) và [SOURCE/docs/DATA_PIPELINE.md](SOURCE/docs/DATA_PIPELINE.md).
 
 ## Giới hạn đã biết

@@ -64,10 +64,11 @@ class QuestionProcessor:
         index = self._names()
         kg_plan = plan.get("kg") or {}
         # "Hà Giang có bị sáp nhập không?" means the province unless a ward word is used; a bare name also matches communes.
-        ward_word = re.search(r"\b(?:xã|phường|thị trấn|đặc khu|quận|huyện|thị xã)\b", classification.question, re.I)
+        params = kg_plan.get("params", {})
+        asked = params.get("keyword") or params.get("old_name", "")
+        ward_word = re.match(r"(?:xã|phường|thị trấn|đặc khu|quận|huyện|thị xã)\s", asked, re.I)
         if index and kg_plan.get("query") in {"08_entity_facts", "04_merger_history"} and classification.domain == "administration" \
-                and not (ward_word and kg_plan["query"] == "04_merger_history"):
-            asked = kg_plan["params"].get("keyword") or kg_plan["params"].get("old_name", "")
+                and not ward_word:
             core = fold_query(_PREFIX.sub("", asked))
             old = index.legacy_provinces.get(core)
             # "Đắk Lắk giờ thuộc tỉnh nào?" names a pre-2025 province whose successor kept the name; the conversion record still answers it.

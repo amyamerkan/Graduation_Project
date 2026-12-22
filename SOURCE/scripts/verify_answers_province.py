@@ -75,7 +75,7 @@ def count_case(group, q, n):
 
 
 def names_case(group, q, names, status=("answered",)):
-    cases.append((group, q, lambda body, st: st in status and all(x in body for x in names), " | ".join(names)))
+    cases.append((group, q, lambda body, st: st in status and all(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", body) for x in names), " | ".join(names)))
 
 
 T = truth
@@ -153,6 +153,13 @@ for group, q, check, want in cases:
         r = svc.answer(q)
         body = str(r.get("answer", "")).split("Nguồn minh chứng")[0]
         ok = bool(check(body, r.get("status")))
+        query = (r.get("plan", {}).get("kg") or {}).get("query")
+        if group in {"new_from_merger_count", "merged_old_count"}:
+            ok = ok and query == "20_merged_provinces"
+        if group.startswith("unmerged_"):
+            ok = ok and query == "18_unmerged_provinces"
+        if group in {"old_to_new", "old_to_new_short", "yes_no_bi", "yes_no_khong"}:
+            ok = ok and query == "04_merger_history"
         results.append({"group": group, "q": q, "ok": ok, "want": want, "status": r.get("status"),
                         "query": (r.get("plan", {}).get("kg") or {}).get("query"), "answer": body.strip()[:400]})
     except Exception as e:
