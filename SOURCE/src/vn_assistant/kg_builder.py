@@ -58,6 +58,8 @@ class Node:
     latitude: str = ""
     longitude: str = ""
     address: str = ""
+    address_note: str = ""
+    current_address: str = ""
     source_urls: set[str] = field(default_factory=set)
     snapshot_date: str = ""
     is_current_snapshot: bool | None = None
@@ -95,6 +97,8 @@ class KnowledgeGraphBuilder:
         latitude: Any = "",
         longitude: Any = "",
         address: Any = "",
+        address_note: Any = "",
+        current_address: Any = "",
         source_url: Any = "",
         snapshot_date: Any = "",
         is_current_snapshot: bool | None = None,
@@ -123,6 +127,8 @@ class KnowledgeGraphBuilder:
         node.latitude = node.latitude or clean_text(latitude)
         node.longitude = node.longitude or clean_text(longitude)
         node.address = node.address or clean_text(address)
+        node.address_note = node.address_note or clean_text(address_note)
+        node.current_address = node.current_address or clean_text(current_address)
         node.snapshot_date = node.snapshot_date or clean_text(snapshot_date)
         if is_current_snapshot is not None:
             node.is_current_snapshot = is_current_snapshot
@@ -158,7 +164,8 @@ class KnowledgeGraphBuilder:
             self._ingest_conversion(data, record_id)
         elif record.get("record_type") == "tourism_place":
             place = self.add_node("TourismPlace", data.get("name"), description=data.get("description"),
-                                  address=data.get("address"), source=source, source_record_id=record_id,
+                                  address=data.get("address"), address_note=data.get("address_note"),
+                                  current_address=data.get("current_address"), source=source, source_record_id=record_id,
                                   source_url=record.get("source_url"), identity_context=record.get("source_url"))
             province = self.code_index.get(("Province", clean_text(data.get("province_code"))))
             self.add_relationship(place, "LOCATED_IN", province, record_id)
@@ -188,7 +195,9 @@ class KnowledgeGraphBuilder:
         self.add_relationship(unit, "LOCATED_IN", parent, record_id)
 
     def _ingest_conversion(self, data, record_id):
-        old_label, new_label = ("HistoricalProvince", "Province") if data["level"] == "province" else ("HistoricalAdministrativeUnit", "Ward")
+        # Five island districts had no commune, so the district itself became the special zone.
+        old_label, new_label = {"province": ("HistoricalProvince", "Province"), "district": ("District", "Ward"),
+                                "ward": ("HistoricalAdministrativeUnit", "Ward")}[data["level"]]
         old = self.code_index.get((old_label, data["old_code"], "legacy"))
         new = self.code_index.get((new_label, data["new_code"], "reorganized2025"))
         if old is None or new is None:
@@ -318,6 +327,10 @@ class KnowledgeGraphBuilder:
                 graph.add((uri, VN.description, Literal(node.description, lang="vi")))
             if node.address:
                 graph.add((uri, VN.address, Literal(node.address)))
+            if node.address_note:
+                graph.add((uri, VN.addressNote, Literal(node.address_note)))
+            if node.current_address:
+                graph.add((uri, VN.currentAddress, Literal(node.current_address)))
             if node.snapshot_date:
                 graph.add((uri, VN.snapshotDate, Literal(node.snapshot_date, datatype=XSD.date)))
             if node.is_current_snapshot is not None:
@@ -347,7 +360,7 @@ class KnowledgeGraphBuilder:
         graph.serialize(destination=str(ttl_path), format="turtle")
         graph.serialize(destination=str(owl_path), format="xml")
         with Path(nodes_path).open("w", encoding="utf-8", newline="") as stream:
-            fields = ["id", "label", "name", "code", "description", "valid_from", "valid_to", "source", "source_record_id", "latitude", "longitude", "address", "source_url", "snapshot_date", "is_current_snapshot"]
+            fields = ["id", "label", "name", "code", "description", "valid_from", "valid_to", "source", "source_record_id", "latitude", "longitude", "address", "address_note", "current_address", "source_url", "snapshot_date", "is_current_snapshot"]
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             for node in sorted(self.nodes.values(), key=lambda item: item.node_id):
@@ -357,7 +370,8 @@ class KnowledgeGraphBuilder:
                     "source": "|".join(sorted(node.source)),
                     "source_record_id": "|".join(sorted(node.source_record_id)),
                     "latitude": node.latitude, "longitude": node.longitude,
-                    "address": node.address, "source_url": "|".join(sorted(node.source_urls)),
+                    "address": node.address, "address_note": node.address_note, "current_address": node.current_address,
+                    "source_url": "|".join(sorted(node.source_urls)),
                     "snapshot_date": node.snapshot_date, "is_current_snapshot": node.is_current_snapshot,
                 })
         with Path(relationships_path).open("w", encoding="utf-8", newline="") as stream:

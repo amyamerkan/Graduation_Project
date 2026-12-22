@@ -1,0 +1,9 @@
+Python 3.11.9, Windows, chạy 25 tệp kiểm thử thành 4 phần song song.
+Phần 0: 113 passed
+Phần 1: 391 passed
+Phần 2: 41 passed, 6 errors
+Phần 3: 93 passed
+Tổng: 638 ca đạt, 6 ca chưa chạy được.
+
+6 lỗi đều ở tests/test_domain_update.py: ModuleNotFoundError: No module named 'vietnam_provinces' (gói chưa cài trên máy này).
+Chạy lại toàn bộ: python -m pytest -q

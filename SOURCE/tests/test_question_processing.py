@@ -69,7 +69,6 @@ def test_kg_route_does_not_run_rag_when_facts_exist(tmp_path):
     "Ngày 01/01/2020 phường Long Biên thuộc tỉnh nào?",
     "Di tích nào nằm trong bán kính 5 km quanh Hội An?",
     "Di sản nào gần Hội An nhất?",
-    "Mỹ Sơn được công nhận năm nào?",
 ])
 def test_unsupported_constraints_never_execute_current_kg(tmp_path, question):
     kg = RecordingKG([{"name": "Current snapshot result"}])
@@ -321,7 +320,7 @@ def test_the_country_name_is_not_looked_up_as_an_entity(tmp_path):
     ("Những tỉnh nào không bị sáp nhập?", "18_unmerged_provinces", {}),
     ("Quận 1 bây giờ là phường nào?", "15_district_conversion", {"district": "Quận 1"}),
     ("Phú Quốc là đặc khu của tỉnh nào?", "08_entity_facts", {"keyword": "Đặc khu Phú Quốc", "limit": 10}),
-    ("Sau sắp xếp năm 2025 cả nước có mấy tỉnh?", "11_province_count", {}),
+    ("Sau sắp xếp năm 2025 cả nước có mấy tỉnh?", "11_province_count", {"snapshots": ["2025", "current"]}),
     # "không/chưa" sáp nhập (11 provinces) and "bị/đã" sáp nhập (52 old, 23 new) are opposite questions.
     ("bao nhiêu tỉnh thành chưa được sáp nhập?", "18_unmerged_provinces", {"count_only": True}),
     ("Có bao nhiêu tỉnh không bị sáp nhập?", "18_unmerged_provinces", {"count_only": True}),

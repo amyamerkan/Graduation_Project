@@ -1,5 +1,23 @@
 # Kiểm thử và đánh giá hệ thống
 
+## Bộ 60 câu có đáp án chính thức, 22/12/2026
+
+`SOURCE/evaluation/official_questions.jsonl` có 60 câu. Đáp án được đối chiếu với nghị quyết, danh mục của Cục Thống kê, danh sách di sản UNESCO và trang của Văn Miếu. Hai câu du lịch dựa vào Cơ sở dữ liệu ngành Du lịch, cũng là nguồn của VieGo. 12 câu nằm ngoài phạm vi dữ liệu và phải bị từ chối.
+
+| Lần chạy | Đúng | Từ chối | Sai hoặc thiếu đáp án |
+|---|---:|---:|---:|
+| Lần đầu, trước khi sửa theo bộ này | 47 | 12 | 1 |
+| Sau khi sửa | 60 | 0 | 0 |
+| Chỉ dùng FAISS và Qwen, không có đồ thị | 23 | 0 | 37 |
+
+Trong 48 câu có đáp án, bản không có đồ thị trúng 22 câu, hệ thống đầy đủ trúng 35 câu ở lần đầu. Với 16 câu đếm, hai con số là 0 và 14. Bộ chấm dò từ khóa nên có thể cho điểm bản không có đồ thị cao hơn thực tế.
+
+Chỉ lần đầu đo được câu hỏi chưa gặp, khoảng tin cậy 95% của tỷ lệ đúng là 65,8–87,9%. Câu sai là "Hồ Ba Bể nằm ở đâu?", ban đầu được chấm đúng vì tiêu chí quá dễ. Từ lần thứ hai, bộ này là bộ hồi quy. Câu hỏi do nhóm phát triển soạn và chưa có người chấm độc lập.
+
+Chạy lại với `scripts/verify_official_questions.py --output X` khi máy chủ đang bật, hoặc `scripts/compare_text_only.py --output X` khi đã tắt máy chủ. Kết quả lưu ở [qa_2026-12-22](../../artifacts/qa_2026-12-22/).
+
+`SOURCE/tests/test_official_data.py` so dữ liệu với danh mục của Cục Thống kê và Nghị quyết 202/2025/QH15. Đây là phép thử duy nhất ở cấp xã không lấy đáp án từ đồ thị.
+
 ## Bản kiểm tra 16/12/2026
 
 523/523 ca pytest gồm 100 ca mới. KG đạt 17/17. Router đạt 25/26 với bộ nhãn gốc. Câu tra mã kèm mô tả có nhãn hybrid nhưng quy tắc hiện tại chọn KG để tránh suy diễn mã. Chưa thay đổi nhãn đánh giá. Chrome đạt 28/28, kiểm tra 7 chiều rộng. 56/65 ca TestClient đạt khi thiếu mô hình, gồm cả kiểm thử lỗi. Xem [kết quả cục bộ](../../artifacts/qa_2026-12-16/results.json).
@@ -48,7 +66,7 @@ Các đường dẫn dữ liệu/artifacts còn lại trong tài liệu tính t�
 | KG exact-set metrics | Precision/Recall/F1 đều 1,0 | Chỉ tính 14 ca có `expected_rows`; tổng 9 binding dương trong các ca này |
 | Router chạy lại, sau áp quy tắc | Route/domain/joint accuracy đều 1,0 trên 26 câu | Tập phát triển nhỏ, thủ công, có mẫu gần dữ liệu huấn luyện |
 | Router Logistic Regression trước quy tắc | Route 0,8846; domain 0,9231 | Cùng 26 câu; phải tách khỏi kết quả sau quy tắc |
-| Corpus/index hiện có | 31.948 tài liệu; 33.176 vector, 768 chiều | Kiểm kê dữ liệu/config/SQLite, không phải accuracy |
+| Corpus/index hiện có | 31.948 tài liệu; 33.218 vector, 768 chiều | Kiểm kê dữ liệu/config/SQLite, không phải accuracy |
 | Unit test sau sửa tra mã | 350/350 | `artifacts/admin_code_fix_2026-10-25/unit_report.xml`; gồm 86 ca hồi quy mới |
 | UI sau sửa tra mã | 33/33 | `artifacts/admin_code_fix_2026-10-25/ui/ui_report.json`; Chromium, trao đổi KG thật, kiểm tra nhãn/lưu lịch sử và mô phỏng lỗi |
 | HTTP sau sửa tra mã | 65/65 | `artifacts/admin_code_fix_2026-10-25/backend_report.json`, mode `full_faiss`; KG thật, E5/Qwen cho câu du lịch, tra mã dùng `structured_kg` |

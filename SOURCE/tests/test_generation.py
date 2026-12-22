@@ -491,3 +491,18 @@ def test_list_drops_places_the_source_repeats_under_another_id():
     evidence = build_evidence({"question": "Gợi ý địa điểm du lịch ở Huế", "plan": {"kg": {"query": "10_tourism_in_province", "params": {"province": "Huế"}}},
                                "kg_results": rows, "rag_results": []})
     assert len(evidence) == 1
+
+
+@pytest.mark.parametrize("question, uses_model", [
+    ("Hồ A ở đâu?", False),
+    ("Hồ A ở đâu và có gì đáng chú ý?", True),
+    ("Giới thiệu Hồ A và cho biết địa chỉ", True),
+])
+def test_address_question_keeps_its_descriptive_part(question, uses_model):
+    place = {**fact(name="Hồ A", uri="urn:place:a"), "entity": "urn:place:a", "address": "Phố B, Hà Nội"}
+    result = {**processed(kg=[place], rag=[rag("Hồ A là di tích lịch sử của thủ đô.")]), "question": question}
+    generator = FakeGenerator('{"claim_ids":["E02-C01"]}')
+    answer = AnswerService(FakeProcessor(result), generator).answer(question)
+    assert "Phố B, Hà Nội" in answer["answer"]
+    assert bool(generator.calls) is uses_model
+    assert ("di tích lịch sử" in answer["answer"]) is uses_model

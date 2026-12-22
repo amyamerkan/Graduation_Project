@@ -20,7 +20,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 45.87883299973328,
+      "latency_ms": 75.53030000053695,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_5020725bc169a062",
@@ -57,7 +57,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 406.3177080024616,
+      "latency_ms": 890.9088999971573,
       "sample": [
         {
           "ward": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -94,7 +94,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 20.54150000185473,
+      "latency_ms": 46.8886000016937,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_520d15edd9e66a8d",
@@ -114,7 +114,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 367.17245900217677,
+      "latency_ms": 973.8956999972288,
       "sample": [
         {
           "oldUnit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_fa1157a0af391867",
@@ -136,7 +136,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 19.19554099731613,
+      "latency_ms": 61.03609999991022,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_2a9e972a5a556b59",
@@ -156,7 +156,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 19.894625002052635,
+      "latency_ms": 47.96200000055251,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_3f337c1dcc70a82d",
@@ -176,7 +176,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 18.240041004901286,
+      "latency_ms": 36.45369999867398,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_162cb752de2843a8",
@@ -196,7 +196,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 18.261625002196524,
+      "latency_ms": 28.371899999910966,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/ward_e5429e52e8eaa28e",
@@ -216,7 +216,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 15.467790995899122,
+      "latency_ms": 33.268999999563675,
       "sample": []
     },
     {
@@ -227,7 +227,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 17.82104200538015,
+      "latency_ms": 41.85230000075535,
       "sample": []
     },
     {
@@ -238,7 +238,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 14.045832998817787,
+      "latency_ms": 32.31199999936507,
       "sample": []
     },
     {
@@ -249,7 +249,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 34.3120409961557,
+      "latency_ms": 93.01000000050408,
       "sample": []
     },
     {
@@ -260,7 +260,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 53.72633300430607,
+      "latency_ms": 128.03099999655387,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/historicaladministrativeunit_454ac54af3e12762",
@@ -281,7 +281,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 49.99149999639485,
+      "latency_ms": 134.495499998593,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_8d73d3235d23bbcb",
@@ -301,7 +301,7 @@
       "expected_total": 1,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 48.43249999976251,
+      "latency_ms": 121.57700000170735,
       "sample": [
         {
           "unit": "https://w3id.org/vn-assistant/resource/province_63b239eed266f02a",
@@ -320,7 +320,7 @@
       "expected_total": 0,
       "exhaustive": true,
       "false_positives": 0,
-      "latency_ms": 53.04095899919048,
+      "latency_ms": 82.05829999860725,
       "sample": []
     },
     {
@@ -331,7 +331,7 @@
       "expected_total": 1,
       "exhaustive": false,
       "false_positives": null,
-      "latency_ms": 1045.2581249992363,
+      "latency_ms": 1603.8292999983241,
       "sample": [
         {
           "entity": "https://w3id.org/vn-assistant/resource/tourismplace_61b3193f33b8a1a5",
@@ -363,7 +363,7 @@
           "type": "https://w3id.org/vn-assistant/ontology#TourismPlace",
           "province": "https://w3id.org/vn-assistant/resource/province_49007d4c7b40821e",
           "provinceName": "Thành phố Hà Nội",
-          "address": "Hồ Hoàn Kiếm còn được gọi là Hồ Gươm là một hồ nước ngọt tự nhiên, Hoàn Kiếm, Quận Hoàn Kiếm, Thành phố Hà Nội"
+          "address": "Hoàn Kiếm, Quận Hoàn Kiếm, Thành phố Hà Nội"
         },
         {
           "entity": "https://w3id.org/vn-assistant/resource/tourismplace_72eadddc63e129ba",

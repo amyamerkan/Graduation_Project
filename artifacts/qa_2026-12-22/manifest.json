@@ -1,0 +1,14 @@
+{
+  "base_commit": "a2c0406",
+  "date": "2026-12-22",
+  "vectors": 33218,
+  "dimension": 768,
+  "sqlite_ids_match": true,
+  "sha256": {
+    "data/structured_records.jsonl": "7a74918250ae902c189d8e45a66365cdfc862201c5c2725dfe382749ed8c2b4b",
+    "data/rag_dataset_final.jsonl": "6b7c2b2d32bb0c63951d5a144bd5fec591fc9afe71d2cf7ae01f54b736fea5a9",
+    "artifacts/faiss/metadata.sqlite3": "097a120951a298d54add9b468fa62c933fff41b0694d823439ef0409dfa163ac",
+    "artifacts/faiss/vn.index": "4cec7cdad8a8766b9941f5a653bed281cc767da1ce1fecbbdb02d1338772a9e1",
+    "artifacts/kg/vn_knowledge_graph.ttl": "deba9b17675736640ce0d49a2123212ab1acc51f8f246edd8f94e4dfca3c5ca4"
+  }
+}

@@ -33,7 +33,7 @@ Các liên kết giữa JSONL, RDF và SQLite là **quy ước định danh củ
 | `source_url` | string | URL danh mục, văn bản hoặc hồ sơ |
 | `data` | object | Các thuộc tính riêng của loại bản ghi |
 
-Phân bố hiện có: 17.520 snapshot, 10.617 liên kết chuyển đổi, 37 hồ sơ thuộc tính văn bản, 3.321 dòng đối chiếu chính thức và 453 hồ sơ du lịch, tổng **31.948** bản ghi. Các trường riêng được giải thích ở [ADMINISTRATIVE_DATA.md](ADMINISTRATIVE_DATA.md) và [TOURISM_DATA.md](TOURISM_DATA.md).
+Phân bố hiện có: 17.504 snapshot, 10.635 liên kết chuyển đổi, 37 hồ sơ thuộc tính văn bản, 3.321 dòng đối chiếu chính thức và 451 hồ sơ du lịch, tổng **31.948** bản ghi. Các trường riêng được giải thích ở [ADMINISTRATIVE_DATA.md](ADMINISTRATIVE_DATA.md) và [TOURISM_DATA.md](TOURISM_DATA.md).
 
 `stable_id(kind, *parts)` chuẩn hóa khóa, nối các thành phần và lấy 16 ký tự đầu của SHA-1, thêm tiền tố loại. Đây là ID kỹ thuật, không phải mã hành chính hoặc chữ ký xác minh nội dung.
 
@@ -92,14 +92,14 @@ sqlite3 -readonly artifacts/faiss/metadata.sqlite3 \
 sqlite3 -readonly artifacts/faiss/metadata.sqlite3 'PRAGMA integrity_check;'
 ```
 
-Kết quả đếm đã đối chiếu: `administration` có **31.495 chunk / 31.495 tài liệu**; `tourism` có **1.681 chunk / 453 tài liệu**.
+Kết quả đếm đã đối chiếu: `administration` có **31.497 chunk / 31.497 tài liệu**; `tourism` có **1.721 chunk / 451 tài liệu**.
 
 ## 5. Vector database / FAISS
 
 | Thuộc tính | Giá trị trong `artifacts/faiss/index_config.json` |
 |---|---|
 | Loại chỉ mục | `IndexIDMap2(IndexFlatIP(768))` |
-| Số vector | 33.176 |
+| Số vector | 33.218 |
 | Số tài liệu | 31.948 |
 | Kiểu số | `float32` |
 | Embedding | `intfloat/multilingual-e5-base` |
@@ -118,20 +118,20 @@ Namespace ontology: `https://w3id.org/vn-assistant/ontology#`; namespace thực 
 |---|---:|---|
 | `HistoricalProvince` | 63 | Snapshot tỉnh/thành cũ |
 | `District` | 696 | Quận/huyện lịch sử |
-| `HistoricalAdministrativeUnit` | 10.051 | Xã/phường lịch sử |
+| `HistoricalAdministrativeUnit` | 10.035 | Xã, phường, thị trấn lịch sử |
 | `Province` | 68 | 34 ở snapshot 2025 và 34 ở snapshot thu thập 2026 |
 | `Ward` | 6.642 | 3.321 ở mỗi snapshot mới |
-| `TourismPlace` | 453 | Điểm đến, di tích, bảo tàng và nơi tham quan |
+| `TourismPlace` | 451 | Điểm đến, di tích, bảo tàng và nơi tham quan |
 
-Tổng **17.973 node**. Ontology còn khai báo lớp di sản/pháp luật phục vụ tương thích; không có nghĩa corpus hiện tại có dữ liệu cho mọi lớp. `administrative_source_document` và `administrative_reference` đi vào RAG, chưa có nhánh ingest riêng để tạo node văn bản/sự kiện tương ứng trong KG. Các snapshot hiện tại được cập nhật nguồn và 29 tên theo bảng chính thức, giữ nguyên ID bản ghi và phiên bản 2025.
+Tổng **17.955 node**. Ontology còn khai báo lớp di sản/pháp luật phục vụ tương thích; không có nghĩa corpus hiện tại có dữ liệu cho mọi lớp. `administrative_source_document` và `administrative_reference` đi vào RAG, chưa có nhánh ingest riêng để tạo node văn bản/sự kiện tương ứng trong KG. Các snapshot hiện tại được cập nhật nguồn và 29 tên theo bảng chính thức, giữ nguyên ID bản ghi và phiên bản 2025.
 
-Thuộc tính node gồm tên, mã, mô tả, `validFrom`, `validTo`, `snapshotDate`, `isCurrentSnapshot`, `address`, `sourceName`, `sourceUrl`, `sourceRecordId`; tọa độ chỉ được ghi nếu nhánh ingest tương ứng cung cấp. Không giả định mọi node có tất cả thuộc tính.
+Thuộc tính node gồm tên, mã, mô tả, `validFrom`, `validTo`, `snapshotDate`, `isCurrentSnapshot`, `address`, `addressNote`, `currentAddress`, `sourceName`, `sourceUrl`, `sourceRecordId`; tọa độ chỉ được ghi nếu nhánh ingest tương ứng cung cấp. Không giả định mọi node có tất cả thuộc tính.
 
 | Quan hệ đang có | Số quan hệ trong báo cáo build | Ý nghĩa |
 |---|---:|---|
-| `LOCATED_IN` / `vn:locatedIn` | 17.842 | Đơn vị hoặc địa điểm thuộc đơn vị hành chính |
-| `REORGANIZED_INTO` / `vn:reorganizedInto` | 9.514 | Liên kết chuyển đổi giữa hai snapshot |
-| `PARTLY_MERGED_INTO` / `vn:partlyMergedInto` | 1.103 | Chuyển một phần hoặc trường hợp không thể coi là nhập toàn bộ |
+| `LOCATED_IN` / `vn:locatedIn` | 17.824 | Đơn vị hoặc địa điểm thuộc đơn vị hành chính |
+| `REORGANIZED_INTO` / `vn:reorganizedInto` | 9.530 | Liên kết chuyển đổi giữa hai snapshot, gồm 5 huyện đảo thành đặc khu |
+| `PARTLY_MERGED_INTO` / `vn:partlyMergedInto` | 1.105 | Chuyển một phần hoặc trường hợp không thể coi là nhập toàn bộ |
 
 Tổng **28.459 quan hệ xuất CSV**. RDF lưu triple quan hệ; `source_record_id` của từng cạnh được giữ trong `relationships.csv` nhưng không được biểu diễn dưới dạng reification/trường trên cạnh RDF. Provenance node không thay thế provenance pháp lý đầy đủ cho từng sự kiện.
 

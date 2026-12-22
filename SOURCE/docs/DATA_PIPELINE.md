@@ -122,12 +122,12 @@ Khi hoàn tất, builder tạo FAISS `IndexIDMap2(IndexFlatIP)`, sao lưu SQLite
 
 ## 8. Kiểm tra đầu ra
 
-| Đối tượng | Đối chiếu sau công bố ngày 25/10/2026 |
+| Đối tượng | Đối chiếu sau đợt sửa ngày 22/12/2026 |
 |---|---:|
 | Bản ghi/tài liệu hoạt động | 31.948 |
-| Hành chính / du lịch | 31.495 / 453 |
-| Chunk/vector | 33.176 |
-| Node / quan hệ KG xuất CSV | 17.973 / 28.459 |
+| Hành chính / du lịch | 31.497 / 451 |
+| Chunk/vector | 33.218 |
+| Node / quan hệ KG xuất CSV | 17.955 / 28.459 |
 | Trạng thái build vector | `complete` |
 
 Đối chiếu số tài liệu theo miền, ID duy nhất, quan hệ cha/con, tham chiếu chuyển đổi, checksum nguồn, số vector bằng metadata, số chiều/model và bộ câu hỏi đại diện trước khi dùng. `production_ready=true` trong config chỉ có nghĩa builder dùng transformer và không giới hạn tài liệu; không thay cho đánh giá chất lượng dữ liệu hay readiness triển khai.

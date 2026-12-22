@@ -6,13 +6,15 @@ from threading import RLock
 from pathlib import Path
 from typing import Any
 
-from rdflib import Graph, URIRef
+from rdflib import Graph, RDF, URIRef
 from rdflib.plugins.sparql import prepareQuery
 from .administrative_codes import province_matches
 
 
 PLACEHOLDER = re.compile(r"\{\{([a-zA-Z_][a-zA-Z0-9_]*)\}\}")
 NAME_PROPERTY = URIRef("https://w3id.org/vn-assistant/ontology#name")
+_DISTRICT = URIRef("https://w3id.org/vn-assistant/ontology#District")
+_DISTRICT_TYPE = re.compile(r"^(?:quận|huyện|thị xã|thành phố|tp\.?)\s+", re.I)
 
 
 def _escape_literal(value: Any) -> str:
@@ -35,6 +37,16 @@ def _filter_province_counts(rows: list[dict[str, str]], params: dict[str, Any]) 
         # Rows arrive ranked; everything tied with the N-th place stays.
         rows = [row for index, row in enumerate(rows) if index < top or row["count"] == rows[top - 1]["count"]]
     return rows
+
+
+_UNIT_KINDS = {"xã ", "phường ", "đặc khu ", "thị trấn ", "huyện ", "quận ", "thị xã ", "thành phố "}
+
+
+def _at_reform_date(template: str) -> str:
+    """The same count on the catalogue of 01/07/2025: three provinces and 22 communes changed type after that date."""
+    dated = 'vn:snapshotDate "2025-07-01"^^<http://www.w3.org/2001/XMLSchema#date>'
+    return (template.replace("FILTER(!BOUND(?current) || ?current = true)", f"?unit {dated} .")
+            .replace("vn:isCurrentSnapshot true", dated).replace("theo danh mục hiện hành", "tại ngày 01/07/2025, khi sắp xếp có hiệu lực"))
 
 
 def threshold_label(params):
@@ -68,7 +80,9 @@ class SparqlService:
         params = params or {}
         if query_name == "01_list_provinces":
             params = {"exact_name": "", **params}
-        if query_name == "11_province_count":
+        if params.get("snapshot") == "2025":
+            template = _at_reform_date(template)
+        if query_name in {"11_province_count", "12_legacy_province_count"}:
             only, cities = params.get("province_only") is True, params.get("city_only") is True
             params = {"prefix": "tỉnh " if only else "thành phố " if cities else "",
                       "label": "tỉnh (không tính thành phố)" if only else "thành phố trực thuộc trung ương" if cities else "tỉnh/thành phố"}
@@ -86,7 +100,13 @@ class SparqlService:
                 label = label.replace("nhiều tỉnh", f"{int(params['source_count'])} tỉnh")
             prefix, body = template.split("\n", 1)
             template = prefix + f'\nSELECT (COUNT(DISTINCT ?{"newUnit" if new else "oldUnit"}) AS ?count) ("{label}" AS ?type) WHERE {{ {{ ' + body + ' } }'
-        if "kind" in params and any(k not in {"", "xã ", "phường ", "đặc khu "} for k in params["kind"].split("|")):
+        if query_name == "21_legacy_unit_count":
+            if params.get("class") not in {"HistoricalAdministrativeUnit", "District"}:
+                raise ValueError("Lớp đơn vị không hợp lệ")
+            params = {**params, "path": "vn:locatedIn" if params["class"] == "District" else "vn:locatedIn/vn:locatedIn", "where": f"thuộc {params['province']}" if params.get("province") else "trên cả nước"}
+            if not params.get("province"):
+                template = "\n".join(line for line in template.splitlines() if "rovince" not in line or line.startswith(("PREFIX", "#", "SELECT")))
+        if "kind" in params and any(k not in {"", *_UNIT_KINDS} for k in params["kind"].split("|")):
             raise ValueError("Loại đơn vị không hợp lệ")
         missing = set(PLACEHOLDER.findall(template)) - set(params)
         if missing:
@@ -109,11 +129,29 @@ class SparqlService:
             base = {k: v for k, v in params.items() if k != "separate"}
             return [row for kind in params["separate"]
                     for row in self.execute(query_name, {**base, "kind": kind + " ", "label": kind})]
+        for key, variants in (("snapshots", [{"snapshot": s} for s in params.get("snapshots", [])]),
+                              ("split", [{"province_only": True}, {"city_only": True}] if params.get("split") else [])):
+            if variants:
+                base = {k: v for k, v in params.items() if k != key}
+                parts = [self.execute(query_name, {**base, **variant}) for variant in variants]
+                # The same figures on both dates need one line only.
+                same = key == "snapshots" and len({tuple(row["count"] for row in rows) for rows in parts}) == 1
+                return parts[0] if same else [row for rows in parts for row in rows]
+        ward_of = re.match(r"((?:phường|xã|thị trấn)\s+.+?),?\s+((?:quận|huyện|thị xã|thành phố)\s+.+)", params.get("old_name", ""), re.I) if query_name == "04_merger_history" else None
+        if ward_of:
+            # "Phường Bến Nghé quận 1": the old district picks the ward, whose name alone may exist in several places.
+            rows = [row for row in self.execute("15_district_conversion", {"district": ward_of[2]}) if row["oldName"].casefold() == ward_of[1].casefold()]
+            if rows:
+                return rows
+        if query_name == "15_district_conversion":
+            query_params = {**params, "district": self._district_name(params["district"])}
         query = self.render_query(query_name, query_params)
-        if query_name in {"08_entity_facts", "04_merger_history", "02_wards_in_province", "10_tourism_in_province", "13_ward_count_in_province", "14_merged_from"}:
+        if query_name in {"08_entity_facts", "04_merger_history", "02_wards_in_province", "10_tourism_in_province", "13_ward_count_in_province", "14_merged_from"} \
+                or query_name == "21_legacy_unit_count" and params.get("province"):
             key, variable = {"08_entity_facts": ("keyword", "entity"), "04_merger_history": ("old_name", "oldUnit"),
                              "02_wards_in_province": ("province", "province"), "10_tourism_in_province": ("province", "province"),
-                             "13_ward_count_in_province": ("province", "province"), "14_merged_from": ("new_name", "newUnit")}[query_name]
+                             "13_ward_count_in_province": ("province", "province"), "14_merged_from": ("new_name", "newUnit"),
+                             "21_legacy_unit_count": ("province", "province")}[query_name]
             keyword = str((params or {})[key]).replace("\n", " ").replace("\r", " ").lower()
             candidates = {subject for subject, name in self.graph.subject_objects(NAME_PROPERTY)
                           if keyword in str(name).lower()}
@@ -156,6 +194,15 @@ class SparqlService:
             rows = [row for row in rows if province_matches(province, row.get("provinceName") or
                     (row.get("name", "") if row.get("type", "").rsplit("#", 1)[-1] in {"Province", "HistoricalProvince"} else ""))]
         return rows
+
+    def _district_name(self, name: str) -> str:
+        """"Huyện Mộc Châu" became "Thị xã Mộc Châu" months before the 2025 reform; people still use the older type."""
+        names = {str(value) for unit in self.graph.subjects(RDF.type, _DISTRICT) for value in self.graph.objects(unit, NAME_PROPERTY)}
+        if name in names:
+            return name
+        core = _DISTRICT_TYPE.sub("", name).casefold()
+        same = {value for value in names if _DISTRICT_TYPE.sub("", value).casefold() == core}
+        return same.pop() if len(same) == 1 else name
 
     def search_entities(self, keyword: str, limit: int = 10) -> list[dict[str, str]]:
         return self.execute("06_entity_search", {"keyword": keyword, "limit": limit})

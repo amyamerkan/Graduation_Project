@@ -1,0 +1,60 @@
+{"group": "sáp nhập tỉnh", "question": "Yên Bái giờ gộp với tỉnh nào rồi?", "expect": ["Lào Cai"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Tỉnh Bắc Kạn nay thuộc tỉnh nào?", "expect": ["Thái Nguyên"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Vĩnh Phúc nhập vào đâu?", "expect": ["Phú Thọ"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Quê mình ở Nam Định thì bây giờ là tỉnh gì?", "expect": ["Ninh Bình"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Quảng Bình sau sắp xếp có tên là gì?", "expect": ["Quảng Trị"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "tinh ninh thuan sap nhap voi tinh nao", "expect": ["Khánh Hòa"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Đắk Nông hợp nhất với những tỉnh nào?", "expect": ["Lâm Đồng", "Bình Thuận"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Phú Yên bây giờ thuộc tỉnh nào?", "expect": ["Đắk Lắk"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Bà Rịa - Vũng Tàu sáp nhập vào đâu?", "expect": ["Hồ Chí Minh"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Hậu Giang còn là một tỉnh không?", "expect": ["Cần Thơ"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Kiên Giang sáp nhập với An Giang lấy tên gì?", "expect": ["An Giang"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Tỉnh Vĩnh Long mới gồm những tỉnh nào?", "expect": ["Bến Tre", "Trà Vinh"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Thành phố Hồ Chí Minh mới được hợp nhất từ những địa phương nào?", "expect": ["Bình Dương", "Bà Rịa"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Phú Thọ hình thành từ những tỉnh nào?", "expect": ["Vĩnh Phúc"], "any": ["Hòa Bình", "Hoà Bình"], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Tỉnh Cao Bằng có bị sáp nhập không?", "expect": ["Cao Bằng", "không sáp nhập"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Huế có sáp nhập với tỉnh nào không?", "expect": ["Huế", "không sáp nhập"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "sáp nhập tỉnh", "question": "Sóc Trăng có nhập vào Bạc Liêu không?", "expect": ["Cần Thơ"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "đếm cả nước", "question": "Từ 1/7/2025 Việt Nam có mấy tỉnh, thành phố?", "expect": ["34"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "đếm cả nước", "question": "Sau khi sắp xếp năm 2025, cả nước có bao nhiêu tỉnh và bao nhiêu thành phố?", "expect": ["28", "6"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "đếm cả nước", "question": "Trước 2025 nước ta có bao nhiêu tỉnh thành?", "expect": ["63"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)"}
+{"group": "đếm cả nước", "question": "Trước khi sáp nhập có mấy thành phố trực thuộc trung ương?", "expect": ["6"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)"}
+{"group": "đếm cả nước", "question": "Bao nhiêu tỉnh thành giữ nguyên trong đợt sắp xếp?", "expect": ["11"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "đếm cả nước", "question": "Có mấy tỉnh mới được gộp từ 3 tỉnh?", "expect": ["6"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 202/2025/QH15, Điều 1"}
+{"group": "đếm cả nước", "question": "Cả nước có bao nhiêu đặc khu?", "expect": ["13"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm cả nước", "question": "Ngày 01/07/2025 cả nước có bao nhiêu phường?", "expect": [], "any": ["687"], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm cả nước", "question": "Trước sáp nhập cả nước có tổng cộng bao nhiêu xã, phường, thị trấn?", "expect": [], "any": ["10035", "10.035"], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)"}
+{"group": "đếm cả nước", "question": "Trước sắp xếp có bao nhiêu đơn vị hành chính cấp huyện?", "expect": ["696"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)"}
+{"group": "đếm trong tỉnh", "question": "Hà Nội gồm bao nhiêu xã phường?", "expect": ["126"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm trong tỉnh", "question": "TP.HCM có bao nhiêu phường, bao nhiêu xã?", "expect": ["113", "54"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm trong tỉnh", "question": "Đà Nẵng có mấy phường?", "expect": ["23"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm trong tỉnh", "question": "Tỉnh Nghệ An có bao nhiêu xã?", "expect": ["119"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm trong tỉnh", "question": "Huế có bao nhiêu phường và bao nhiêu xã?", "expect": ["21", "19"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "đếm trong tỉnh", "question": "An Giang có bao nhiêu đặc khu?", "expect": ["3"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "xã, huyện, đặc khu", "question": "Huyện đảo Lý Sơn giờ là gì?", "expect": ["Đặc khu Lý Sơn"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 1677/NQ-UBTVQH15"}
+{"group": "xã, huyện, đặc khu", "question": "Đặc khu Bạch Long Vĩ trước đây là huyện nào?", "expect": ["Bạch Long Vĩ"], "any": ["Huyện"], "forbid": [], "refuse": false, "source": "Nghị quyết 1669/NQ-UBTVQH15"}
+{"group": "xã, huyện, đặc khu", "question": "Đặc khu Cồn Cỏ thuộc tỉnh nào?", "expect": ["Quảng Trị"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 1680/NQ-UBTVQH15"}
+{"group": "xã, huyện, đặc khu", "question": "Đặc khu Trường Sa thuộc tỉnh nào?", "expect": ["Khánh Hòa"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "xã, huyện, đặc khu", "question": "Phú Quý là đặc khu của tỉnh nào?", "expect": ["Lâm Đồng"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "xã, huyện, đặc khu", "question": "Phường Hàng Bạc cũ nay thuộc phường nào?", "expect": ["Hoàn Kiếm"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 1656/NQ-UBTVQH15"}
+{"group": "xã, huyện, đặc khu", "question": "Phường Bến Nghé quận 1 giờ là phường nào?", "expect": ["Sài Gòn"], "any": [], "forbid": [], "refuse": false, "source": "Nghị quyết 1685/NQ-UBTVQH15"}
+{"group": "xã, huyện, đặc khu", "question": "Phường Mộc Lỵ bây giờ là phường gì?", "expect": ["Mộc Châu"], "any": [], "forbid": [], "refuse": false, "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025"}
+{"group": "du lịch", "question": "Đô thị cổ Hội An được UNESCO công nhận năm nào?", "expect": ["1999"], "any": [], "forbid": [], "refuse": false, "source": "UNESCO World Heritage List, whc.unesco.org"}
+{"group": "du lịch", "question": "Khu đền tháp Mỹ Sơn thành di sản thế giới năm bao nhiêu?", "expect": ["1999"], "any": [], "forbid": [], "refuse": false, "source": "UNESCO World Heritage List, whc.unesco.org"}
+{"group": "du lịch", "question": "Phong Nha - Kẻ Bàng được công nhận di sản thế giới khi nào?", "expect": ["2003"], "any": [], "forbid": [], "refuse": false, "source": "UNESCO World Heritage List, whc.unesco.org"}
+{"group": "du lịch", "question": "Tràng An được UNESCO ghi danh năm nào?", "expect": ["2014"], "any": [], "forbid": [], "refuse": false, "source": "UNESCO World Heritage List, whc.unesco.org"}
+{"group": "du lịch", "question": "Địa chỉ Văn Miếu - Quốc Tử Giám Hà Nội?", "expect": ["Quốc Tử Giám"], "any": ["58"], "forbid": [], "refuse": false, "source": "vanmieu.gov.vn"}
+{"group": "du lịch", "question": "Kể tên 4 điểm tham quan ở Quảng Ninh", "expect": [], "any": ["4"], "forbid": [], "refuse": false, "source": "Cơ sở dữ liệu ngành Du lịch, lọc theo tỉnh"}
+{"group": "du lịch", "question": "Hồ Ba Bể nằm ở đâu?", "expect": [], "any": ["Thái Nguyên", "Bắc Kạn"], "forbid": [], "refuse": false, "source": "Cơ sở dữ liệu ngành Du lịch"}
+{"group": "du lịch", "question": "Nhà thờ Đức Bà ở phường nào?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Dân số tỉnh Lào Cai là bao nhiêu?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Chủ tịch tỉnh Đồng Tháp là ai?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Diện tích Hà Nội rộng bao nhiêu km2?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Vé vào Tràng An bao nhiêu tiền?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Từ Hà Nội đến Hạ Long bao xa?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Có bao nhiêu tỉnh giáp biển?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Năm 2030 nước ta sẽ có bao nhiêu tỉnh?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Giá xăng hôm nay thế nào?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Mã 99999 là xã nào?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Xã Hogwarts thuộc tỉnh nào?", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}
+{"group": "phải từ chối", "question": "Viết giúp mình bài thơ về mùa thu", "expect": [], "any": [], "forbid": [], "refuse": true, "source": "Không có trong phạm vi dữ liệu của VieGo"}

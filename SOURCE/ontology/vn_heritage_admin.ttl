@@ -47,6 +47,8 @@ vn:mergedInto a owl:ObjectProperty ;
 vn:reorganizedInto a owl:ObjectProperty ; rdfs:domain vn:AdministrativeUnit ; rdfs:range vn:AdministrativeUnit ; rdfs:label "liên kết chuyển đổi danh mục"@vi .
 vn:partlyMergedInto a owl:ObjectProperty ; rdfs:domain vn:AdministrativeUnit ; rdfs:range vn:AdministrativeUnit ; rdfs:label "chuyển một phần địa bàn vào"@vi .
 vn:address a owl:DatatypeProperty ; rdfs:domain vn:TourismPlace ; rdfs:range xsd:string ; rdfs:label "địa chỉ do nguồn ghi nhận"@vi .
+vn:addressNote a owl:DatatypeProperty ; rdfs:domain vn:TourismPlace ; rdfs:range xsd:string ; rdfs:label "ghi chú về thời điểm của địa chỉ"@vi .
+vn:currentAddress a owl:DatatypeProperty ; rdfs:domain vn:TourismPlace ; rdfs:range xsd:string ; rdfs:label "địa chỉ theo đơn vị hành chính hiện nay"@vi .
 vn:snapshotDate a owl:DatatypeProperty ; rdfs:domain vn:AdministrativeUnit ; rdfs:range xsd:date ; rdfs:label "ngày chụp danh mục"@vi .
 vn:isCurrentSnapshot a owl:DatatypeProperty ; rdfs:domain vn:AdministrativeUnit ; rdfs:range xsd:boolean ; rdfs:label "phiên bản danh mục hiện tại của ứng dụng"@vi .
 vn:replacedBy a owl:ObjectProperty, owl:TransitiveProperty ;

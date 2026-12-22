@@ -17,6 +17,8 @@ LIST_QUERIES = {"01_list_provinces", "02_wards_in_province", "04_merger_history"
 # Answers are shown in Vietnamese only; the package name stays in the citation's URL.
 _SOURCE_LABELS = {"vietnam-provinces": "Bảng chuyển đổi đơn vị hành chính năm 2025"}
 LIST_SHOWN = 15
+ASKS_ADDRESS = re.compile(r"\bđịa chỉ\b|\bở đâu\b|\bnằm ở\b|\bở chỗ nào\b", re.I)
+_RECOGNISED = re.compile(r"(?=.*\b(?:1[89]|20)\d{2}\b).*\b(?:unesco|công nhận|ghi danh|xếp hạng)\b", re.I)
 
 
 def list_size(rows: list) -> int:
@@ -49,8 +51,8 @@ def _fact_fields(facts: dict[str, Any], question: str) -> list[str]:
         focus.extend(["snapshotDate", "validFrom", "validTo"])
     if any(term in query for term in ["sáp nhập", "sắp xếp", "đổi tên"]):
         focus.extend(["oldName", "newName", "transitionType", "newCode"])
-    if any(term in query for term in ["địa chỉ", "ở đâu", "nằm ở"]):
-        focus.append("address")
+    if ASKS_ADDRESS.search(query):
+        focus.extend(["address", "addressNote", "currentAddress"])
     if any(term in query for term in ["bao nhiêu", "số lượng"]):
         focus.append("count")
     order = ["name", "wardName", *focus, "count", "oldName", "newName", "code", "newCode", "provinceName", "snapshotDate", "type"]
@@ -64,13 +66,28 @@ def _fact_fields(facts: dict[str, Any], question: str) -> list[str]:
     address = str(facts.get("address", "")).split(" — ")[0].strip().casefold()
     if address and address in str(facts.get("provinceName", "")).casefold():
         # "Quảng Ninh — địa danh theo trang nguồn" only repeats the province already named.
-        fields = [field for field in fields if field != "address"]
+        fields = [field for field in fields if field not in {"address", "addressNote"}]
     return fields
 
 
+_KIND_WORDS = re.compile(r"^(?:(?:khu|quần thể|cụm|di tích|danh thắng|di sản|văn h[oó][áa]|thiên nhiên|thế giới|lịch sử|đô thị cổ|phố cổ|đền tháp|thánh địa|cố đô|vườn quốc gia|du lịch|sinh thái|thành phố|vịnh|hồ)\s+)+", re.I)
+
+
+def place_core(name: str) -> str:
+    return _KIND_WORDS.sub("", clean_text(name).casefold().replace("–", "-"))
+
+
+def _same_place(asked: str, title: str) -> bool:
+    """"Đô thị cổ Hội An" and the page "Khu phố cổ Hội An" name one place under two kinds."""
+    return asked in title.casefold() or place_core(asked) == place_core(title)
+
+
+def _split(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", " ".join(text.split())) if part.strip()]
+
+
 def _sentences(text: str, question: str) -> list[str]:
-    source = " ".join(text.split())
-    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", source) if part.strip()]
+    sentences = _split(text)
     words = set(re.findall(r"\w+", clean_text(question).casefold())) - {"là", "và", "của", "ở", "có", "gì", "nào", "như", "thế"}
     eligible = [(index, sentence) for index, sentence in enumerate(sentences) if 20 <= len(sentence) <= 420 and not sentence.endswith("?")]
     eligible.sort(key=lambda item: (-len(words & set(re.findall(r"\w+", item[1].casefold()))), item[0]))
@@ -83,6 +100,7 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
     question = processed.get("question", "")
     kg_rows = processed.get("kg_results", [])
     rag_rows = processed.get("rag_results", [])
+    recognised = processed.get("plan", {}).get("recognition_of", "").casefold()
     kg_plan = processed.get("plan", {}).get("kg") or {}
     anchor = clean_text(kg_plan.get("params", {}).get("keyword", "")).casefold() if kg_plan.get("query") == "08_entity_facts" and not kg_rows else ""
     listing = kg_plan.get("query") in LIST_QUERIES
@@ -144,7 +162,8 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
         if len(records) >= max_evidence:
             break
         score = row.get("score")
-        if not isinstance(score, (int, float)) or isinstance(score, bool) or not math.isfinite(score) or score < min_rag_score:
+        # A recognition year is read from the named place's own page, so its title decides, not the similarity score.
+        if not isinstance(score, (int, float)) or isinstance(score, bool) or not math.isfinite(score) or (score < min_rag_score and not recognised):
             continue
         fingerprint = row.get("chunk_id") or (row.get("doc_id"), row.get("text"))
         if fingerprint in seen_chunks:
@@ -155,7 +174,11 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             continue
         if anchor and anchor not in clean_text(text).casefold() and anchor not in clean_text(row.get("title", "")).casefold():
             continue
-        sentences = _sentences(text, question)
+        if recognised:
+            sentences = [part for part in _split(text) if _RECOGNISED.search(part)] if _same_place(recognised, str(row.get("title", ""))) else []
+            sentences = [part for part in sentences if not any(part == claim["text"] for record in records for claim in record["allowed_claims"])]
+        else:
+            sentences = _sentences(text, question)
         if not sentences:
             continue
         evidence_id = f"E{len(records) + 1:02d}"

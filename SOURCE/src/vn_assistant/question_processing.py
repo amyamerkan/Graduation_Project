@@ -8,6 +8,7 @@ from rdflib import Namespace, URIRef
 
 from .router import QuestionRouter, extract_query_plan
 from .administrative_codes import fold_query, province_matches, validate_code_facts
+from .evidence import ASKS_ADDRESS, place_core
 from .question_normalization import _PREFIX, build_name_index, normalize_question
 
 
@@ -16,8 +17,8 @@ VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 # Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
 _KG_AUTHORITATIVE = {"13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
                      "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces",
-                     "19_ward_count_by_province", "20_merged_provinces"}
-_ASKS_SUCCESSOR = re.compile(r"\b(?:giờ|bây giờ|hiện nay|hiện tại|nay)\s+(?:là|thuộc)\b|\bthuộc\s+(?:tỉnh|thành phố)\s+nào\b|\bsáp nhập\b|\bsắp xếp\b|\btrở thành\b|\bthành\s+tỉnh\s+nào\b", re.I)
+                     "19_ward_count_by_province", "20_merged_provinces", "21_legacy_unit_count"}
+_ASKS_SUCCESSOR = re.compile(r"\b(?:giờ|bây giờ|hiện nay|hiện tại|nay)\s+(?:là|thuộc|gồm)\b|\bthuộc\s+(?:tỉnh|thành phố)\s+nào\b|\bsáp nhập\b|\bsắp xếp\b|\btrở thành\b|\bthành\s+tỉnh\s+nào\b|\bcòn\s+(?:là|tồn tại)\b", re.I)
 _ASKS_PROVINCE_CODE = re.compile(r"^(?!.*\b(?:phường|xã|đặc khu|quận|huyện)\b).*\bmã\b(?:\s+(?:số|hành chính|tỉnh|thành phố|của))*.*?(?:là gì|bao nhiêu|là số mấy|số mấy|là mấy)", re.I)
 _PROVINCE_LISTS = {"02_wards_in_province", "05_heritage_in_province", "10_tourism_in_province", "13_ward_count_in_province"}
 _HERITAGE_TYPES = {"Heritage", "HeritageSite", "WorldHeritage", "IntangibleHeritage", "TangibleHeritage", "Museum"}
@@ -74,6 +75,11 @@ class QuestionProcessor:
             # "Đắk Lắk giờ thuộc tỉnh nào?" names a pre-2025 province whose successor kept the name; the conversion record still answers it.
             if not old and _ASKS_SUCCESSOR.search(classification.question):
                 old = getattr(index, "historical_provinces", {}).get(core)
+            if not old and _ASKS_SUCCESSOR.search(classification.question) and not re.search(r"\b(?:xã|phường|thị trấn|quận|huyện|thị xã|đặc khu|thành phố)\s", classification.question, re.I):
+                # "Quê mình ở Nam Định thì bây giờ là tỉnh gì?": the one province that no longer exists is what is asked about.
+                folded = " " + re.sub(r"\W+", " ", fold_query(classification.question)) + " "
+                gone = [name for name_core, name in index.legacy_provinces.items() if f" {name_core} " in folded]
+                old = gone[0] if len(gone) == 1 else None
             if old and old.startswith("Tỉnh") and re.match(r"(?:thành phố|tp\.?)\s", asked, re.I):
                 # "Thành phố Hải Dương" is the district-level city abolished in 2025, not Tỉnh Hải Dương; where its wards went answers it.
                 plan["kg_fallback"] = kg_plan
@@ -81,6 +87,18 @@ class QuestionProcessor:
             elif old:
                 # "Bình Dương giờ thuộc tỉnh nào?" names a province that no longer exists; its conversion record is the answer.
                 plan["kg"] = {"query": "04_merger_history", "params": {"old_name": old}}
+                plan.pop("kg_fallback", None)
+        # "Thành phố Vinh bây giờ thuộc phường nào?": a city below province level, abolished in 2025 like the other districts.
+        kg_plan = plan.get("kg") or {}
+        asked = kg_plan.get("params", {}).get("keyword") or kg_plan.get("params", {}).get("old_name", "")
+        if kg_plan.get("query") == "02_wards_in_province" and re.match(r"(?:thành phố|tp\.?)\s", classification.question, re.I):
+            asked = "Thành phố " + _PREFIX.sub("", kg_plan["params"]["province"])  # "Thành phố Hải Dương gồm những phường nào?"
+        city = re.match(r"(?:thành phố|tp\.?)\s+(.+)", asked, re.I)
+        if index and city and kg_plan["query"] in {"08_entity_facts", "04_merger_history", "02_wards_in_province"} and fold_query(city[1]) not in index.provinces \
+                and (classification.domain == "administration" or _ASKS_SUCCESSOR.search(classification.question)):
+            district = {"query": "15_district_conversion", "params": {"district": "Thành phố " + city[1].strip()}}
+            if self.kg_service.execute(district["query"], district["params"]):
+                plan.update(route="kg", kg=district)
                 plan.pop("kg_fallback", None)
         # The map already supplies a unique current province. Resolve its exact name without an LLM.
         named_code = re.fullmatch(r"(.+?) có mã hành chính là gì[?!.]*", classification.question, re.I)
@@ -103,8 +121,10 @@ class QuestionProcessor:
         named_places = match_places(classification.question) if classification.domain == "tourism" else []
         if len(named_places) == 1 and (plan.get("kg") or {}).get("query") == "08_entity_facts":
             plan["kg"]["params"]["keyword"] = named_places[0]
+        elif len(named_places) == 1 and plan.get("recognition_of"):
+            plan["recognition_of"] = named_places[0]
         elif (index and not named_places and classification.domain == "tourism" and (plan.get("kg") or {}).get("query") in {None, "08_entity_facts"}
-              and re.search(r"\b(?:những đâu|có gì|gợi ý|địa điểm du lịch|nên (?:đi|tham quan|ghé))\b", classification.question.lower())):
+              and re.search(r"\b(?:những đâu|có gì|gợi ý|điểm (?:du lịch|tham quan|đến)|nên (?:đi|tham quan|ghé))\b", classification.question.lower())):
             # "Đi Ninh Bình nên tham quan những đâu?" names the province without "ở/tại", which the router needs to see it.
             folded = " " + re.sub(r"\W+", " ", fold_query(classification.question)) + " "
             hits = [name for table in (index.provinces, index.legacy_provinces) for core, name in table.items() if f" {core} " in folded]
@@ -133,6 +153,14 @@ class QuestionProcessor:
                         kg_results = self.kg_service.execute(fallback["query"], fallback["params"])
                         if kg_results:
                             plan["kg"] = fallback
+                    if not kg_results and plan["kg"]["query"] == "08_entity_facts" and ASKS_ADDRESS.search(classification.question):
+                        # "Hồ Ba Bể ở đâu?": the corpus records that place as "Vườn Quốc Gia Ba Bể".
+                        core = place_core(plan["kg"]["params"]["keyword"])
+                        names = {row["name"] for row in self.kg_service.execute("08_entity_facts", {"keyword": core, "limit": 50})
+                                 if str(row.get("type", "")).endswith("#TourismPlace") and place_core(row["name"]) == core}
+                        if len(names) == 1:
+                            plan["kg"]["params"]["keyword"] = names.pop()
+                            kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
                     if not kg_results and plan["kg"]["query"] in _PROVINCE_LISTS:
                         moved = self._province_successor(plan["kg"]["params"]["province"])
                         if moved:
@@ -213,10 +241,10 @@ class QuestionProcessor:
             effective_route = "rag_fallback"
         evidence_count = len(kg_results) + len(rag_results)
         status = "ready" if evidence_count else "no_evidence"
-        if plan["constraints"]["unsupported"]:
-            status = "unsupported_constraints"
-        elif plan.get("scope") == "out_of_scope":
+        if plan.get("scope") == "out_of_scope":
             status = "out_of_scope"
+        elif plan["constraints"]["unsupported"]:
+            status = "unsupported_constraints"
         elif plan.get("clarification"):
             status = "needs_clarification"
         elif warnings and evidence_count:

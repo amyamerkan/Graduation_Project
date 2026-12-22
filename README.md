@@ -44,7 +44,7 @@ Xem [luồng xử lý câu hỏi](SOURCE/src/vn_assistant/question_processing.py
 Graduation_Project/
 ├── SOURCE/        Mã nguồn, truy vấn SPARQL, script, kiểm thử, tài liệu
 │   ├── src/vn_assistant/   Backend FastAPI và giao diện web (static/)
-│   ├── queries/            20 truy vấn SPARQL (.rq)
+│   ├── queries/            21 truy vấn SPARQL (.rq)
 │   ├── scripts/            Thu thập dữ liệu, dựng chỉ mục, kiểm thử hệ thống
 │   ├── tests/              Unit test (pytest)
 │   └── docs/               Tài liệu kỹ thuật
@@ -139,17 +139,18 @@ python scripts/verify_ui.py --channel chrome --output ../artifacts/system_tests/
 python scripts/verify_report_examples.py --output ../artifacts/system_tests/local/report_examples.json
 ```
 
-### Kết quả kiểm tra ngày 21/12/2026
+### Kết quả kiểm tra ngày 22/12/2026
 
-Bản local dựa trên `0da22ea` điều chỉnh chuyển đổi cấp tỉnh, phân loại câu hỏi và kiểm tra thực thể. Xem [kết quả chạy lại](artifacts/qa_2026-12-21/). Lần chạy dùng máy chủ HTTP thật, Qwen, E5 và chỉ mục `full_faiss`.
+Bản này sửa danh mục cấp xã cũ theo Cục Thống kê, địa chỉ du lịch, cách hiểu mốc thời gian và câu có nhiều ý. Xem [kết quả](artifacts/qa_2026-12-22/). Lần chạy dùng máy chủ HTTP thật, Qwen, E5 và chỉ mục `full_faiss`.
 
 | Nhóm | Đạt | Phạm vi |
 |---|---:|---|
-| pytest | 589/589 | Kiểm thử tự động và hồi quy; 5 ca của mô-đun cập nhật kho cần thư viện này |
+| pytest | 638/638 | Bộ đầy đủ có 644 ca. 6 ca của mô-đun cập nhật kho cần gói `vietnam_provinces`, chưa chạy trong lần này |
 | KG | 17/17 | Truy vấn mẫu và các điều kiện bắt buộc |
 | Định tuyến | 26/26 | Đúng cả miền và tuyến sau áp dụng quy tắc |
 | API | 65/65 | [Kịch bản HTTP](SOURCE/evaluation/system_queries.json), gồm cả đầu vào sai |
 | Chrome | 28/28 | Hội thoại, bản đồ, hiển thị và xử lý lỗi |
+| 60 câu có đáp án chính thức | 47/60 lần đầu, 60/60 sau khi sửa | Lần đầu có 12 câu bị từ chối và 1 câu sai. Xem [EVALUATION.md](SOURCE/docs/EVALUATION.md) |
 
 Trong 65 ca API, có 29 câu được trả lời đầy đủ, 1 câu được trả lời một phần, 5 câu cần làm rõ, 27 câu bị từ chối và 3 yêu cầu nhận HTTP 422 như dự kiến. Tỷ lệ đạt trên bộ ca phát triển không đo độ chính xác trên mọi câu hỏi thực tế. Các báo cáo có sẵn trong kho có thể thuộc lần chạy cũ. Dùng các lệnh trên để ghi kết quả mới vào thư mục `local`.
 
@@ -157,10 +158,10 @@ Trong 65 ca API, có 29 câu được trả lời đầy đủ, 1 câu được 
 
 ![Quy trình xây dựng đồ thị và chỉ mục](BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png)
 
-[Thống kê đồ thị](artifacts/kg/build_report.json) ghi nhận 17.973 nút và 28.459 quan hệ. [Cấu hình FAISS](artifacts/faiss/index_config.json) ghi nhận 33.176 vector 768 chiều, gồm 31.495 đoạn hành chính và 1.681 đoạn du lịch. Một tài liệu có thể tạo nhiều đoạn. Số vector vì thế khác số tài liệu.
+[Thống kê đồ thị](artifacts/kg/build_report.json) ghi nhận 17.955 nút và 28.459 quan hệ. [Cấu hình FAISS](artifacts/faiss/index_config.json) ghi nhận 33.218 vector 768 chiều, gồm 31.497 đoạn hành chính và 1.721 đoạn du lịch. Một tài liệu có thể tạo nhiều đoạn. Số vector vì thế khác số tài liệu.
 
 - **Hành chính:** gói [vietnam-provinces 2026.9.0](https://pypi.org/project/vietnam-provinces/2026.9.0/), đối chiếu với [danh mục Cục Thống kê](https://danhmuchanhchinh.nso.gov.vn/) (34 tỉnh/thành, 3.321 đơn vị cấp xã) và bảng chuyển đổi đơn vị hành chính năm 2025.
-- **Du lịch:** 453 hồ sơ điểm đến, chủ yếu từ [Cơ sở dữ liệu ngành Du lịch](https://csdl.vietnamtourism.gov.vn/).
+- **Du lịch:** 451 hồ sơ điểm đến, chủ yếu từ [Cơ sở dữ liệu ngành Du lịch](https://csdl.vietnamtourism.gov.vn/).
 - **Tổng cộng:** 31.948 bản ghi.
 - Nguồn, thời điểm thu thập và giới hạn: [SOURCE/docs/DATA_SOURCES.md](SOURCE/docs/DATA_SOURCES.md) và [SOURCE/docs/DATA_PIPELINE.md](SOURCE/docs/DATA_PIPELINE.md).
 

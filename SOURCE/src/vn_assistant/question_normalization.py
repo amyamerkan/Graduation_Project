@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from rdflib import Namespace, RDF
+from rdflib import Literal, Namespace, RDF
 
 from .administrative_codes import fold_query
 from .normalization import clean_text
@@ -31,6 +31,9 @@ _ALIASES = [
     (re.compile(r"\bHN\b"), "Hà Nội"),
     (re.compile(r"\b(?:br\s*-?\s*vt)\b", re.I), "Bà Rịa - Vũng Tàu"),
     (re.compile(r"\btp\.?\s*(?=[A-ZÀ-Ỹ])", re.I), "Thành phố "),
+    # "Vĩnh Phúc nhập vào đâu?", "Yên Bái gộp với tỉnh nào?", "Đắk Nông hợp nhất với …" all ask about the 2025 merger.
+    (re.compile(r"\b(?:(?<!sáp )nhập|gộp|hợp nhất)(?:\s+(?:chung|lại))?\s+(?=(?:vào|với|về)\b)", re.I), "sáp nhập "),
+    (re.compile(r"\bhuyện đảo\s+(?=[A-ZÀ-Ỹ])", re.I), "Huyện "),
 ]
 
 
@@ -59,7 +62,7 @@ def build_name_index(graph) -> NameIndex:
                 core = _PREFIX.sub("", name)
                 if core != name and len(core.split()) >= 2:
                     add(core)
-                if cls == "Province":
+                if cls == "Province" and (subject, VN.isCurrentSnapshot, Literal(False)) not in graph:
                     current[fold_query(core)] = name
                 elif cls == "HistoricalProvince":
                     historical[fold_query(core)] = name

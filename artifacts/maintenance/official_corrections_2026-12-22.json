@@ -1,0 +1,19 @@
+{
+  "records": 31948,
+  "legacy_wards": {
+    "phường": 1726,
+    "thị trấn": 617,
+    "xã": 7692
+  },
+  "districts_renamed": 2,
+  "wards_renamed": 18,
+  "wards_removed": 26,
+  "wards_added": 10,
+  "ward_links_added": 13,
+  "district_links_added": 5,
+  "duplicates_merged": 2,
+  "addresses_text_cleaned": 57,
+  "addresses_with_old_units": 393,
+  "current_address_known": 89,
+  "tourism_places": 451
+}

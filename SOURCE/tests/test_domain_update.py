@@ -96,15 +96,16 @@ def test_tourism_alias_binds_kg_to_the_canonical_place(tmp_path):
         def classify(self, question):
             return Classification(question, "kg", "tourism", .8, .8, "test")
     class KG:
+        calls = []
         def execute(self, name, params):
-            self.last = name, params
+            self.calls.append((name, dict(params)))
             return []
     router = Router(tmp_path / "missing")
     router.artifact = {"tourism_entities":["Hồ Hoàn Kiếm"], "tourism_aliases":{"Hồ Gươm":["Hồ Hoàn Kiếm"]}}
     kg = KG()
     result = QuestionProcessor(router, kg).process("Hồ Gươm ở đâu?")
     assert router.match_tourism_places("Giới thiệu Hồ Gươm") == ["Hồ Hoàn Kiếm"]
-    assert kg.last == ("08_entity_facts", {"keyword":"Hồ Hoàn Kiếm", "limit":10})
+    assert kg.calls[0] == ("08_entity_facts", {"keyword":"Hồ Hoàn Kiếm", "limit":10})
     assert result["plan"]["kg"]["params"]["keyword"] == "Hồ Hoàn Kiếm"
 
 

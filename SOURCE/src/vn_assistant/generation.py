@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 from .cross_check import CrossChecker, render_administrative_lookup
 from .administrative_codes import recognize_administrative_code, validate_code_facts, clarification_for_code, province_matches
-from .evidence import LIST_QUERIES as _LIST_QUERIES, build_evidence, list_size
+from .evidence import ASKS_ADDRESS, LIST_QUERIES as _LIST_QUERIES, build_evidence, list_size
 from .prompts import build_messages
 from .sparql_service import threshold_label
 
@@ -17,7 +17,7 @@ from .sparql_service import threshold_label
 _IDENTITY_FIELDS = ("entity", "unit", "ward", "heritage", "oldUnit", "newUnit", "province", "type")
 # Every KG row of these queries is part of the answer, so the model has nothing to choose.
 _KG_ONLY_QUERIES = _LIST_QUERIES | {"11_province_count", "12_legacy_province_count", "13_ward_count_in_province",
-                                     "16_ward_count_national", "17_ward_count_extreme", "19_ward_count_by_province"}
+                                     "16_ward_count_national", "17_ward_count_extreme", "19_ward_count_by_province", "21_legacy_unit_count"}
 
 
 def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
@@ -32,6 +32,8 @@ def _list_intro(kg_plan: dict, rows: list, shown: int) -> str:
         return f"{new_name} được hình thành từ {total} đơn vị trước sắp xếp năm 2025:\n"
     if query == "15_district_conversion" and total:
         district = kg_plan.get("params", {}).get("district", "")
+        if len(new_names) == 1 and rows[0].get("oldName") == district:
+            return ""  # the whole district became one special zone; the row itself says so
         head = (f"{district} không còn là đơn vị hành chính sau sắp xếp năm 2025; các phường/xã cũ của {district} nay thuộc "
                 f"{len(new_names)} đơn vị: {', '.join(sorted(new_names))}. Chi tiết chuyển đổi")
         return head + (f" ({shown} trong {total} bản ghi)" if shown < total else "") + ":\n"
@@ -187,7 +189,7 @@ def _asks_count(question: str) -> bool:
     # "mã (số) bao nhiêu", "Mã tỉnh của Đà Nẵng là bao nhiêu?" ask for a code, not a count.
     if re.search(r"\bmã\b[^?]*\bbao nhiêu\s*[?.!]*$", question):
         return False
-    return bool(re.search(r"(?<!mã )(?<!mã số )\bbao nhiêu\b|\bsố lượng\b", question))
+    return bool(re.search(r"(?<!mã )(?<!mã số )(?<!năm )\bbao nhiêu\b|\bsố lượng\b", question))
 
 
 # Topics the datasets do not record; a refusal should name them instead of asking for a fuller name.
@@ -201,9 +203,10 @@ def _missing_topic(question: str) -> str | None:
     return next((label for pattern, label in _MISSING_TOPICS if re.search(rf"\b(?:{pattern})\b", question)), None)
 
 
+_ASKS_DESCRIPTION = re.compile(r"\b(?:giới thiệu|mô tả|kể về|có gì|đáng|nổi bật|đặc điểm|lịch sử|ý nghĩa|hoạt động|kiến trúc)\b", re.I)
 _CLAUSE_CUE = re.compile(r"\b(?:bao nhiêu|mấy|gì|nào|đâu|không)\b")
 _COUNT_QUERIES = {"11_province_count": "tỉnh", "12_legacy_province_count": "tỉnh", "13_ward_count_in_province": None,
-                  "16_ward_count_national": None, "17_ward_count_extreme": None, "19_ward_count_by_province": None}
+                  "16_ward_count_national": None, "17_ward_count_extreme": None, "19_ward_count_by_province": None, "21_legacy_unit_count": None}
 
 
 def _clause_aspect(clause: str):
@@ -430,10 +433,17 @@ class AnswerService:
             return abstain("no_eligible_claims")
         kg_claims = [claim for entry in evidence if entry.get("kind") == "kg" for claim in entry.get("allowed_claims", [])]
         kg_only = not structured_code and planned_kg.get("query") in _KG_ONLY_QUERIES and bool(kg_claims)
+        addressed = []
+        if planned_kg.get("query") == "08_entity_facts" and ASKS_ADDRESS.search(question):
+            # The address is a recorded field; the model may otherwise pick a descriptive sentence instead.
+            addressed = kg_claims = [claim for claim in kg_claims if {"address", "currentAddress"} & set(claim["fields"])]
+            kg_only = bool(addressed) and len(_asked_clauses(question)) < 2 and not _ASKS_DESCRIPTION.search(question)
         if structured_code:
             claims = list(registry.values())
         elif kg_only:
             claims = kg_claims
+        elif processed.get("plan", {}).get("recognition_of"):
+            claims = list(registry.values())[:3]  # every sentence here names the recognition and its year
         else:
             generation_started = perf_counter()
             raw = self.generator.generate(build_messages(question, evidence))
@@ -442,6 +452,7 @@ class AnswerService:
                 claims = _parse_selection(raw, registry)
             except ValueError as exc:
                 return abstain(str(exc), "invalid_output")
+            claims = addressed + [claim for claim in claims if claim not in addressed]
         if not claims:
             return abstain("model_selected_no_claims")
         refresh_started = perf_counter()

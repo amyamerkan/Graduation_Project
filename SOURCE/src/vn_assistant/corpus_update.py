@@ -272,7 +272,9 @@ def document_from_record(record):
         title = f"{data['old_name']} → {data['new_name']} ({data['old_code']} → {data['new_code']})"
     text = title + ".\n" + data["description"]
     if record["record_type"] == "tourism_place":
-        text = title + ".\nĐịa chỉ được nguồn ghi nhận: " + data["address"] + ".\n" + data["description"]
+        note = f" ({data['address_note']})" if data.get("address_note") else ""
+        now = f"Theo đơn vị hành chính hiện nay: {data['current_address']}.\n" if data.get("current_address") else ""
+        text = title + ".\nĐịa chỉ được nguồn ghi nhận: " + data["address"] + note + ".\n" + now + data["description"]
     return {"id": record["record_id"], "domain": record["domain"], "title": title, "text": text,
             "source": {"name": record["source_name"], "url": record["source_url"]},
             "metadata": {"record_type": record["record_type"], "source_verified": False, "country": "VN"}}

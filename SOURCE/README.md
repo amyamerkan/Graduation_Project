@@ -3,7 +3,7 @@
 Xem [README gốc](../README.md) để cài đặt trên Windows, macOS hoặc Linux và [báo cáo Word năm 2026](../BAO_CAO/Đồ%20Án.docx) để tra cứu lý thuyết, thiết kế, triển khai và thực nghiệm. [Hồ sơ THESIS_2026](../BAO_CAO/THESIS_2026/README.md) lưu tài liệu nghiên cứu của các giai đoạn trước.
 
 - [Kiến trúc](../BAO_CAO/Diagrams/so_do_kien_truc_he_thong_viego.png) gồm giao diện HTML/CSS/JavaScript với bản đồ SVG, FastAPI và các tài nguyên truy xuất, lựa chọn mệnh đề.
-- [Quy trình dữ liệu](../BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png) tách nhánh RDFLib với [20 mẫu SPARQL](queries/) khỏi nhánh E5, FAISS và SQLite. Bộ định tuyến có thể sử dụng từng nhánh hoặc kết hợp cả hai.
+- [Quy trình dữ liệu](../BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png) tách nhánh RDFLib với [21 mẫu SPARQL](queries/) khỏi nhánh E5, FAISS và SQLite. Bộ định tuyến có thể sử dụng từng nhánh hoặc kết hợp cả hai.
 - [API](src/vn_assistant/api.py) tiếp nhận câu hỏi và lịch sử. [Bộ tạo phản hồi](src/vn_assistant/generation.py) dùng quy tắc hoặc Qwen3-0.6B để chọn mệnh đề. [Bộ xác minh](src/vn_assistant/cross_check.py) kiểm tra mệnh đề trước khi hiển thị nguồn.
 
 ## Bộ tài liệu dự án
@@ -75,7 +75,7 @@ Các phép tra mã, đếm và liệt kê được hỗ trợ có thể chọn m
 
 ## Dữ liệu dùng cho phiên bản hiện tại
 
-Tập đang dùng có 31.948 tài liệu: 28.137 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 453 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.176 vector 768 chiều, gồm 31.495 đoạn hành chính và 1.681 đoạn du lịch. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
+Tập đang dùng có 31.948 tài liệu: 28.139 bản ghi danh mục/chuyển đổi hành chính, 37 trang thuộc tính văn bản chính thức, 3.321 dòng đối chiếu Cục Thống kê và 451 hồ sơ điểm du lịch; đợt bổ sung mới thêm 251 điểm đến và 3.321 dòng tham chiếu hành chính chính thức. Chỉ mục hiện có 33.218 vector 768 chiều, gồm 31.497 đoạn hành chính và 1.721 đoạn du lịch. Điểm du lịch vẫn bao gồm địa điểm lịch sử, bảo tàng và công trình phục vụ tham quan. Nhánh hỏi đáp di sản phi vật thể đã được bỏ.
 
 - `Graduation_Project/data/structured_records.jsonl`: đầu vào KG có cấu trúc, ba snapshot riêng.
 - `Graduation_Project/data/rag_dataset_final.jsonl`: văn bản dùng để mã hóa E5 và tìm kiếm FAISS.
@@ -107,7 +107,7 @@ Chỉ chạy một lượt build FAISS với cùng cấu hình. Tiến độ ở
 
 ## Kiểm thử
 
-Ngày 21/12/2026, bản cục bộ đạt 589/589 ca pytest, 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP, 23/23 câu hồi quy bổ sung và 28/28 bước Chrome. Hai tập lệnh đối chiếu với đồ thị đạt 559/559 ca cấp tỉnh và 391/391 ca cấp xã khi tắt LLM và FAISS. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
+Ngày 22/12/2026, bản cục bộ đạt 638/638 ca pytest chạy được trên máy (6 ca khác cần gói `vietnam_provinces`), 17/17 ca KG, 26/26 ca định tuyến, 65/65 ca HTTP, 23/23 câu hồi quy bổ sung và 28/28 bước Chrome. Hai tập lệnh đối chiếu với đồ thị đạt 559/559 ca cấp tỉnh và 391/391 ca cấp xã khi tắt LLM và FAISS. Chi tiết nằm trong [bảng kết quả và giới hạn phép đo](../README.md#kiểm-thử). Kiểm tra `retrieval_mode` trong `GET /health` sau khi nạp để phân biệt `full_faiss` với chế độ lọc ứng viên `lexical_candidates_faiss`.
 
 Chạy trong `SOURCE` từ cửa sổ thứ hai. Hai lệnh cuối cần máy chủ đang hoạt động và bước kiểm tra giao diện dùng Chrome đã cài.
 

@@ -1,0 +1,12 @@
+PREFIX vn: <https://w3id.org/vn-assistant/ontology#>
+# Units of the catalogue dated 30/06/2025, below province level.
+# SparqlService drops the province lines for a nationwide count: a filter on every unit would be far slower.
+SELECT ?type (COUNT(DISTINCT ?unit) AS ?count) WHERE {
+  ?province a vn:HistoricalProvince ; vn:name ?provinceName .
+  FILTER(CONTAINS(LCASE(STR(?provinceName)), LCASE("{{province}}")))
+  ?unit {{path}} ?province .
+  ?unit a vn:{{class}} ; vn:name ?name .
+  FILTER(REGEX(STR(?name), "^({{kind}})", "i"))
+  BIND("{{label}} {{where}} trước sắp xếp năm 2025 (danh mục ngày 30/06/2025)" AS ?type)
+}
+GROUP BY ?type

@@ -5,9 +5,9 @@
 
 ## 1. Phạm vi và độ phủ
 
-Miền `tourism` hiện có **453 hồ sơ điểm đến**: 452 từ Cơ sở dữ liệu ngành Du lịch và một hồ sơ bổ sung Vịnh Hạ Long từ trang điểm đến của cơ quan du lịch. Sau chunking có **1.681 đoạn văn**; KG có **453 node `TourismPlace`**.
+Miền `tourism` hiện có **451 hồ sơ điểm đến**: 450 từ Cơ sở dữ liệu ngành Du lịch và một hồ sơ bổ sung Vịnh Hạ Long từ trang điểm đến của cơ quan du lịch. Sau chunking có **1.721 đoạn văn**; KG có **451 node `TourismPlace`**.
 
-Tập ban đầu sau lọc có 186 hồ sơ; bước bổ sung 16 đưa tổng lên 202. Lượt crawl tiếp theo lấy 440 hồ sơ, ghép theo URL để thêm 251 điểm đến, tạo tổng 453. Toàn bộ 202 ID điểm đến cũ được giữ; bộ lọc đã loại 52 câu thuộc chủ đề phi vật thể trong 29 hồ sơ sau khi ghép. Các di tích, bảo tàng và nội dung tham quan được giữ lại.
+Tập ban đầu sau lọc có 186 hồ sơ; bước bổ sung 16 đưa tổng lên 202. Lượt crawl tiếp theo lấy 440 hồ sơ, ghép theo URL để thêm 251 điểm đến, tạo tổng 453. Ngày 22/12/2026, hai cặp hồ sơ trùng (Đồi Vọng Cảnh và Khu bảo tồn thiên nhiên Pù Luông) được gộp, còn 451; URL của hồ sơ bị gộp nằm trong `merged_source_urls`. Toàn bộ 202 ID điểm đến cũ được giữ; bộ lọc đã loại 52 câu thuộc chủ đề phi vật thể trong 29 hồ sơ sau khi ghép. Các di tích, bảo tàng và nội dung tham quan được giữ lại.
 
 Collector đặt mục tiêu sáu hồ sơ mỗi tỉnh và đã có kết quả ở 34 mã tỉnh trong báo cáo ban đầu, nhưng số hồ sơ thực tế không đều. Đây là mẫu điểm đến để phục vụ hỏi đáp, không phải danh bạ đầy đủ mọi điểm tham quan Việt Nam.
 
@@ -20,7 +20,10 @@ Các trường chung ngoài `data`: `record_id`, `record_type="tourism_place"`, 
 | Trường trong `data` | Kiểu | Vai trò và giới hạn |
 |---|---|---|
 | `name` | string | Tên theo trang nguồn |
-| `address` | string | Địa chỉ nguyên văn sau làm sạch; có thể chứa địa danh cũ |
+| `address` | string | Địa chỉ sau làm sạch: bỏ phần trống, phần lặp và câu mô tả lẫn trong địa chỉ; có thể chứa địa danh cũ |
+| `address_original` | string | Địa chỉ nguyên văn của nguồn |
+| `address_note` | string | Có khi địa chỉ ghi theo đơn vị hành chính trước 01/07/2025 (393 hồ sơ) |
+| `current_address` | string | Xã/phường hiện nay, chỉ có khi suy ra được một kết quả duy nhất (89 hồ sơ) |
 | `description` | string | Mô tả điểm đến, trải nghiệm, văn hóa hoặc lịch sử nếu nguồn cung cấp |
 | `province_code`, `province_name` | string | Tỉnh theo bộ lọc danh bạ/ánh xạ mã của collector |
 | `province_mapping_basis` | string | Ghi căn cứ ánh xạ tỉnh |
@@ -66,6 +69,10 @@ Collector duyệt theo bộ lọc tỉnh, chỉ nhận liên kết đúng host v
 Script bổ sung tìm các điểm đến được chọn, giới hạn một số kết quả đầu danh bạ. Danh bạ có thể trả hồ sơ liên quan tới từ khóa nhưng không phải đúng điểm đến người dùng định hỏi. Cần kiểm tra tiêu đề và nội dung: ví dụ từ khóa Hạ Long có thể tìm cả cơ sở thương mại mang tên Hạ Long, nên đã có hồ sơ Vịnh Hạ Long riêng từ trang vị trí chính thức.
 
 ## 5. Quan hệ với địa giới hành chính
+
+### Địa chỉ cũ và địa chỉ hiện nay
+
+393 trong 451 địa chỉ ghi theo tỉnh, huyện hoặc xã trước ngày 01/07/2025. Nguồn chưa cập nhật các trường này, nên VieGo giữ địa chỉ cũ và ghi rõ mốc thời gian khi trả lời. 89 hồ sơ có thêm địa chỉ hiện nay. Địa chỉ này lấy từ bảng chuyển đổi khi xã cũ được nhập trọn vào một đơn vị mới, từ chính nguồn khi có ghi “nay là …”, hoặc từ trang web của di tích (Văn Miếu - Quốc Tử Giám). 304 hồ sơ còn lại chỉ ghi tới cấp huyện hoặc có xã bị chia tách nên không suy ra được. Thông tin của các điểm đến chưa được kiểm chứng độc lập ngoài nguồn.
 
 KG tạo `TourismPlace --LOCATED_IN--> Province` bằng `province_code` trong hồ sơ, trỏ tới snapshot hiện tại mà builder đã nạp. Node điểm đến giữ tên, mô tả, địa chỉ, nguồn và ID bản ghi; chưa có liên kết cấp xã được xác nhận hoặc timeline địa chỉ.
 

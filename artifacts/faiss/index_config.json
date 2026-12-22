@@ -3,7 +3,7 @@
   "production_ready": true,
   "embedding": {
     "model_name": "intfloat/multilingual-e5-base",
-    "device": "mps",
+    "device": "cpu",
     "batch_size": 32,
     "query_prefix": "query: ",
     "passage_prefix": "passage: ",
@@ -11,23 +11,23 @@
   },
   "metric": "cosine_via_normalized_inner_product",
   "documents": 31948,
-  "vectors": 33176,
+  "vectors": 33218,
   "dimension": 768,
   "chunks_by_domain": {
-    "administration": 31495,
-    "tourism": 1681
+    "administration": 31497,
+    "tourism": 1721
   },
   "chunk_size": 900,
   "overlap": 150,
-  "reused_vectors": 33175,
-  "encoded_vectors": 1,
+  "reused_vectors": 32342,
+  "encoded_vectors": 876,
   "build_signature": {
     "dataset": "data/rag_dataset_final.jsonl",
-    "dataset_sha256": "5c15aae6371e58337451e069cd3fad320957372d0d221c46d3a1bd6ab6af16b5",
-    "seed_config_sha256": "bedb3d931eac8b7c973138a60bf2b8c5402096076d8e3dd59b03890506d3e8c8",
+    "dataset_sha256": "6b7c2b2d32bb0c63951d5a144bd5fec591fc9afe71d2cf7ae01f54b736fea5a9",
+    "seed_config_sha256": "e270df94804382640d5e83d4b000d0e219441284d603c9f7e5fdb5292e185251",
     "embedding": {
       "model_name": "intfloat/multilingual-e5-base",
-      "device": "mps",
+      "device": "cpu",
       "batch_size": 32,
       "query_prefix": "query: ",
       "passage_prefix": "passage: ",

@@ -9,6 +9,8 @@ from .administrative_codes import recognize_administrative_code, validate_code_f
 
 _FIELD_LABELS = {
     "address": "Địa chỉ được nguồn ghi nhận",
+    "addressNote": "Ghi chú về địa chỉ",
+    "currentAddress": "Địa chỉ theo đơn vị hành chính hiện nay",
     "transitionType": "Hình thức chuyển đổi",
     "snapshotDate": "Ngày chụp danh mục",
     "name": "Tên thực thể",
@@ -202,7 +204,8 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
     if "provinceName" in v:
         parts.append(f"thuộc {v['provinceName']}")
     if "address" in v:
-        parts.append(f"có địa chỉ {v['address']}")
+        note = f" ({v['addressNote']})" if "addressNote" in v else ""
+        parts.append(f"có địa chỉ {v['address']}{note}")
     if "inscriptionYear" in v:
         parts.append(f"được ghi danh năm {v['inscriptionYear']}")
     if parts:
@@ -211,6 +214,7 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
     elif subject:
         sentences.insert(0, subject)
     templates = {
+        "currentAddress": "Theo đơn vị hành chính hiện nay, địa chỉ là {}",
         "newCode": "Mã của đơn vị sau sắp xếp là {}",
         "transitionType": "Hình thức chuyển đổi: {}",
         "count": count_template,

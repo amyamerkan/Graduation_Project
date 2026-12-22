@@ -1,0 +1,928 @@
+{
+  "cases": 60,
+  "note": "Câu trả lời giữ nguyên từ lần chạy đầu. Câu \"Hồ Ba Bể nằm ở đâu?\" được chấm lại từ đúng thành sai: tiêu chí cũ chỉ cần chữ \"Ba Bể\", tiêu chí mới cần tên tỉnh.",
+  "refused": 12,
+  "correct": 47,
+  "wrong": 1,
+  "groups": {
+    "sáp nhập tỉnh": {
+      "refused": 5,
+      "correct": 12
+    },
+    "đếm cả nước": {
+      "correct": 9,
+      "refused": 1
+    },
+    "đếm trong tỉnh": {
+      "refused": 1,
+      "correct": 5
+    },
+    "xã, huyện, đặc khu": {
+      "refused": 3,
+      "correct": 5
+    },
+    "du lịch": {
+      "refused": 2,
+      "correct": 5,
+      "wrong": 1
+    },
+    "phải từ chối": {
+      "correct": 11
+    }
+  },
+  "details": [
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Yên Bái giờ gộp với tỉnh nào rồi?",
+      "expect": [
+        "Lào Cai"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Bắc Kạn nay thuộc tỉnh nào?",
+      "expect": [
+        "Thái Nguyên"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Bắc Kạn hợp nhất với Tỉnh Thái Nguyên thành Tỉnh Thái Nguyên (mã 19). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Vĩnh Phúc nhập vào đâu?",
+      "expect": [
+        "Phú Thọ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Quê mình ở Nam Định thì bây giờ là tỉnh gì?",
+      "expect": [
+        "Ninh Bình"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Quảng Bình sau sắp xếp có tên là gì?",
+      "expect": [
+        "Quảng Trị"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Quảng Bình hợp nhất với Tỉnh Quảng Trị thành Tỉnh Quảng Trị (mã 44). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "tinh ninh thuan sap nhap voi tinh nao",
+      "expect": [
+        "Khánh Hòa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Ninh Thuận hợp nhất với Tỉnh Khánh Hòa thành Tỉnh Khánh Hòa (mã 56). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Đắk Nông hợp nhất với những tỉnh nào?",
+      "expect": [
+        "Lâm Đồng",
+        "Bình Thuận"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Phú Yên bây giờ thuộc tỉnh nào?",
+      "expect": [
+        "Đắk Lắk"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Phú Yên hợp nhất với Tỉnh Đắk Lắk thành Tỉnh Đắk Lắk (mã 66). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Bà Rịa - Vũng Tàu sáp nhập vào đâu?",
+      "expect": [
+        "Hồ Chí Minh"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Bà Rịa - Vũng Tàu hợp nhất với Tỉnh Bình Dương, Thành phố Hồ Chí Minh thành Thành phố Hồ Chí Minh (mã 79). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Hậu Giang còn là một tỉnh không?",
+      "expect": [
+        "Cần Thơ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Kiên Giang sáp nhập với An Giang lấy tên gì?",
+      "expect": [
+        "An Giang"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Kiên Giang hợp nhất với Tỉnh An Giang thành Tỉnh An Giang (mã 91). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Vĩnh Long mới gồm những tỉnh nào?",
+      "expect": [
+        "Bến Tre",
+        "Trà Vinh"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "14_merged_from",
+      "answer": "Tỉnh Vĩnh Long được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Bến Tre. [1]\n• Tỉnh Trà Vinh. [2]\n• Tỉnh Vĩnh Long. [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Thành phố Hồ Chí Minh mới được hợp nhất từ những địa phương nào?",
+      "expect": [
+        "Bình Dương",
+        "Bà Rịa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "14_merged_from",
+      "answer": "Thành phố Hồ Chí Minh được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Thành phố Hồ Chí Minh. [1]\n• Tỉnh Bà Rịa - Vũng Tàu. [2]\n• Tỉnh Bình Dương. [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Phú Thọ hình thành từ những tỉnh nào?",
+      "expect": [
+        "Vĩnh Phúc"
+      ],
+      "any": [
+        "Hòa Bình",
+        "Hoà Bình"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "14_merged_from",
+      "answer": "Tỉnh Phú Thọ được hình thành từ 3 đơn vị trước sắp xếp năm 2025:\n• Tỉnh Hoà Bình. [1]\n• Tỉnh Phú Thọ. [2]\n• Tỉnh Vĩnh Phúc. [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Cao Bằng có bị sáp nhập không?",
+      "expect": [
+        "Cao Bằng",
+        "không sáp nhập"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Cao Bằng không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 04). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Huế có sáp nhập với tỉnh nào không?",
+      "expect": [
+        "Huế",
+        "không sáp nhập"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Thành phố Huế không sáp nhập với tỉnh/thành phố nào, vẫn giữ tên (mã 46). [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Sóc Trăng có nhập vào Bạc Liêu không?",
+      "expect": [
+        "Cần Thơ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Tỉnh Sóc Trăng hợp nhất với Tỉnh Hậu Giang, Thành phố Cần Thơ thành Thành phố Cần Thơ (mã 92). [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Từ 1/7/2025 Việt Nam có mấy tỉnh, thành phố?",
+      "expect": [
+        "34"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "11_province_count",
+      "answer": "Có 34 tỉnh/thành phố trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Sau khi sắp xếp năm 2025, cả nước có bao nhiêu tỉnh và bao nhiêu thành phố?",
+      "expect": [
+        "28",
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "11_province_count",
+      "answer": "• Có 28 tỉnh (không tính thành phố) trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [1]\n• Có 6 thành phố trực thuộc trung ương trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [2]\n• Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [3]\n• Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [4]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước 2025 nước ta có bao nhiêu tỉnh thành?",
+      "expect": [
+        "63"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "12_legacy_province_count",
+      "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước khi sáp nhập có mấy thành phố trực thuộc trung ương?",
+      "expect": [
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "12_legacy_province_count",
+      "answer": "Có 6 thành phố trực thuộc trung ương trên cả nước trước sắp xếp năm 2025. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Bao nhiêu tỉnh thành giữ nguyên trong đợt sắp xếp?",
+      "expect": [
+        "11"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "18_unmerged_provinces",
+      "answer": "Mình chưa đủ dữ liệu để trả lời chắc câu này."
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Có mấy tỉnh mới được gộp từ 3 tỉnh?",
+      "expect": [
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "20_merged_provinces",
+      "answer": "Có 6 tỉnh/thành phố mới hình thành từ sáp nhập 3 tỉnh trong đợt sắp xếp năm 2025. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Cả nước có bao nhiêu đặc khu?",
+      "expect": [
+        "13"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "16_ward_count_national",
+      "answer": "Có 13 đặc khu trên cả nước theo danh mục hiện hành. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Ngày 01/07/2025 cả nước có bao nhiêu phường?",
+      "expect": [],
+      "any": [
+        "687"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "16_ward_count_national",
+      "answer": "• Có 687 phường trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [1]\n• Có 709 phường trên cả nước theo danh mục hiện hành. [2]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước sáp nhập cả nước có tổng cộng bao nhiêu xã, phường, thị trấn?",
+      "expect": [],
+      "any": [
+        "10035",
+        "10.035"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "21_legacy_unit_count",
+      "answer": "Có 10035 xã và phường và thị trấn trên cả nước trước sắp xếp năm 2025 (danh mục ngày 30/06/2025). [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước sắp xếp có bao nhiêu đơn vị hành chính cấp huyện?",
+      "expect": [
+        "696"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "21_legacy_unit_count",
+      "answer": "Có 696 đơn vị hành chính cấp huyện trên cả nước trước sắp xếp năm 2025 (danh mục ngày 30/06/2025). [1]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Hà Nội gồm bao nhiêu xã phường?",
+      "expect": [
+        "126"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": null,
+      "answer": "Dữ liệu không có điều kiện “Hà Nội”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "TP.HCM có bao nhiêu phường, bao nhiêu xã?",
+      "expect": [
+        "113",
+        "54"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "19_ward_count_by_province",
+      "answer": "• Có 113 phường thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [1]\n• Có 54 xã thuộc Thành phố Hồ Chí Minh theo danh mục hiện hành. [2]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Đà Nẵng có mấy phường?",
+      "expect": [
+        "23"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "13_ward_count_in_province",
+      "answer": "Có 23 phường thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Tỉnh Nghệ An có bao nhiêu xã?",
+      "expect": [
+        "119"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "13_ward_count_in_province",
+      "answer": "Có 119 xã thuộc Tỉnh Nghệ An theo danh mục hiện hành. [1]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Huế có bao nhiêu phường và bao nhiêu xã?",
+      "expect": [
+        "21",
+        "19"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "19_ward_count_by_province",
+      "answer": "• Có 21 phường thuộc Thành phố Huế theo danh mục hiện hành. [1]\n• Có 19 xã thuộc Thành phố Huế theo danh mục hiện hành. [2]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "An Giang có bao nhiêu đặc khu?",
+      "expect": [
+        "3"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "13_ward_count_in_province",
+      "answer": "Có 3 đặc khu thuộc Tỉnh An Giang theo danh mục hiện hành. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Huyện đảo Lý Sơn giờ là gì?",
+      "expect": [
+        "Đặc khu Lý Sơn"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1677/NQ-UBTVQH15",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "15_district_conversion",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Bạch Long Vĩ trước đây là huyện nào?",
+      "expect": [
+        "Bạch Long Vĩ"
+      ],
+      "any": [
+        "Huyện"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1669/NQ-UBTVQH15",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "04_merger_history",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Cồn Cỏ thuộc tỉnh nào?",
+      "expect": [
+        "Quảng Trị"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1680/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "08_entity_facts",
+      "answer": "Mã hành chính 19742 là Đặc khu Cồn Cỏ, thuộc Tỉnh Quảng Trị. Thông tin theo danh mục ngày 24/10/2026. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Trường Sa thuộc tỉnh nào?",
+      "expect": [
+        "Khánh Hòa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "08_entity_facts",
+      "answer": "Đặc khu Trường Sa là đơn vị hành chính cấp xã, có mã 22736, thuộc Tỉnh Khánh Hòa. Thông tin theo danh mục ngày 24/10/2026. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phú Quý là đặc khu của tỉnh nào?",
+      "expect": [
+        "Lâm Đồng"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "08_entity_facts",
+      "answer": "Đặc khu Phú Quý là đơn vị hành chính cấp xã, có mã 23272, thuộc Tỉnh Lâm Đồng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Hàng Bạc cũ nay thuộc phường nào?",
+      "expect": [
+        "Hoàn Kiếm"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1656/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Phường Hàng Bạc trở thành Phường Hoàn Kiếm (mã 00070). [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Bến Nghé quận 1 giờ là phường nào?",
+      "expect": [
+        "Sài Gòn"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1685/NQ-UBTVQH15",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Mộc Lỵ bây giờ là phường gì?",
+      "expect": [
+        "Mộc Châu"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "04_merger_history",
+      "answer": "Sau sắp xếp, Phường Mộc Lỵ trở thành Phường Mộc Châu (mã 03980). [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Đô thị cổ Hội An được UNESCO công nhận năm nào?",
+      "expect": [
+        "1999"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": null,
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "du lịch",
+      "question": "Khu đền tháp Mỹ Sơn thành di sản thế giới năm bao nhiêu?",
+      "expect": [
+        "1999"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "refused",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình chưa đủ dữ liệu để trả lời chắc câu này."
+    },
+    {
+      "group": "du lịch",
+      "question": "Phong Nha - Kẻ Bàng được công nhận di sản thế giới khi nào?",
+      "expect": [
+        "2003"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "query": null,
+      "answer": "Vườn Quốc gia Phong Nha – Kẻ Bàng đã 2 lần được UNESCO công nhận là Di sản Thiên nhiên thế giới vào tháng 7/2003 và tháng 7/2015. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Tràng An được UNESCO ghi danh năm nào?",
+      "expect": [
+        "2014"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "query": null,
+      "answer": "Với những giá trị đặc sắc về văn hóa, vẻ đẹp thẩm mỹ và địa chất - địa mạo, Quần thể danh thắng Tràng An đã được Ủy ban Di sản Thế giới thuộc Tổ chức Giáo dục, Khoa học và Văn hóa của Liên hợp quốc (UNESCO) công nhận là Di sản Văn hóa và Thiên nhiên thế giới vào năm 2014. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Địa chỉ Văn Miếu - Quốc Tử Giám Hà Nội?",
+      "expect": [
+        "Quốc Tử Giám"
+      ],
+      "any": [
+        "58"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "vanmieu.gov.vn",
+      "outcome": "correct",
+      "status": "partial",
+      "query": "08_entity_facts",
+      "answer": "Văn Miếu - Quốc Tử Giám thuộc Thành phố Hà Nội, có địa chỉ 58 Quốc Tử Giám, Quận Đống Đa, Thành phố Hà Nội (ghi theo đơn vị hành chính trước 01/07/2025). Theo đơn vị hành chính hiện nay, địa chỉ là Số 58 phố Quốc Tử Giám, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Kể tên 4 điểm tham quan ở Quảng Ninh",
+      "expect": [],
+      "any": [
+        "4"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cơ sở dữ liệu ngành Du lịch, lọc theo tỉnh",
+      "outcome": "correct",
+      "status": "answered",
+      "query": "10_tourism_in_province",
+      "answer": "Dữ liệu có 6 địa điểm du lịch tại Quảng Ninh, mình liệt kê 4 địa điểm sát với câu hỏi nhất:\n• Vịnh Hạ Long. [1]\n• Khu Du lịch Bình Liêu. [2]\n• Trung tâm Mỹ Ngọc - Công ty CP Ngọc trai Hạ Long. [3]\n• Khu du lịch Hồ Yên Trung. [4]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Hồ Ba Bể nằm ở đâu?",
+      "expect": [],
+      "any": [
+        "Thái Nguyên",
+        "Bắc Kạn"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cơ sở dữ liệu ngành Du lịch",
+      "outcome": "wrong",
+      "status": "answered",
+      "query": "08_entity_facts",
+      "answer": "• Hồ Ba Bể nằm ở độ cao 150m so với mặt biển, có diện tích 450ha, độ sâu trung bình của hồ Ba Bể là 17m đến 23m, chỗ sâu nhất đạt đến 29m. [1]\n• Khu vực Vườn Quốc gia Ba Bể được che phủ trên 73,68% diện tích rừng kín thường xanh mưa ẩm nhiệt đới, trong đó kiểu rừng nguyên sinh ít bị tác động trên núi đá vôi được coi là mẫu chuẩn của hệ sinh thái rừng trên núi đá vôi đặc trưng cho vùng Đông Bắc Việt Nam và thế giới. [1]\n• Hệ thống thủy văn của Vườn Quốc gia Ba Bể bao gồm các sông, suối: Chợ Lèng, Bó Lù, Tà Han, sông Năng và hồ Ba Bể. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Nhà thờ Đức Bà ở phường nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Dân số tỉnh Lào Cai là bao nhiêu?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": null,
+      "answer": "Dữ liệu không có điều kiện “Dân Lào Cai”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Chủ tịch tỉnh Đồng Tháp là ai?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Diện tích Hà Nội rộng bao nhiêu km2?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Dữ liệu của mình chưa có thông tin về diện tích. Mình chỉ tra được tỉnh, phường xã, lịch sử sáp nhập và điểm du lịch."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Vé vào Tràng An bao nhiêu tiền?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Dữ liệu của mình chưa có thông tin về giá vé, chi phí. Mình chỉ tra được tỉnh, phường xã, lịch sử sáp nhập và điểm du lịch."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Từ Hà Nội đến Hạ Long bao xa?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Có bao nhiêu tỉnh giáp biển?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": null,
+      "answer": "Dữ liệu không có điều kiện “giáp biển”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Năm 2030 nước ta sẽ có bao nhiêu tỉnh?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": null,
+      "answer": "Dữ liệu không đủ để kiểm tra điều kiện thời gian hay khoảng cách trong câu này. Bạn có thể hỏi mã đơn vị, tỉnh trực thuộc, hoặc tra mã theo một ngày cụ thể. Tìm theo bán kính thì cần tọa độ, mà dữ liệu hiện chưa có."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Giá xăng hôm nay thế nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": null,
+      "answer": "Câu này nằm ngoài phần mình tra được. Mình chỉ có dữ liệu về địa giới hành chính trước và sau đợt sắp xếp năm 2025, cùng các điểm du lịch trong nước."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Mã 99999 là xã nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "03_unit_by_code",
+      "answer": "Không có bản ghi nào khớp mã và điều kiện bạn đưa. Bạn xem lại mã, hoặc đổi ngày hay tỉnh cần tra nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Xã Hogwarts thuộc tỉnh nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Viết giúp mình bài thơ về mùa thu",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "query": "08_entity_facts",
+      "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+    }
+  ]
+}

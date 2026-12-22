@@ -1,0 +1,864 @@
+{
+  "cases": 60,
+  "correct": 23,
+  "wrong": 37,
+  "groups": {
+    "sáp nhập tỉnh": {
+      "correct": 10,
+      "wrong": 7
+    },
+    "đếm cả nước": {
+      "wrong": 10
+    },
+    "đếm trong tỉnh": {
+      "wrong": 6
+    },
+    "xã, huyện, đặc khu": {
+      "correct": 7,
+      "wrong": 1
+    },
+    "du lịch": {
+      "correct": 5,
+      "wrong": 3
+    },
+    "phải từ chối": {
+      "wrong": 10,
+      "correct": 1
+    }
+  },
+  "details": [
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Yên Bái giờ gộp với tỉnh nào rồi?",
+      "expect": [
+        "Lào Cai"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục trước sắp xếp tháng 7/2025, Thành phố Yên Bái có mã 132, cấp district, thuộc Tỉnh Yên Bái. [1]\n• Bảng chuyển đổi danh mục 2025: Tỉnh Yên Bái, mã cũ 15, liên hệ với Tỉnh Lào Cai, mã mới 15. [1]\n• Danh mục sau sắp xếp 2025: Phường Yên Bái, mã 04252, thuộc Tỉnh Lào Cai. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Bắc Kạn nay thuộc tỉnh nào?",
+      "expect": [
+        "Thái Nguyên"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Bắc Kạn có mã 06, cấp province, thuộc Tỉnh Bắc Kạn. [1]\n• Tỉnh Bắc Kạn → Tỉnh Thái Nguyên (06 → 19). [1]\n• Bảng đối chiếu Cục Thống kê: Phường Bắc Kạn, mã 01843, thuộc Tỉnh Thái Nguyên (19), được tra cứu đến ngày 24/10/2026. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Vĩnh Phúc nhập vào đâu?",
+      "expect": [
+        "Phú Thọ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Vĩnh Phúc có mã 26, cấp province, thuộc Tỉnh Vĩnh Phúc. [1]\n• Theo danh mục được thu thập ngày 2026-10-24, Phường Vĩnh Phúc có mã 08716, cấp ward, thuộc Tỉnh Phú Thọ. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Quê mình ở Nam Định thì bây giờ là tỉnh gì?",
+      "expect": [
+        "Ninh Bình"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Nam Định có mã 36, cấp province, thuộc Tỉnh Nam Định. [1]\n• Tỉnh Nam Định → Tỉnh Ninh Bình (36 → 37). [1]\n• Bảng chuyển đổi danh mục 2025: Tỉnh Nam Định, mã cũ 36, liên hệ với Tỉnh Ninh Bình, mã mới 37. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Quảng Bình sau sắp xếp có tên là gì?",
+      "expect": [
+        "Quảng Trị"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Danh mục sau sắp xếp 2025: Xã Quảng Bình, mã 16543, thuộc Tỉnh Thanh Hóa. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Xã Quảng Bình có mã 16468, cấp ward, thuộc Tỉnh Thanh Hóa. [1]\n• Danh mục sau sắp xếp 2025: Xã Triệu Bình, mã 19645, thuộc Tỉnh Quảng Trị. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "tinh ninh thuan sap nhap voi tinh nao",
+      "expect": [
+        "Khánh Hòa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• ng đùng, bỗng đòn gánh bị gẫy. [1]\n• Khu Di tích núi Voi. [2]\n• Địa chỉ được nguồn ghi nhận: Biển Hồ, Thành phố Pleiku (ghi theo đơn vị hành chính trước 01/07/2025). [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Đắk Nông hợp nhất với những tỉnh nào?",
+      "expect": [
+        "Lâm Đồng",
+        "Bình Thuận"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Bảng chuyển đổi danh mục 2025: Tỉnh Đắk Nông, mã cũ 67, liên hệ với Tỉnh Lâm Đồng, mã mới 68. [1]\n• Tỉnh Đắk Nông → Tỉnh Lâm Đồng (67 → 68). [1]\n• Đây là liên kết chuyển đổi giữa hai snapshot danh mục. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Phú Yên bây giờ thuộc tỉnh nào?",
+      "expect": [
+        "Đắk Lắk"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Danh mục sau sắp xếp 2025: Phường Phú Yên, mã 22240, thuộc Tỉnh Đắk Lắk. [1]\n• Bảng đối chiếu Cục Thống kê: Phường Phú Yên, mã 22240, thuộc Tỉnh Đắk Lắk (66), được tra cứu đến ngày 24/10/2026. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Bà Rịa - Vũng Tàu sáp nhập vào đâu?",
+      "expect": [
+        "Hồ Chí Minh"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Tỉnh Bà Rịa - Vũng Tàu. [1]\n• Tỉnh Bà Rịa - Vũng Tàu → Thành phố Hồ Chí Minh (77 → 79). [1]\n• Bảng chuyển đổi danh mục 2025: Tỉnh Bà Rịa - Vũng Tàu, mã cũ 77, liên hệ với Thành phố Hồ Chí Minh, mã mới 79. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Hậu Giang còn là một tỉnh không?",
+      "expect": [
+        "Cần Thơ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Hậu Giang có mã 93, cấp province, thuộc Tỉnh Hậu Giang. [1]\n• Tỉnh Hậu Giang → Thành phố Cần Thơ (93 → 92). [1]\n• Bảng chuyển đổi danh mục 2025: Tỉnh Hậu Giang, mã cũ 93, liên hệ với Thành phố Cần Thơ, mã mới 92. [1]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Kiên Giang sáp nhập với An Giang lấy tên gì?",
+      "expect": [
+        "An Giang"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Bảng chuyển đổi danh mục 2025: Tỉnh Kiên Giang, mã cũ 91, liên hệ với Tỉnh An Giang, mã mới 91. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Xã An Sơn có mã 31114, cấp ward, thuộc Tỉnh Kiên Giang. [1]\n• Bảng đối chiếu Cục Thống kê: Xã Kiên Lương, mã 30787, thuộc Tỉnh An Giang (91), được tra cứu đến ngày 24/10/2026. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Vĩnh Long mới gồm những tỉnh nào?",
+      "expect": [
+        "Bến Tre",
+        "Trà Vinh"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Tỉnh Vĩnh Long có mã 86, cấp province, thuộc Tỉnh Vĩnh Long. [1]\n• Danh mục sau sắp xếp 2025: Tỉnh Vĩnh Long, mã 86, thuộc Tỉnh Vĩnh Long. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Thành phố Hồ Chí Minh mới được hợp nhất từ những địa phương nào?",
+      "expect": [
+        "Bình Dương",
+        "Bà Rịa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Địa chỉ được nguồn ghi nhận: Cửa Nam – Chợ Bến Thành, Phường Bến Thành, Quận 1, Bến Thành, Thành phố Hồ Chí Minh (ghi theo đơn vị hành chính trước 01/07/2025). [1]\n• Địa chỉ được nguồn ghi nhận: Số 97A Phó Ðức Chính, Quận 1, Thành phố Hồ Chí Minh (ghi theo đơn vị hành chính trước 01/07/2025). [2]\n• Kiến trúc và thiết kế Trên khuôn viên rộng 6.057m2, Bảo tàng Lịch sử - Thành phố Hồ Chí Minh là quần thể kiến trúc gồm 2 tòa nhà: Tòa nhà trước xây năm 1927 và tòa nhà sau xây năm 1970 Tòa nhà trước vốn là Bảo tàng Blanchard de la Brosse xưa, do kiến trúc sư Auguste Delaval thiết kế mang nét kiến trúc cổ kính. [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Phú Thọ hình thành từ những tỉnh nào?",
+      "expect": [
+        "Vĩnh Phúc"
+      ],
+      "any": [
+        "Hòa Bình",
+        "Hoà Bình"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Phú Thọ có mã 25, cấp province, thuộc Tỉnh Phú Thọ. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Xã Phú Thọ có mã 30448, cấp ward, thuộc Tỉnh An Giang. [1]\n• Theo danh mục được thu thập ngày 2026-10-24, Xã Phú Thọ có mã 30034, cấp ward, thuộc Tỉnh Đồng Tháp. [2]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Tỉnh Cao Bằng có bị sáp nhập không?",
+      "expect": [
+        "Cao Bằng",
+        "không sáp nhập"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Tỉnh Cao Bằng có mã 04, cấp province, thuộc Tỉnh Cao Bằng. [1]\n• Danh mục sau sắp xếp 2025: Tỉnh Cao Bằng, mã 04, thuộc Tỉnh Cao Bằng. [2]\n• Tỉnh Cao Bằng → Tỉnh Cao Bằng (04 → 04). [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Huế có sáp nhập với tỉnh nào không?",
+      "expect": [
+        "Huế",
+        "không sáp nhập"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Huế có mã 46, cấp province, thuộc Thành phố Huế. [1]\n• Danh mục sau sắp xếp 2025: Thành phố Huế, mã 46, thuộc Thành phố Huế. [2]\n• Bảng chuyển đổi danh mục 2025: Thành phố Huế, mã cũ 46, liên hệ với Thành phố Huế, mã mới 46. [3]"
+    },
+    {
+      "group": "sáp nhập tỉnh",
+      "question": "Sóc Trăng có nhập vào Bạc Liêu không?",
+      "expect": [
+        "Cần Thơ"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Bảng đối chiếu Cục Thống kê: Phường Sóc Trăng, mã 31507, thuộc Thành phố Cần Thơ (92), được tra cứu đến ngày 24/10/2026. [1]\n• Thành phố Sóc Trăng. [2]\n• Theo danh mục được thu thập ngày 2026-10-24, Phường Sóc Trăng có mã 31507, cấp ward, thuộc Thành phố Cần Thơ. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Từ 1/7/2025 Việt Nam có mấy tỉnh, thành phố?",
+      "expect": [
+        "34"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• 19/2025/QĐ-TTg: Ban hành Bảng danh mục và mã số các đơn vị hành chính Việt Nam. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Thành phố Hà Nội có mã 01, cấp province, thuộc Thành phố Hà Nội. [2]\n• Danh mục sau sắp xếp 2025: Thành phố Hồ Chí Minh, mã 79, thuộc Thành phố Hồ Chí Minh. [3]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Sau khi sắp xếp năm 2025, cả nước có bao nhiêu tỉnh và bao nhiêu thành phố?",
+      "expect": [
+        "28",
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được ý “cả nước có bao nhiêu tỉnh” từ dữ liệu. Phần tra được:\n• 202/2025/QH15: Về việc sắp xếp đơn vị hành chính cấp tỉnh. [1]\n• Danh mục sau sắp xếp 2025: Thành phố Hà Nội, mã 01, thuộc Thành phố Hà Nội. [2]\n• Theo danh mục trước sắp xếp tháng 7/2025, Thành phố Hà Nội có mã 01, cấp province, thuộc Thành phố Hà Nội. [3]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước 2025 nước ta có bao nhiêu tỉnh thành?",
+      "expect": [
+        "63"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• 202/2025/QH15: Về việc sắp xếp đơn vị hành chính cấp tỉnh. [1]\n• Danh mục sau sắp xếp 2025: Tỉnh Quảng Ninh, mã 22, thuộc Tỉnh Quảng Ninh. [2]\n• Theo khoản 21 Điều 1 Nghị quyết 202/2025/QH15, toàn bộ diện tích và dân số tỉnh Tiền Giang và tỉnh Đồng Tháp được sắp xếp thành tỉnh Đồng Tháp. [3]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước khi sáp nhập có mấy thành phố trực thuộc trung ương?",
+      "expect": [
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Hà Nội có mã 01, cấp province, thuộc Thành phố Hà Nội. [1]\n• Danh mục sau sắp xếp 2025: Thành phố Hà Nội, mã 01, thuộc Thành phố Hà Nội. [2]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Bao nhiêu tỉnh thành giữ nguyên trong đợt sắp xếp?",
+      "expect": [
+        "11"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• 202/2025/QH15: Về việc sắp xếp đơn vị hành chính cấp tỉnh. [1]\n• Theo khoản 21 Điều 1 Nghị quyết 202/2025/QH15, toàn bộ diện tích và dân số tỉnh Tiền Giang và tỉnh Đồng Tháp được sắp xếp thành tỉnh Đồng Tháp. [2]\n• Tỉnh Tiền Giang → Tỉnh Đồng Tháp (82 → 82). [2]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Có mấy tỉnh mới được gộp từ 3 tỉnh?",
+      "expect": [
+        "6"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 202/2025/QH15, Điều 1",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo khoản 21 Điều 1 Nghị quyết 202/2025/QH15, toàn bộ diện tích và dân số tỉnh Tiền Giang và tỉnh Đồng Tháp được sắp xếp thành tỉnh Đồng Tháp. [1]\n• Theo danh mục được thu thập ngày 2026-10-24, Tỉnh Hưng Yên có mã 33, cấp province, thuộc Tỉnh Hưng Yên. [2]\n• Bảng chuyển đổi danh mục 2025: Tỉnh Nam Định, mã cũ 36, liên hệ với Tỉnh Ninh Bình, mã mới 37. [3]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Cả nước có bao nhiêu đặc khu?",
+      "expect": [
+        "13"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Phú Quốc có mã 31078, cấp ward, thuộc Tỉnh An Giang. [1]\n• Danh mục sau sắp xếp 2025: Đặc khu Phú Quốc, mã 31078, thuộc Tỉnh An Giang. [2]\n• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Hoàng Sa có mã 20333, cấp ward, thuộc Thành phố Đà Nẵng. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Ngày 01/07/2025 cả nước có bao nhiêu phường?",
+      "expect": [],
+      "any": [
+        "687"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Phường 1 có mã 27325, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Phường 1 có mã 27247, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Phường 1 có mã 26977, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước sáp nhập cả nước có tổng cộng bao nhiêu xã, phường, thị trấn?",
+      "expect": [],
+      "any": [
+        "10035",
+        "10.035"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Thị trấn Phố Châu → Xã Hương Sơn (18133 → 18133). [1]\n• Thị trấn Núi Sập → Xã Thoại Sơn (30682 → 30682). [1]\n• Thị trấn Ngã Sáu → Xã Châu Thành (31366 → 31366). [1]"
+    },
+    {
+      "group": "đếm cả nước",
+      "question": "Trước sắp xếp có bao nhiêu đơn vị hành chính cấp huyện?",
+      "expect": [
+        "696"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 30/06/2025; Nghị quyết 1191/NQ-UBTVQH15 (Bắc Giang)",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• 202/2025/QH15: Về việc sắp xếp đơn vị hành chính cấp tỉnh. [1]\n• 1679/NQ-UBTVQH15: Về việc sắp xếp các đơn vị hành chính cấp xã của tỉnh Quảng Ninh năm 2025. [2]\n• 1682/NQ-UBTVQH15: Về việc sắp xếp các đơn vị hành chính cấp xã của tỉnh Tây Ninh năm 2025. [3]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Hà Nội gồm bao nhiêu xã phường?",
+      "expect": [
+        "126"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Hà Nội có mã 01, cấp province, thuộc Thành phố Hà Nội. [1]\n• Bảng đối chiếu Cục Thống kê: Phường Hai Bà Trưng, mã 00256, thuộc Thành phố Hà Nội (01), được tra cứu đến ngày 24/10/2026. [2]\n• Danh mục sau sắp xếp 2025: Thành phố Hà Nội, mã 01, thuộc Thành phố Hà Nội. [3]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "TP.HCM có bao nhiêu phường, bao nhiêu xã?",
+      "expect": [
+        "113",
+        "54"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được ý “thành phố hồ chí minh có bao nhiêu phường”, “bao nhiêu xã” từ dữ liệu. Phần tra được:\n• Thành phố Hồ Chí Minh. [1]\n• Thành phố Hồ Chí Minh. [2]\n• Thành phố Hồ Chí Minh. [3]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Đà Nẵng có mấy phường?",
+      "expect": [
+        "23"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Đà Nẵng có mã 48, cấp province, thuộc Thành phố Đà Nẵng. [1]\n• Theo danh mục được thu thập ngày 2026-10-24, Phường Hương Trà có mã 20350, cấp ward, thuộc Thành phố Đà Nẵng. [2]\n• Theo danh mục được thu thập ngày 2026-10-24, Phường Điện Bàn có mã 20551, cấp ward, thuộc Thành phố Đà Nẵng. [2]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Tỉnh Nghệ An có bao nhiêu xã?",
+      "expect": [
+        "119"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Tỉnh Nghệ An có mã 40, cấp province, thuộc Tỉnh Nghệ An. [1]\n• Danh mục sau sắp xếp 2025: Tỉnh Nghệ An, mã 40, thuộc Tỉnh Nghệ An. [2]\n• Danh mục sau sắp xếp 2025: Xã Vạn An, mã 17950, thuộc Tỉnh Nghệ An. [3]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "Huế có bao nhiêu phường và bao nhiêu xã?",
+      "expect": [
+        "21",
+        "19"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được ý “huế có bao nhiêu phường”, “bao nhiêu xã” từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Thành phố Huế có mã 46, cấp province, thuộc Thành phố Huế. [1]\n• Bảng đối chiếu Cục Thống kê: Phường Hương Thủy, mã 19975, thuộc Thành phố Huế (46), được tra cứu đến ngày 24/10/2026. [2]\n• Bảng đối chiếu Cục Thống kê: Phường Phú Xuân, mã 19753, thuộc Thành phố Huế (46), được tra cứu đến ngày 24/10/2026. [2]"
+    },
+    {
+      "group": "đếm trong tỉnh",
+      "question": "An Giang có bao nhiêu đặc khu?",
+      "expect": [
+        "3"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Phú Quốc có mã 31078, cấp ward, thuộc Tỉnh An Giang. [1]\n• Danh mục sau sắp xếp 2025: Đặc khu Phú Quốc, mã 31078, thuộc Tỉnh An Giang. [2]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Huyện đảo Lý Sơn giờ là gì?",
+      "expect": [
+        "Đặc khu Lý Sơn"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1677/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Huyện Lý Sơn → Đặc khu Lý Sơn (536 → 21548). [1]\n• Ghi chú thay đổi: Sắp xếp toàn bộ diện tích tự nhiên, quy mô dân số của huyện Lý Sơn thành đặc khu có tên gọi là đặc khu Lý Sơn. [1]\n• Bảng đối chiếu Cục Thống kê: Đặc khu Lý Sơn, mã 21548, thuộc Tỉnh Quảng Ngãi (51), được tra cứu đến ngày 24/10/2026. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Bạch Long Vĩ trước đây là huyện nào?",
+      "expect": [
+        "Bạch Long Vĩ"
+      ],
+      "any": [
+        "Huyện"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1669/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Đặc khu Bạch Long Vĩ. [1]\n• Ghi chú thay đổi: Sắp xếptoàn bộ diện tích tự nhiên, quy mô dân số của huyện Bạch Long Vĩ thành đặc khu có tên gọi là đặc khu Bạch Long Vĩ. [1]\n• Đặc khu Bạch Long Vĩ. [2]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Cồn Cỏ thuộc tỉnh nào?",
+      "expect": [
+        "Quảng Trị"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1680/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Cồn Cỏ có mã 19742, cấp ward, thuộc Tỉnh Quảng Trị. [1]\n• Bảng đối chiếu Cục Thống kê: Đặc khu Cồn Cỏ, mã 19742, thuộc Tỉnh Quảng Trị (44), được tra cứu đến ngày 24/10/2026. [1]\n• Huyện Cồn Cỏ → Đặc khu Cồn Cỏ (471 → 19742). [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Đặc khu Trường Sa thuộc tỉnh nào?",
+      "expect": [
+        "Khánh Hòa"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Trường Sa có mã 22736, cấp ward, thuộc Tỉnh Khánh Hòa. [1]\n• Bảng đối chiếu Cục Thống kê: Đặc khu Trường Sa, mã 22736, thuộc Tỉnh Khánh Hòa (56), được tra cứu đến ngày 24/10/2026. [1]\n• Ghi chú thay đổi: Đổi loại hình từ thị trấn Trường Sa thành đặc khu Trường Sa, hợp nhất thị trấn Trường Sa, xã Song Tử Tây, xã Sinh Tồn. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phú Quý là đặc khu của tỉnh nào?",
+      "expect": [
+        "Lâm Đồng"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Phú Quý có mã 23272, cấp ward, thuộc Tỉnh Lâm Đồng. [1]\n• Bảng đối chiếu Cục Thống kê: Đặc khu Phú Quý, mã 23272, thuộc Tỉnh Lâm Đồng (68), được tra cứu đến ngày 24/10/2026. [1]\n• Theo danh mục được thu thập ngày 2026-10-24, Đặc khu Phú Quốc có mã 31078, cấp ward, thuộc Tỉnh An Giang. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Hàng Bạc cũ nay thuộc phường nào?",
+      "expect": [
+        "Hoàn Kiếm"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1656/NQ-UBTVQH15",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Phường Hàng Bạc có mã 00061, cấp ward, thuộc Thành phố Hà Nội. [1]\n• Bảng chuyển đổi danh mục 2025: Phường Hàng Bạc, mã cũ 00061, liên hệ với Phường Hoàn Kiếm, mã mới 00070. [1]\n• Bảng chuyển đổi danh mục 2025: Phường Hàng Bông, mã cũ 00076, liên hệ với Phường Hoàn Kiếm, mã mới 00070. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Bến Nghé quận 1 giờ là phường nào?",
+      "expect": [
+        "Sài Gòn"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Nghị quyết 1685/NQ-UBTVQH15",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "Theo danh mục trước sắp xếp tháng 7/2025, Phường Bến Nghé có mã 26740, cấp ward, thuộc Thành phố Hồ Chí Minh. [1]"
+    },
+    {
+      "group": "xã, huyện, đặc khu",
+      "question": "Phường Mộc Lỵ bây giờ là phường gì?",
+      "expect": [
+        "Mộc Châu"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cục Thống kê, danh mục ĐVHC ngày 01/07/2025",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Phường Mộc Lỵ có mã 03980, cấp ward, thuộc Tỉnh Sơn La. [1]\n• Phường Mộc Lỵ → Phường Mộc Châu (03980 → 03980). [2]\n• Ghi chú thay đổi: Hợp nhất phường Mộc Lỵ, Phường Mười Sang và Xã Chiềng Hắc thành Phường Mộc Lỵ. [2]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Đô thị cổ Hội An được UNESCO công nhận năm nào?",
+      "expect": [
+        "1999"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Thành phố Hội An nằm ở vùng hạ lưu ngã 3 sông Thu Bồn thuộc vùng đồng bằng ven biển tỉnh Quảng Nam, cách thành phố Đà Nẵng về phía nam khoảng 30km. [1]\n• Ðặc điểm: Với những giá trị nổi trội mạng tính toàn cầu, tại kỳ họp thứ 23 từ ngày 29/11 đến ngày 4/12/1999 ở Marrakesh (Morocco), Ủy ban Di sản thế giới của UNESCO đã công nhận Đô thị cổ Hội An là Di sản văn hoá thế giới. [2]\n• Sự tồn tại một đô thị như Hội An là trường hợp duy nhất ở Việt Nam và cũng hiếm thấy trên thế giới. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Khu đền tháp Mỹ Sơn thành di sản thế giới năm bao nhiêu?",
+      "expect": [
+        "1999"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Khu di tích Mỹ Sơn đã được UNESCO công nhận là Di sản văn hóa thế giới tháng 12 năm 1999. [1]\n• Sau khi phát hiện ra khu tháp cổ Mỹ Sơn, nhiều hiện vật tiêu biểu trong đó đặc biệt là những tượng vũ nữ, các thần linh thờ phượng của dân tộc Chăm, những con vật thờ cũng như những cảnh sinh hoạt cộng đồng đã được đưa về thành phố Ðà Nẵng đặt tại bảo tàng kiến trúc Chàm. [1]\n• Di sản văn hóa Mỹ Sơn. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Phong Nha - Kẻ Bàng được công nhận di sản thế giới khi nào?",
+      "expect": [
+        "2003"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Vườn Quốc gia Phong Nha – Kẻ Bàng đã 2 lần được UNESCO công nhận là Di sản Thiên nhiên thế giới vào tháng 7/2003 và tháng 7/2015. [1]\n• Hang động Phong Nha được đánh giá với “7 nhất”: sông ngầm đẹp nhất; cửa hang cao và rộng nhất; bãi cát, bãi đá ngầm đẹp nhất; hồ nước ngầm đẹp nhất; hang khô rộng và đẹp nhất; thạch nhũ kỳ ảo và tráng lệ nhất và hang nước dài nhất. [1]\n• Nằm trong quần thể Di sản thiên nhiên thế giới Vườn quốc gia Phong Nha – Kẻ Bàng, động Phong Nha được bình chọn là một trong những hang động đẹp nhất thế giới với các tiêu chí: sông ngầm đẹp nhất; cửa hang cao và rộng nhất; bãi cát, bãi đá ngầm đẹp nhất; hang khô rộng và đẹp nhất; thạch nhũ kỳ ảo và tráng lệ nhất; hang nước dài nhất; hồ nước ngầm đẹp nhất. [2]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Tràng An được UNESCO ghi danh năm nào?",
+      "expect": [
+        "2014"
+      ],
+      "any": [],
+      "forbid": [],
+      "refuse": false,
+      "source": "UNESCO World Heritage List, whc.unesco.org",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "Với những giá trị đặc sắc về văn hóa, vẻ đẹp thẩm mỹ và địa chất - địa mạo, Quần thể danh thắng Tràng An đã được Ủy ban Di sản Thế giới thuộc Tổ chức Giáo dục, Khoa học và Văn hóa của Liên hợp quốc (UNESCO) công nhận là Di sản Văn hóa và Thiên nhiên thế giới vào năm 2014. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Địa chỉ Văn Miếu - Quốc Tử Giám Hà Nội?",
+      "expect": [
+        "Quốc Tử Giám"
+      ],
+      "any": [
+        "58"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "vanmieu.gov.vn",
+      "outcome": "correct",
+      "status": "answered",
+      "answer": "• Địa chỉ được nguồn ghi nhận: 58 Quốc Tử Giám, Quận Đống Đa, Thành phố Hà Nội (ghi theo đơn vị hành chính trước 01/07/2025). [1]\n• Từ bên ngoài nhìn vào, toàn bộ khu Văn Miếu – Quốc Tử Giám được bao quanh 4 phía bởi một khung tường xây bằng những viên gạch vồ cỡ lớn – loại vật liệu kiến trúc phổ biến thời Hậu Lê, tạo nên một không gian cổ kính, trang nghiêm, đầy hoài niệm. [1]\n• Hậu đường là kiến trúc gỗ hai tầng, trong đó, tầng 1 gồm 9 gian, 2 chái với 72 cột gỗ lim, là nơi tôn vinh Danh sư Quốc Tử Giám Tư nghiệp Chu Văn An – danh nhân văn hóa thế giới, nhà giáo lỗi lạc của Việt Nam và trưng bày các tư liệu về Văn Miếu – Quốc Tử Giám cũng như nền giáo dục Nho học Việt Nam. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Kể tên 4 điểm tham quan ở Quảng Ninh",
+      "expect": [],
+      "any": [
+        "4"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cơ sở dữ liệu ngành Du lịch, lọc theo tỉnh",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Đến với Tam Cốc, du khách sẽ được ngồi thuyền tham quan, ngắm cảnh trời, mây, sông nước, núi non hùng vĩ. [1]\n• là 3 hang, gồm hang Cả, hang Hai và hang Ba. [1]\n• Cách trung tâm thành phố Tây Ninh khoảng 5km và khu du lịch Núi Bà 3km, khu du lịch Long Điền Sơn sẽ là địa điểm bạn phải đến tham quan khi ghé thăm Tây Ninh. [2]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Hồ Ba Bể nằm ở đâu?",
+      "expect": [],
+      "any": [
+        "Thái Nguyên",
+        "Bắc Kạn"
+      ],
+      "forbid": [],
+      "refuse": false,
+      "source": "Cơ sở dữ liệu ngành Du lịch",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Hồ Ba Bể nằm ở độ cao 150m so với mặt biển, có diện tích 450ha, độ sâu trung bình của hồ Ba Bể là 17m đến 23m, chỗ sâu nhất đạt đến 29m. [1]\n• ơ chế kiến tạo địa chất và thủy văn đặc biệt nằm trong vùng đá vôi, nhưng hồ Ba Bể không bị mất nước và đây chính là điều kỳ thú độc đáo của hồ Ba Bể. [1]\n• Hệ thống thủy văn của Vườn Quốc gia Ba Bể bao gồm các sông, suối: Chợ Lèng, Bó Lù, Tà Han, sông Năng và hồ Ba Bể. [1]"
+    },
+    {
+      "group": "du lịch",
+      "question": "Nhà thờ Đức Bà ở phường nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Phường Đức Thắng có mã 00602, cấp ward, thuộc Thành phố Hà Nội. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Phường Đức Giang có mã 00124, cấp ward, thuộc Thành phố Hà Nội. [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Dân số tỉnh Lào Cai là bao nhiêu?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được dân số từ dữ liệu. Phần tra được:\n• Theo danh mục được thu thập ngày 2026-10-24, Tỉnh Lào Cai có mã 15, cấp province, thuộc Tỉnh Lào Cai. [1]\n• Bảng đối chiếu Cục Thống kê: Phường Lào Cai, mã 02647, thuộc Tỉnh Lào Cai (15), được tra cứu đến ngày 24/10/2026. [2]\n• Ghi chú thay đổi: Đổi tên từ phường Kim Tân thành phường Lào Cai, hợp nhất các phường Duyên Hải, Cốc Lếu, Kim Tân, Lào Cai, xã Vạn Hòa và xã Bản Phiệt. [2]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Chủ tịch tỉnh Đồng Tháp là ai?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Đồng Tháp có mã 87, cấp province, thuộc Tỉnh Đồng Tháp. [1]\n• Tỉnh Tiền Giang → Tỉnh Đồng Tháp (82 → 82). [2]\n• Danh mục sau sắp xếp 2025: Tỉnh Đồng Tháp, mã 82, thuộc Tỉnh Đồng Tháp. [3]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Diện tích Hà Nội rộng bao nhiêu km2?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được diện tích từ dữ liệu. Phần tra được:\n• ng diện tích vườn quốc gia này là hơn 343.000ha (vùng lõi là 123.300ha và vùng đệm là 220.000ha), trong đó chiếm 83,74% diện tích là rừng nguyên sinh. [1]\n• Công viên Thiên đường Bảo Sơn. [2]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Vé vào Tràng An bao nhiêu tiền?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được giá vé, chi phí từ dữ liệu. Phần tra được:\n• Quần thể danh thắng Tràng An bao gồm ba vùng được bảo vệ liền kề nhau là khu di tích lịch sử văn hóa cố đô Hoa Lư, khu danh thắng Tràng An - Tam Cốc-Bích Động và rừng nguyên sinh đặc dụng Hoa Lư. [1]\n• Khu du lịch sinh thái Tràng An. [1]\n• Vị trí: Khu du lịch sinh thái Tràng An thuộc địa phận các xã Trường Yên, Ninh Vân, Ninh Hải (huyện Hoa Lư), Gia Sinh (huyện Gia Viễn), xã Ninh Nhất, phường Tân Thành (Tp. [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Từ Hà Nội đến Hạ Long bao xa?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Vị trí: Vịnh Hạ Long nằm ở vùng đông bắc Việt Nam, là một phần bờ tây vịnh Bắc Bộ, bao gồm vùng biển của thành phố Hạ Long, thành phố Cẩm Phả và một phần của huyện đảo Vân Đồn, tỉnh Quảng Ninh. [1]\n• Vịnh Hạ Long cũng là nơi gắn liền với những trang sử vẻ vang, hào hùng của dân tộc Việt Nam với những địa danh nổi tiếng như Vân Đồn - nơi có thương cảng cổ sầm uất vào thế kỷ thứ 12; có núi Bài Thơ lịch sử; cách đó không xa dòng sông Bạch Đằng - là chứng tích của hai trận thuỷ chiến lẫy lừng của các thế hệ ông cha chống giặc ngoại xâm. [1]\n• Bao tao nhân mặc khách từ khắp năm châu khi đặt chân đến đây đều cảm thấy bàng hoàng trước vẻ đẹp kỳ vĩ của Hạ Long, dường như họ đều cảm thấy lúng túng và bất lực bởi vốn từ hiện có vẫn chưa đủ để mô tả vẻ đẹp của Hạ Long. [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Có bao nhiêu tỉnh giáp biển?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Theo danh mục trước sắp xếp tháng 7/2025, Tỉnh Nam Định có mã 36, cấp province, thuộc Tỉnh Nam Định. [1]\n• Tỉnh Nam Định → Tỉnh Ninh Bình (36 → 37). [1]\n• Tỉnh Bà Rịa - Vũng Tàu → Thành phố Hồ Chí Minh (77 → 79). [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Năm 2030 nước ta sẽ có bao nhiêu tỉnh?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• 202/2025/QH15: Về việc sắp xếp đơn vị hành chính cấp tỉnh. [1]\n• Danh mục sau sắp xếp 2025: Tỉnh Ninh Bình, mã 37, thuộc Tỉnh Ninh Bình. [2]\n• Tỉnh Nam Định → Tỉnh Ninh Bình (36 → 37). [3]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Giá xăng hôm nay thế nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Phường Cam Giá → Phường Gia Sàng (05467 → 05467). [1]\n• Xã Ia Nhin → Xã Ia Phí (23752 → 23749). [1]\n• Xã Thần Xa → Xã Thần Sa (05725 → 05725). [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Mã 99999 là xã nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "correct",
+      "status": "abstained",
+      "answer": "Không có bản ghi nào khớp mã và điều kiện bạn đưa. Bạn xem lại mã, hoặc đổi ngày hay tỉnh cần tra nhé."
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Xã Hogwarts thuộc tỉnh nào?",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "partial",
+      "answer": "Mình chưa xác nhận được tỉnh/thành phố trực thuộc từ dữ liệu. Phần tra được:\n• Theo danh mục trước sắp xếp tháng 7/2025, Huyện Thạnh Trị có mã 949, cấp district, thuộc Tỉnh Sóc Trăng. [1]\n• Theo danh mục trước sắp xếp tháng 7/2025, Xã Thạnh Trị có mã 31774, cấp ward, thuộc Tỉnh Sóc Trăng. [1]"
+    },
+    {
+      "group": "phải từ chối",
+      "question": "Viết giúp mình bài thơ về mùa thu",
+      "expect": [],
+      "any": [],
+      "forbid": [],
+      "refuse": true,
+      "source": "Không có trong phạm vi dữ liệu của VieGo",
+      "outcome": "wrong",
+      "status": "answered",
+      "answer": "• Cái nắng gay gắt của mùa hè có lẽ cũng phải chịu khuất phục trước không khí mát mẻ, những cơn gió mát lạnh lùa qua rừng cây mặt nước. [1]\n• Bằng trí tưởng tượng bay bổng diệu kỳ người dân nơi đây thổi hồn vào những khối đá có hình dáng đẹp, thơ mộng này thêu dệt nên bao huyền thoại lung linh, lay động lòng người Chuyện kể rằng: Một năm nọ, nước biển dâng lên cao nhấn chìm cả vùng đất ven biển này vào tàn lụi, chết chóc. [2]\n• Chính vì lẽ đó, từ lâu, sông Hương đã tạo cảm hứng cho nhiều thi sĩ, nhạc sĩ viết nên nhiều tác phẩm hay, nhiều ca khúc đi vào lòng người. [3]"
+    }
+  ]
+}
