@@ -1,6 +1,6 @@
 # VieGo — Hướng dẫn kỹ thuật
 
-Xem [README gốc](../README.md) để cài đặt trên Windows, macOS hoặc Linux và [báo cáo Word năm 2026](../BAO_CAO/Đồ%20Án.docx) để tra cứu lý thuyết, thiết kế, triển khai và thực nghiệm. [Hồ sơ THESIS_2026](../BAO_CAO/THESIS_2026/README.md) lưu tài liệu nghiên cứu của các giai đoạn trước.
+Xem [README gốc](../README.md) để cài đặt trên Windows, macOS hoặc Linux và [báo cáo Word năm 2026](../BAO_CAO/Đồ%20Án.docx) để tra cứu lý thuyết, thiết kế, triển khai và thực nghiệm. [Hồ sơ THESIS_2026](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/BAO_CAO/THESIS_2026/README.md) lưu tài liệu nghiên cứu của các giai đoạn trước.
 
 - [Kiến trúc](../BAO_CAO/Diagrams/so_do_kien_truc_he_thong_viego.png) gồm giao diện HTML/CSS/JavaScript với bản đồ SVG, FastAPI và các tài nguyên truy xuất, lựa chọn mệnh đề.
 - [Quy trình dữ liệu](../BAO_CAO/Diagrams/so_do_pipeline_du_lieu_viego.png) tách nhánh RDFLib với [21 mẫu SPARQL](queries/) khỏi nhánh E5, FAISS và SQLite. Bộ định tuyến có thể sử dụng từng nhánh hoặc kết hợp cả hai.
@@ -80,16 +80,16 @@ Tập đang dùng có 31.948 tài liệu: 28.139 bản ghi danh mục/chuyển �
 - `Graduation_Project/data/structured_records.jsonl`: đầu vào KG có cấu trúc, ba snapshot riêng.
 - `Graduation_Project/data/rag_dataset_final.jsonl`: văn bản dùng để mã hóa E5 và tìm kiếm FAISS.
 - `Graduation_Project/data/router_training.csv`: 3.402 câu huấn luyện, hai miền và ba hướng truy xuất.
-- `Graduation_Project/data/raw/2026-10-24/`: dữ liệu thu thập, HTML gốc, URL, checksum và báo cáo crawl.
-- `Graduation_Project/data/raw/2026-10-24-refresh/`: lượt crawl bổ sung, 440 hồ sơ du lịch và đủ 3.321 dòng đối chiếu hành chính.
-- `Graduation_Project/artifacts/domain_refresh_2026-10-24/release/`: corpus/model release và báo cáo huấn luyện, truy xuất, 57 ca HTTP thật; [báo cáo cập nhật](docs/DATA_REFRESH_2026-10-25.md).
-- `Graduation_Project/data/archive/`: archive lịch sử không được ứng dụng đọc/huấn luyện; có [cảnh báo về lượt lọc archive](../data/archive/README.md), cần đối chiếu nguồn trước khi dùng lại.
+- [Danh mục đối chiếu 30/06/2025](../data/raw/2026-12-22-nso/). Kiểm thử cần tệp CSV trong thư mục này.
+- [Kho lịch sử trước khi dọn](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/) giữ HTML thô, dữ liệu tháng 10, bản thử D0/D1, tệp lưu trữ và báo cáo cũ. Để chạy lại các thí nghiệm lịch sử, dùng một thư mục riêng tại commit `2f5f87d` và dựng lại chỉ mục theo hướng dẫn của phiên bản đó.
 
 Danh mục gốc từ `vietnam-provinces==2026.9.0`. Đợt bổ sung đã đối chiếu đủ 34 tỉnh/3.321 đơn vị cấp xã hiện tại với bảng Cục Thống kê, đối chiếu riêng 34 tỉnh năm 2025 và cập nhật 29 tên/cách ghi khác nhau ở snapshot hiện tại. Ba snapshot vẫn được giữ riêng; chưa có xác minh toàn văn mọi văn bản hoặc timeline liên tục. Bảng chuyển đổi giữ riêng trường hợp chuyển một phần địa bàn. Địa chỉ du lịch được giữ theo nguồn và có thể còn địa danh cũ.
 
 Đợt cập nhật ngày 25/10/2026 đã huấn luyện lại TF-IDF/Logistic Regression của router, xây lại KG và FAISS; đoạn văn mới/đã sửa được mã hóa E5, đoạn không đổi tái sử dụng vector cùng cấu hình. Trọng số E5 và Qwen vẫn pretrained, không fine-tune hai mô hình này. Kết quả của đợt đó được lưu riêng trong hồ sơ lịch sử.
 
 ## Thu thập và xây lại
+
+Đây là các lệnh cho từng giai đoạn nghiên cứu. Khi cài đặt bản bàn giao, dùng hướng dẫn ở README gốc để dựng chỉ mục từ SQLite. Chạy các thử nghiệm thu thập trong bản sao riêng để tránh ghi đè dữ liệu đã hiệu chỉnh.
 
 Chạy từ `Graduation_Project/SOURCE`:
 

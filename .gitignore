@@ -39,3 +39,7 @@ artifacts/research_expansion_*/artifacts/faiss*/vn.index
 artifacts/research_expansion_*/artifacts/faiss*/metadata.sqlite3
 artifacts/research_expansion_*/artifacts/faiss*/*.build/
 BAO_CAO/THESIS_2026/tmp/
+
+# Temporary Office files and local validation outputs
+~$*
+/artifacts/system_tests/local/

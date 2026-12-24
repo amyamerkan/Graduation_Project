@@ -20,7 +20,7 @@ Chạy lại với `scripts/verify_official_questions.py --output X` khi máy ch
 
 ## Bản kiểm tra 16/12/2026
 
-523/523 ca pytest gồm 100 ca mới. KG đạt 17/17. Router đạt 25/26 với bộ nhãn gốc. Câu tra mã kèm mô tả có nhãn hybrid nhưng quy tắc hiện tại chọn KG để tránh suy diễn mã. Chưa thay đổi nhãn đánh giá. Chrome đạt 28/28, kiểm tra 7 chiều rộng. 56/65 ca TestClient đạt khi thiếu mô hình, gồm cả kiểm thử lỗi. Xem [kết quả cục bộ](../../artifacts/qa_2026-12-16/results.json).
+523/523 ca pytest gồm 100 ca mới. KG đạt 17/17. Router đạt 25/26 với bộ nhãn gốc. Câu tra mã kèm mô tả có nhãn hybrid nhưng quy tắc hiện tại chọn KG để tránh suy diễn mã. Chưa thay đổi nhãn đánh giá. Chrome đạt 28/28, kiểm tra 7 chiều rộng. 56/65 ca TestClient đạt khi thiếu mô hình, gồm cả kiểm thử lỗi. Xem [kết quả cục bộ](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/artifacts/qa_2026-12-16/results.json).
 
 ## Đối chứng lịch sử
 

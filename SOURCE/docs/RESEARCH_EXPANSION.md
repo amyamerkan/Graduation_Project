@@ -1,6 +1,6 @@
 # Mở rộng dữ liệu và thực nghiệm phục vụ đồ án
 
-Ngày 18/11/2026 đã kiểm thử D1 riêng trên cổng 8011: 353/353 unit test, 65/65 ca HTTP và 33/33 kiểm tra UI đạt; có đo độ trễ tuần tự 3 câu × 5 lần. Xem [bằng chứng nghiệm thu kỹ thuật](../../artifacts/research_validation_2026-11-18/README.md) và [hồ sơ báo cáo tốt nghiệp](../../BAO_CAO/THESIS_2026/README.md). Dữ liệu mặc định D0 vẫn được giữ; đây chưa phải chấm chất lượng câu trả lời độc lập.
+Ngày 18/11/2026 đã kiểm thử D1 riêng trên cổng 8011: 353/353 unit test, 65/65 ca HTTP và 33/33 kiểm tra UI đạt; có đo độ trễ tuần tự 3 câu × 5 lần. Xem [bằng chứng nghiệm thu kỹ thuật](../../artifacts/research_validation_2026-11-18/README.md) và [hồ sơ báo cáo tốt nghiệp](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/BAO_CAO/THESIS_2026/README.md). Dữ liệu mặc định D0 vẫn được giữ; đây chưa phải chấm chất lượng câu trả lời độc lập.
 
 Đợt 30–31/10/2026 tạo một **release nghiên cứu riêng** tại `Graduation_Project/artifacts/research_expansion_2026-10-30/`. Dữ liệu/app đang hoạt động không bị thay thế. Báo cáo kết quả được sinh từ số đo, không điền chỉ số dự kiến:
 

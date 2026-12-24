@@ -1,6 +1,6 @@
 # Báo cáo triển khai kỹ thuật
 
-Tài liệu dưới đây ghi lại giai đoạn dựng dữ liệu trước đây. Backend KG + RAG + LLM và cross-check cập nhật được giải thích tại [GIAI_THICH_BACKEND_3_LOP.md](GIAI_THICH_BACKEND_3_LOP.md); kết quả kiểm thử hệ thống mới nằm tại [artifacts/system_tests](../../artifacts/system_tests/).
+Tài liệu dưới đây ghi lại giai đoạn dựng dữ liệu trước đây. Backend KG + RAG + LLM và cross-check cập nhật được giải thích tại [GIAI_THICH_BACKEND_3_LOP.md](GIAI_THICH_BACKEND_3_LOP.md); kết quả kiểm thử hệ thống mới nằm tại [artifacts/system_tests](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/artifacts/system_tests/).
 
 ## Phạm vi đã thực hiện
 

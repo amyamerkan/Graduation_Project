@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "Ngày 01/07/2025, Việt Nam có bao nhiêu tỉnh và bao nhiêu thành phố trực thuộc trung ương?",
+    "status": "answered",
+    "answer": "• Có 28 tỉnh (không tính thành phố) trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [1]\n• Có 6 thành phố trực thuộc trung ương trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [2]\n• Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [3]\n• Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [4]"
+  },
+  {
+    "id": 2,
+    "question": "Ngày 01/07/2025 Quảng Ninh là tỉnh hay thành phố?",
+    "status": "abstained",
+    "answer": "Dữ liệu không đủ để kiểm tra điều kiện thời gian hay khoảng cách trong câu này. Bạn có thể hỏi mã đơn vị, tỉnh trực thuộc, hoặc tra mã theo một ngày cụ thể. Tìm theo bán kính thì cần tọa độ, mà dữ liệu hiện chưa có."
+  },
+  {
+    "id": 3,
+    "question": "Ngày 01/09/2026 Quảng Ninh là tỉnh hay thành phố?",
+    "status": "abstained",
+    "answer": "Dữ liệu không đủ để kiểm tra điều kiện thời gian hay khoảng cách trong câu này. Bạn có thể hỏi mã đơn vị, tỉnh trực thuộc, hoặc tra mã theo một ngày cụ thể. Tìm theo bán kính thì cần tọa độ, mà dữ liệu hiện chưa có."
+  },
+  {
+    "id": 4,
+    "question": "Tỉnh Tiền Giang sáp nhập với tỉnh nào?",
+    "status": "answered",
+    "answer": "Sau sắp xếp, Tỉnh Tiền Giang hợp nhất với Tỉnh Đồng Tháp thành Tỉnh Đồng Tháp (mã 82). [1]"
+  },
+  {
+    "id": 5,
+    "question": "Hà Nội có bao nhiêu phường bắt đầu bằng chữ B?",
+    "status": "abstained",
+    "answer": "Dữ liệu không có điều kiện “bắt đầu bằng chữ B”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+  },
+  {
+    "id": 6,
+    "question": "Vịnh Hạ Long được UNESCO công nhận vào những năm nào?",
+    "status": "answered",
+    "answer": "• Với những giá trị đặc biệt như vậy, ngày 17/12/1994 , trong phiên họp lần thứ 18 của Hội đồng Di sản Thế giới thuộc UNESCO tổ chức tại Thái Lan, vịnh Hạ Long chính thức được công nhận là Di sản Thiên nhiên của thế giới . [1]\n• Năm 2000, vịnh Hạ Long được UNESCO công nhận lần thứ hai Di Sản thế giới bởi giá trị địa chất, địa mạo. [1]\n• Vùng kế bên là khu vực đệm và di tích danh thắng quốc gia được bộ Văn hoá Thông tin xếp hạng năm 1962. [1]"
+  },
+  {
+    "id": 7,
+    "question": "Kể tên 3 điểm du lịch tại Đà Nẵng.",
+    "status": "answered",
+    "answer": "Dữ liệu có 18 địa điểm du lịch tại Đà Nẵng, mình liệt kê 3 địa điểm sát với câu hỏi nhất:\n• Biển Rạng. [1]\n• Bảo tàng Mỹ Thuật Đà Nẵng. [2]\n• Bảo tàng văn hóa Phật giáo. [3]"
+  },
+  {
+    "id": 8,
+    "question": "Thời tiết ngày mai ở Hà Nội thế nào?",
+    "status": "abstained",
+    "answer": "Câu này nằm ngoài phần mình tra được. Mình chỉ có dữ liệu về địa giới hành chính trước và sau đợt sắp xếp năm 2025, cùng các điểm du lịch trong nước."
+  },
+  {
+    "id": 9,
+    "question": "Phường Thái Bình thuộc tỉnh nào?",
+    "status": "answered",
+    "answer": "Mã hành chính 13225 là Phường Thái Bình, thuộc Tỉnh Hưng Yên. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+    "id": 10,
+    "question": "Hiện nay Việt Nam có bao nhiêu tỉnh và bao nhiêu thành phố trực thuộc trung ương?",
+    "status": "answered",
+    "answer": "• Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [1]\n• Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [2]"
+  },
+  {
+    "id": 11,
+    "question": "Mã 22 ngày 01/07/2025 là đơn vị nào?",
+    "status": "answered",
+    "answer": "Mã hành chính 22 là Tỉnh Quảng Ninh. Thông tin theo danh mục ngày 01/07/2025. Có hiệu lực từ ngày 01/07/2025. [1]"
+  },
+  {
+    "id": 12,
+    "question": "Mã 22 ngày 24/10/2026 là đơn vị nào?",
+    "status": "answered",
+    "answer": "Mã hành chính 22 là Thành phố Quảng Ninh. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  },
+  {
+    "id": 13,
+    "question": "Mã 22 ngày 01/10/2026 là đơn vị nào?",
+    "status": "abstained",
+    "answer": "Không có bản ghi nào khớp mã và điều kiện bạn đưa. Bạn xem lại mã, hoặc đổi ngày hay tỉnh cần tra nhé."
+  },
+  {
+    "id": 14,
+    "question": "Trước sáp nhập năm 2025, Việt Nam có bao nhiêu tỉnh thành?",
+    "status": "answered",
+    "answer": "Có 63 tỉnh/thành phố trên cả nước trước sắp xếp năm 2025. [1]"
+  },
+  {
+    "id": 15,
+    "question": "Sau sáp nhập năm 2025 có bao nhiêu thành phố trực thuộc trung ương?",
+    "status": "answered",
+    "answer": "• Có 6 thành phố trực thuộc trung ương trên cả nước tại ngày 01/07/2025, khi sắp xếp có hiệu lực. [1]\n• Có 9 thành phố trực thuộc trung ương trên cả nước theo danh mục hiện hành. [2]"
+  },
+  {
+    "id": 16,
+    "question": "Hiện nay có bao nhiêu tỉnh không tính thành phố trực thuộc trung ương?",
+    "status": "answered",
+    "answer": "Có 25 tỉnh (không tính thành phố) trên cả nước theo danh mục hiện hành. [1]"
+  },
+  {
+    "id": 17,
+    "question": "Hà Nội có bao nhiêu phường có tên gồm hai từ?",
+    "status": "abstained",
+    "answer": "Dữ liệu không có điều kiện “hai”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+  },
+  {
+    "id": 18,
+    "question": "Đà Nẵng có bao nhiêu xã và bao nhiêu phường?",
+    "status": "answered",
+    "answer": "• Có 70 xã thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [1]\n• Có 23 phường thuộc Thành phố Đà Nẵng theo danh mục hiện hành. [2]"
+  },
+  {
+    "id": 19,
+    "question": "Vịnh Hạ Long thuộc tỉnh nào?",
+    "status": "answered",
+    "answer": "Vịnh Hạ Long là địa điểm du lịch, thuộc Thành phố Quảng Ninh. [1]"
+  },
+  {
+    "id": 20,
+    "question": "Văn Miếu - Quốc Tử Giám hiện ở địa chỉ nào?",
+    "status": "partial",
+    "answer": "Văn Miếu - Quốc Tử Giám thuộc Thành phố Hà Nội, có địa chỉ 58 Quốc Tử Giám, Quận Đống Đa, Thành phố Hà Nội (ghi theo đơn vị hành chính trước 01/07/2025). Theo đơn vị hành chính hiện nay, địa chỉ là Số 58 phố Quốc Tử Giám, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội. [1]"
+  },
+  {
+    "id": 21,
+    "question": "Ngày 30/06/2025, mã 25186 là đơn vị nào?",
+    "status": "abstained",
+    "answer": "Không có bản ghi nào khớp mã và điều kiện bạn đưa. Bạn xem lại mã, hoặc đổi ngày hay tỉnh cần tra nhé."
+  },
+  {
+    "id": 22,
+    "question": "Năm 2025 Việt Nam có bao nhiêu thành phố trực thuộc trung ương sau sắp xếp?",
+    "status": "abstained",
+    "answer": "Mình chưa đủ dữ liệu để trả lời chắc câu này."
+  },
+  {
+    "id": 23,
+    "question": "Đặc khu Hoàng Sa được thành lập từ đơn vị nào?",
+    "status": "answered",
+    "answer": "Đặc khu Hoàng Sa được hình thành từ 1 đơn vị trước sắp xếp năm 2025:\nHuyện Hoàng Sa. [1]"
+  },
+  {
+    "id": 24,
+    "question": "Huế có bao nhiêu địa điểm du lịch trong dữ liệu?",
+    "status": "abstained",
+    "answer": "Mình chưa đủ dữ liệu để trả lời chắc câu này."
+  },
+  {
+    "id": 25,
+    "question": "Huyện Côn Đảo nay là đơn vị nào?",
+    "status": "answered",
+    "answer": "Sau sắp xếp, Huyện Côn Đảo trở thành Đặc khu Côn Đảo (mã 26732). [1]"
+  },
+  {
+    "id": 26,
+    "question": "Thành phố Quảng Ninh được thành lập từ ngày nào?",
+    "status": "abstained",
+    "answer": "Mình không tìm thấy dữ liệu khớp với câu này. Bạn thử ghi rõ tên đơn vị kèm tỉnh, hoặc hỏi theo mã nhé."
+  },
+  {
+    "id": 27,
+    "question": "Cho mình đúng 2 địa điểm du lịch ở Huế.",
+    "status": "answered",
+    "answer": "Dữ liệu có 14 địa điểm du lịch tại Huế, mình liệt kê 2 địa điểm sát với câu hỏi nhất:\n• Bảo tàng Hồ Chí Minh Thừa Thiên Huế. [1]\n• Chùa Từ Đàm. [2]"
+  },
+  {
+    "id": 28,
+    "question": "Việt Nam có bao nhiêu tỉnh và bao nhiêu thành phố vào năm 2025 sau sáp nhập?",
+    "status": "abstained",
+    "answer": "Dữ liệu không có điều kiện “vào”, nên mình không đưa ra con số kẻo sai. Mình đếm được số tỉnh hiện nay hoặc trước sắp xếp, tỉnh đã hay chưa sáp nhập, tách riêng tỉnh với thành phố, và số phường, xã, đặc khu."
+  },
+  {
+    "id": 29,
+    "question": "Bắc Ninh là tỉnh hay thành phố vào tháng 7 năm 2025?",
+    "status": "abstained",
+    "answer": "Dữ liệu không đủ để kiểm tra điều kiện thời gian hay khoảng cách trong câu này. Bạn có thể hỏi mã đơn vị, tỉnh trực thuộc, hoặc tra mã theo một ngày cụ thể. Tìm theo bán kính thì cần tọa độ, mà dữ liệu hiện chưa có."
+  },
+  {
+    "id": 30,
+    "question": "Đặc khu Hoàng Sa có mã gì?",
+    "status": "answered",
+    "answer": "Đặc khu Hoàng Sa là đơn vị hành chính cấp xã, có mã 20333, thuộc Thành phố Đà Nẵng. Thông tin theo danh mục ngày 24/10/2026. [1]"
+  }
+]

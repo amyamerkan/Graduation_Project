@@ -4,6 +4,8 @@ VieGo hỗ trợ tra cứu địa giới hành chính Việt Nam trước và sa
 
 [Báo cáo đồ án 2026](BAO_CAO/Đồ%20Án.docx) · [Hướng dẫn kỹ thuật](SOURCE/README.md) · [Mẫu truy vấn SPARQL](SOURCE/queries/)
 
+[Kiểm thử và các lỗi còn tồn tại ngày 24/12/2026](BAO_CAO/KIEM_THU_2026-12-24.md) · [Kho lưu trước khi dọn](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/)
+
 ## Hỏi được gì
 
 | Loại câu hỏi | Ví dụ |
@@ -51,7 +53,7 @@ Graduation_Project/
 ├── data/          Dữ liệu hành chính, văn bản RAG, tập huấn luyện router
 ├── artifacts/     KG, chỉ mục FAISS, router đã huấn luyện, kết quả đánh giá
 ├── models/        Cấu hình Qwen3-0.6B (trọng số tải riêng)
-└── BAO_CAO/       Báo cáo đồ án (Word/PDF)
+└── BAO_CAO/       Báo cáo Word, sơ đồ và biên bản kiểm thử
 ```
 
 ## Cài đặt và chạy
@@ -131,13 +133,17 @@ python -m vn_assistant.cli eval-kg
 python -m vn_assistant.cli eval-router
 ```
 
-Hai lệnh sau cần máy chủ đang chạy trên cổng 8001. Nếu dùng Chromium do Playwright quản lý, chạy `python -m playwright install chromium` một lần và bỏ `--channel chrome`.
+Ba lệnh sau cần máy chủ đang chạy trên cổng 8001. Nếu dùng Chromium do Playwright quản lý, chạy `python -m playwright install chromium` một lần và bỏ `--channel chrome`.
 
 ```bash
 python scripts/verify_system.py --output ../artifacts/system_tests/local/backend_report.json
 python scripts/verify_ui.py --channel chrome --output ../artifacts/system_tests/local/ui
 python scripts/verify_report_examples.py --output ../artifacts/system_tests/local/report_examples.json
 ```
+
+### Kiểm tra lại ngày 24/12/2026
+
+Bộ pytest chạy đủ 644 ca trên Python 3.13. Kiểm thử API với mô hình thật cần khởi động máy chủ theo hướng dẫn trên. Để chạy thêm bộ 60 câu từ thư mục SOURCE, dùng `python scripts/verify_official_questions.py --output ../artifacts/system_tests/local/official.json`. Kết quả sau chỉnh sửa là số đo hồi quy.
 
 ### Kết quả kiểm tra ngày 22/12/2026
 
@@ -167,13 +173,13 @@ Trong 65 ca API, có 29 câu được trả lời đầy đủ, 1 câu được 
 
 ## Giới hạn đã biết
 
-- Nguồn thiếu một số liên kết chuyển đổi, ví dụ Huyện Côn Đảo → Đặc khu Côn Đảo, nên những câu này bị từ chối.
+- Đồ thị đã nối 5 huyện đảo với đặc khu tương ứng. Tra cứu theo ngày vẫn phụ thuộc vào các mốc danh mục đã lưu.
 - Dữ liệu du lịch không ghi loại địa điểm (bãi biển, chùa…), nên danh sách theo tỉnh không lọc được theo loại.
-- Câu hỏi về năm công nhận di sản và về di sản phi vật thể nằm ngoài phạm vi.
+- Một số mô tả có nêu năm công nhận di sản. Hệ thống chưa có danh mục đầy đủ về các lần công nhận hoặc di sản phi vật thể.
 - Thêm dấu tự động chỉ áp dụng khi cả câu không có dấu nào.
 
 ## Tài liệu khác
 
 - [Hướng dẫn kỹ thuật chi tiết](SOURCE/README.md)
 - [Đánh giá](SOURCE/docs/EVALUATION.md) · [Thiết kế RAG](SOURCE/docs/RAG_DESIGN.md) · [Dữ liệu hành chính](SOURCE/docs/ADMINISTRATIVE_DATA.md) · [Dữ liệu du lịch](SOURCE/docs/TOURISM_DATA.md) · [Triển khai](SOURCE/docs/DEPLOYMENT.md)
-- [Hồ sơ nghiên cứu và các phiên bản trước](BAO_CAO/THESIS_2026/README.md)
+- [Hồ sơ nghiên cứu và các phiên bản trước](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/BAO_CAO/THESIS_2026/README.md)
