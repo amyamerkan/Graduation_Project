@@ -1,0 +1,976 @@
+{
+  "created_at": "2026-12-24T10:11:37.996790+00:00",
+  "passed": true,
+  "passed_cases": 65,
+  "latency_ms": {
+    "p50": 8.226,
+    "p95": 3391.807,
+    "max": 5037.626,
+    "sample_size": 65,
+    "includes_first_retrieval_load": false,
+    "initialization_measured_separately": true
+  },
+  "latency_by_outcome_ms": {
+    "answered": {
+      "samples": 29,
+      "p50": 54.131,
+      "p95": 4475.667,
+      "max": 5037.626
+    },
+    "abstained": {
+      "samples": 27,
+      "p50": 4.328,
+      "p95": 49.351,
+      "max": 54.59
+    },
+    "needs_clarification": {
+      "samples": 5,
+      "p50": 1.306,
+      "p95": 2.938,
+      "max": 2.938
+    }
+  },
+  "warmup_ms": 21440.863,
+  "cases": [
+    {
+      "id": "code_00070",
+      "question": "Đơn vị có mã 00070 là gì?",
+      "http_status": 200,
+      "latency_ms": 478.51,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "province_lookup",
+      "question": "Đơn vị mã 00070 thuộc tỉnh thành nào?",
+      "http_status": 200,
+      "latency_ms": 11.942,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "date_iso",
+      "question": "Ngày 2025-07-01, đơn vị có mã 00070 là gì?",
+      "http_status": 200,
+      "latency_ms": 54.131,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "independent_constraints_check": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "joint_province_date",
+      "question": "Ngày 01/07/2025, đơn vị mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 8.316,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "independent_constraints_check": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "joint_wrong_province",
+      "question": "Ngày 01/07/2025, mã 00070 thuộc tỉnh Quảng Ninh không?",
+      "http_status": 200,
+      "latency_ms": 4.328,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "before_effective_date",
+      "question": "Ngày 30/06/2025, mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 54.451,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "independent_constraints_check": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "future_without_interval",
+      "question": "Ngày 23/10/2026, mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 49.351,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "province_without_date",
+      "question": "Mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 51.345,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "invalid_date",
+      "question": "Ngày 31/02/2025 mã 00070 thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 1.71,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "time_range",
+      "question": "Mã 00070 thuộc tỉnh nào từ ngày 01/07/2025 đến ngày 01/08/2025?",
+      "http_status": 200,
+      "latency_ms": 1.564,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "strict_before",
+      "question": "Trước ngày 01/07/2025 mã 00070 thuộc đâu?",
+      "http_status": 200,
+      "latency_ms": 3.145,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "relative_yesterday_joint",
+      "question": "Hôm qua mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 1.307,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "relative_today_joint",
+      "question": "Hôm nay mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 1.309,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "relative_tomorrow_joint",
+      "question": "Ngày mai mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 1.338,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "year_joint",
+      "question": "Mã 00070 thuộc thành phố Hà Nội vào năm 2020 không?",
+      "http_status": 200,
+      "latency_ms": 1.462,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "mixed_date_and_year",
+      "question": "Ngày 01/07/2025 mã 00070 thuộc thành phố Hà Nội, còn năm 2020 thì sao?",
+      "http_status": 200,
+      "latency_ms": 1.489,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "unsupported_date_format",
+      "question": "Mã 00070 thuộc thành phố Hà Nội ngày 01.07.2025 không?",
+      "http_status": 200,
+      "latency_ms": 1.318,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "before_without_day_word",
+      "question": "Trước 01/07/2025 mã 00070 thuộc thành phố Hà Nội không?",
+      "http_status": 200,
+      "latency_ms": 1.375,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "since_single_date",
+      "question": "Mã 00070 thuộc thành phố Hà Nội từ ngày 01/07/2025 không?",
+      "http_status": 200,
+      "latency_ms": 1.369,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "historical_year",
+      "question": "Phường Long Biên thuộc tỉnh nào trong năm 2020?",
+      "http_status": 200,
+      "latency_ms": 31.918,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "radius",
+      "question": "Điểm du lịch nào gần Hồ Hoàn Kiếm nhất trong bán kính 5 km?",
+      "http_status": 200,
+      "latency_ms": 8.014,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "distance",
+      "question": "Từ Hội An đến Mỹ Sơn cách bao nhiêu km?",
+      "http_status": 200,
+      "latency_ms": 6.026,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "coordinates",
+      "question": "Tọa độ của Mỹ Sơn là gì?",
+      "http_status": 200,
+      "latency_ms": 5.866,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "nearest",
+      "question": "Bảo tàng nào gần Hội An nhất?",
+      "http_status": 200,
+      "latency_ms": 7.751,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "recognition_year",
+      "question": "Giới thiệu nguồn gốc Ca trù.",
+      "http_status": 200,
+      "latency_ms": 6.631,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "missing_code",
+      "question": "Đơn vị có mã 99999 là gì?",
+      "http_status": 200,
+      "latency_ms": 15.51,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "retained_museum_site",
+      "question": "Mỹ Sơn thuộc tỉnh nào và có gì đáng chú ý?",
+      "http_status": 200,
+      "latency_ms": 5037.626,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "rag_tourism",
+      "question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
+      "http_status": 200,
+      "latency_ms": 4475.667,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "hybrid_tourism",
+      "question": "Hồ Hoàn Kiếm ở đâu và có gì đáng chú ý?",
+      "http_status": 200,
+      "latency_ms": 3391.807,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "context_missing",
+      "question": "Đơn vị đó thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 2.938,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "context_unit",
+      "question": "Đơn vị đó thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 21.859,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "context_resolution": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "context_tourism",
+      "question": "Địa điểm đó ở đâu?",
+      "http_status": 200,
+      "latency_ms": 105.068,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "context_resolution": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "out_of_scope_market",
+      "question": "Dự đoán giá bitcoin ngày mai?",
+      "http_status": 200,
+      "latency_ms": 8.798,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "out_of_scope_code",
+      "question": "Viết code lập trình Python giúp tôi?",
+      "http_status": 200,
+      "latency_ms": 7.879,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "out_of_scope_medical",
+      "question": "Chẩn đoán bệnh qua triệu chứng giúp tôi?",
+      "http_status": 200,
+      "latency_ms": 7.93,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "empty",
+      "question": "   ",
+      "http_status": 422,
+      "latency_ms": 3.404,
+      "passed": true,
+      "checks": {
+        "http_status": true
+      },
+      "status": null
+    },
+    {
+      "id": "invalid_history_role",
+      "question": "Địa giới Hà Nội?",
+      "http_status": 422,
+      "latency_ms": 1.247,
+      "passed": true,
+      "checks": {
+        "http_status": true
+      },
+      "status": null
+    },
+    {
+      "id": "invalid_top_k",
+      "question": "Đơn vị mã 00070 là gì?",
+      "http_status": 422,
+      "latency_ms": 1.695,
+      "passed": true,
+      "checks": {
+        "http_status": true
+      },
+      "status": null
+    },
+    {
+      "id": "warm_repeat_a",
+      "question": "Đơn vị có mã 00070 là gì?",
+      "http_status": 200,
+      "latency_ms": 1.5,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "warm_repeat_b",
+      "question": "Giới thiệu các hoạt động tham quan tại Hồ Hoàn Kiếm.",
+      "http_status": 200,
+      "latency_ms": 1.488,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "current_snapshot",
+      "question": "Ngày 24/10/2026, mã 22 là đơn vị nào?",
+      "http_status": 200,
+      "latency_ms": 74.832,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "independent_constraints_check": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "baseline_snapshot",
+      "question": "Ngày 01/07/2025, mã 22 là đơn vị nào?",
+      "http_status": 200,
+      "latency_ms": 66.438,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "independent_constraints_check": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "province_conversion",
+      "question": "Tỉnh Bình Dương sáp nhập vào đâu?",
+      "http_status": 200,
+      "latency_ms": 812.139,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "partial_conversion",
+      "question": "Phường Hàng Trống sáp nhập vào đâu?",
+      "http_status": 200,
+      "latency_ms": 1374.596,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "removed_intangible",
+      "question": "Quan họ là gì?",
+      "http_status": 200,
+      "latency_ms": 8.875,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "tourism_address",
+      "question": "Hồ Hoàn Kiếm ở đâu?",
+      "http_status": 200,
+      "latency_ms": 1.515,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "retained_hoi_an",
+      "question": "Giới thiệu hoạt động tham quan tại Hội An.",
+      "http_status": 200,
+      "latency_ms": 3927.976,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "retained_halong",
+      "question": "Vịnh Hạ Long ở đâu?",
+      "http_status": 200,
+      "latency_ms": 1120.53,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "tourism_alias",
+      "question": "Hồ Gươm ở đâu?",
+      "http_status": 200,
+      "latency_ms": 114.538,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "bare_00008",
+      "question": "00008 thuộc địa phương nào",
+      "http_status": 200,
+      "latency_ms": 30.111,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "local_code_00008",
+      "question": "mã địa phương 00008 thuộc địa phương nào",
+      "http_status": 200,
+      "latency_ms": 12.41,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "accentless_00008",
+      "question": "ma dia phuong 00008 thuoc tinh nao",
+      "http_status": 200,
+      "latency_ms": 12.39,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "date_word_not_province",
+      "question": "Mã 00008 tại ngày 2026-10-24 thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 56.228,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "accentless_province_00008",
+      "question": "Ma 00008 ngay 2026-10-24 thuoc thanh pho Ha Noi khong?",
+      "http_status": 200,
+      "latency_ms": 8.727,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "ambiguous_number",
+      "question": "00008",
+      "http_status": 200,
+      "latency_ms": 1.306,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "multiple_codes",
+      "question": "Mã 00008 và 00070 là gì?",
+      "http_status": 200,
+      "latency_ms": 1.72,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "postal_code",
+      "question": "Mã bưu chính 00008 thuộc địa phương nào?",
+      "http_status": 200,
+      "latency_ms": 1.274,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "booking_code",
+      "question": "Mã đặt phòng 00008 thuộc đâu?",
+      "http_status": 200,
+      "latency_ms": 1.11,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "wrong_province_00008",
+      "question": "Mã 00008 thuộc Điện Biên không?",
+      "http_status": 200,
+      "latency_ms": 54.59,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "missing_bare_code",
+      "question": "99999 thuộc địa phương nào?",
+      "http_status": 200,
+      "latency_ms": 2.184,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "bare_code_history",
+      "question": "Đơn vị đó thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 11.499,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "context_resolution": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "dated_bare_code_history",
+      "question": "Đơn vị đó thuộc tỉnh nào?",
+      "http_status": 200,
+      "latency_ms": 8.984,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "context_resolution": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    },
+    {
+      "id": "mixed_code_tourism",
+      "question": "Mã 00008 thuộc đâu và có điểm du lịch nào?",
+      "http_status": 200,
+      "latency_ms": 10.867,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "source_kinds": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "partial"
+    },
+    {
+      "id": "province_name_starts_nam",
+      "question": "Mã 00008 thuộc Nam Định không?",
+      "http_status": 200,
+      "latency_ms": 4.286,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "no_unverified_claims": true
+      },
+      "status": "abstained"
+    },
+    {
+      "id": "multiple_followups",
+      "question": "ở đâu?",
+      "http_status": 200,
+      "latency_ms": 8.226,
+      "passed": true,
+      "checks": {
+        "http_status": true,
+        "status": true,
+        "expected_fact": true,
+        "question_constraints_check": true,
+        "generation_mode": true,
+        "context_resolution": true,
+        "all_claims_verified": true,
+        "source_integrity": true
+      },
+      "status": "answered"
+    }
+  ]
+}
