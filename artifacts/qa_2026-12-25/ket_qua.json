@@ -1,0 +1,163 @@
+{
+  "claims": {
+    "control": {
+      "supported": 3321
+    },
+    "text": {
+      "insufficient_evidence": 3321
+    },
+    "value": {
+      "insufficient_evidence": 3321
+    },
+    "both": {
+      "insufficient_evidence": 3321
+    },
+    "extra": {
+      "insufficient_evidence": 3321
+    },
+    "missing": {
+      "insufficient_evidence": 3321
+    },
+    "stale": {
+      "insufficient_evidence": 3321
+    },
+    "shared": {
+      "supported": 3321
+    },
+    "shared_name": {
+      "supported": 3321
+    },
+    "repair": {
+      "insufficient_evidence": 3321
+    },
+    "other": {
+      "insufficient_evidence": 3321
+    }
+  },
+  "retrieval": {
+    "existing": {
+      "mrr": {
+        "tfidf": 0.2524147247551503,
+        "bm25": 0.24586077338736914,
+        "dense_e5": 0.31060874704491725,
+        "rrf": 0.30626688618709896,
+        "rrf_domain": 0.30626688618709896,
+        "rrf_domain_province": 0.36335275244849713,
+        "proposed_temporal_province_rrf": 0.6531028368794326
+      },
+      "groups": {
+        "code": {
+          "n": 69,
+          "hybrid": 1.0,
+          "e5": 0.05462962962962963,
+          "delta": 0.9453703703703704,
+          "wins": 68,
+          "ties": 1,
+          "losses": 0
+        },
+        "rest": {
+          "n": 119,
+          "hybrid": 0.4519607843137255,
+          "e5": 0.45903361344537813,
+          "delta": -0.007072829131652662,
+          "wins": 3,
+          "ties": 111,
+          "losses": 5
+        },
+        "all": {
+          "n": 188,
+          "hybrid": 0.6531028368794326,
+          "e5": 0.31060874704491725,
+          "delta": 0.34249408983451535,
+          "wins": 71,
+          "ties": 112,
+          "losses": 5
+        }
+      },
+      "break_even": 0.007425985229723548
+    },
+    "expanded": {
+      "mrr": {
+        "tfidf": 0.4264479905437352,
+        "bm25": 0.3768891421816954,
+        "dense_e5": 0.6180766632894292,
+        "rrf": 0.6126667510976022,
+        "rrf_domain": 0.6126667510976022,
+        "rrf_domain_province": 0.6668503039513678,
+        "proposed_temporal_province_rrf": 0.9296985815602837
+      },
+      "groups": {
+        "code": {
+          "n": 69,
+          "hybrid": 1.0,
+          "e5": 0.05239245456636761,
+          "delta": 0.9476075454336323,
+          "wins": 68,
+          "ties": 1,
+          "losses": 0
+        },
+        "rest": {
+          "n": 119,
+          "hybrid": 0.8889355742296918,
+          "e5": 0.946078431372549,
+          "delta": -0.05714285714285715,
+          "wins": 7,
+          "ties": 93,
+          "losses": 19
+        },
+        "all": {
+          "n": 188,
+          "hybrid": 0.9296985815602837,
+          "e5": 0.6180766632894292,
+          "delta": 0.31162191827085445,
+          "wins": 75,
+          "ties": 94,
+          "losses": 19
+        }
+      },
+      "break_even": 0.05687268897462022
+    }
+  },
+  "answers": {
+    "all": {
+      "n": 60,
+      "both": 15,
+      "only_full": 32,
+      "only_text": 8,
+      "neither": 5,
+      "p": 0.0001821658297558315
+    },
+    "answerable": {
+      "n": 48,
+      "both": 14,
+      "only_full": 21,
+      "only_text": 8,
+      "neither": 5,
+      "p": 0.0241195447742939
+    },
+    "count": {
+      "n": 16,
+      "both": 0,
+      "only_full": 14,
+      "only_text": 0,
+      "neither": 2,
+      "p": 0.0001220703125
+    },
+    "other_answerable": {
+      "n": 32,
+      "both": 14,
+      "only_full": 7,
+      "only_text": 8,
+      "neither": 3,
+      "p": 1
+    }
+  },
+  "sha256": {
+    "data/structured_records.jsonl": "7a74918250ae902c189d8e45a66365cdfc862201c5c2725dfe382749ed8c2b4b",
+    "SOURCE/src/vn_assistant/cross_check.py": "c510d154d40657123b3497d1edd6ff23a8818ba0fa72686bb87ea953eeadf6e0",
+    "artifacts/research_expansion_2026-10-30/existing_experiment_details.json": "51c6c2e7d97c231c6454a12aa6796a265e94d6a13132c2173e10e6cb15a5eb60",
+    "artifacts/research_expansion_2026-10-30/expanded_experiment_details.json": "ad45407c8d9cbafcd61e28fd398e430d78a242741ad65a38083e9cd330050272",
+    "artifacts/qa_2026-12-22/official_first_run.json": "f5865dae118e07f7d1ed4b0ff4aff238aae04f39c990bca152dcd65157e3c35a",
+    "artifacts/qa_2026-12-22/official_text_only.json": "5e00075ac73fd0919b775bacac025f11e5ddfa3fc08c557a66833d17e23f3c5e"
+  }
+}

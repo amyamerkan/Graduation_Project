@@ -2,7 +2,16 @@
 
 VieGo hỗ trợ tra cứu địa giới hành chính Việt Nam trước và sau đợt sắp xếp năm 2025, cùng thông tin về điểm đến du lịch. Người dùng có thể gõ câu hỏi, chọn một tỉnh trên bản đồ hoặc hỏi tiếp trong cùng cuộc hội thoại. Với các câu trả lời có dữ kiện, giao diện cho phép xem nguồn. Nếu thiếu căn cứ, hệ thống có thể trả lời một phần, hỏi lại hoặc từ chối.
 
-[Báo cáo đồ án 2026](BAO_CAO/Đồ%20Án.docx) · [Hướng dẫn kỹ thuật](SOURCE/README.md) · [Mẫu truy vấn SPARQL](SOURCE/queries/)
+[Báo cáo nghiên cứu (Word)](BAO_CAO/Đồ%20Án.docx) · [Bản PDF](BAO_CAO/Đồ%20Án.pdf) · [Hướng dẫn kỹ thuật](SOURCE/README.md) · [Mẫu truy vấn SPARQL](SOURCE/queries/)
+
+[Mã kiểm chứng](SOURCE/scripts/kiem_chung.py) · [Kết quả thực nghiệm ngày 25/12/2026](artifacts/qa_2026-12-25/ket_qua.json)
+
+Để tính lại MRR@10, so sánh 60 cặp phản hồi và kiểm chứng mệnh đề trên 3.321 bản ghi, chạy lệnh sau từ thư mục gốc sau khi kích hoạt môi trường Python của dự án. Kết quả mới được ghi vào `local/ket_qua.json` để so sánh với bản đã lưu.
+
+```bash
+mkdir -p local
+(cd local && python ../SOURCE/scripts/kiem_chung.py ..)
+```
 
 [Kiểm thử và các lỗi còn tồn tại ngày 24/12/2026](BAO_CAO/KIEM_THU_2026-12-24.md) · [Kho lưu trước khi dọn](https://github.com/amyamerkan/Graduation_Project/tree/2f5f87daf8cbb97626f4679d31654a91e52a4d3d/)
 
@@ -53,7 +62,7 @@ Graduation_Project/
 ├── data/          Dữ liệu hành chính, văn bản RAG, tập huấn luyện router
 ├── artifacts/     KG, chỉ mục FAISS, router đã huấn luyện, kết quả đánh giá
 ├── models/        Cấu hình Qwen3-0.6B (trọng số tải riêng)
-└── BAO_CAO/       Báo cáo Word, sơ đồ và biên bản kiểm thử
+└── BAO_CAO/       Báo cáo Word và PDF, sơ đồ và biên bản kiểm thử
 ```
 
 ## Cài đặt và chạy
