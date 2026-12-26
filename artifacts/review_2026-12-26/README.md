@@ -1,6 +1,6 @@
 # Đối chiếu thực nghiệm bổ sung của VieGo
 
-Mục 4.13 trong báo cáo phân biệt kết quả trên kho ứng dụng, phép thử ngoài nhóm và kế hoạch chấm độc lập. Không thay đổi bộ phân loại, trọng số, tuyến xử lý câu hỏi hay dữ liệu phục vụ ứng dụng.
+Mục 5.14 trong báo cáo phân biệt kết quả trên kho ứng dụng, phép thử ngoài nhóm và kế hoạch chấm độc lập. Không thay đổi bộ phân loại, trọng số, tuyến xử lý câu hỏi hay dữ liệu phục vụ ứng dụng.
 
 ## Truy xuất và đối chứng
 

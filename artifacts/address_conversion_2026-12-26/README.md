@@ -1,6 +1,6 @@
 # Đối chiếu địa danh cũ với danh mục ngày 01/07/2025
 
-Kết quả của mục 4.13.2, Bảng 4.29. Mỗi lượt gọi hàm xử lý của API chat cục bộ với câu hỏi gốc và lịch sử rỗng. Chỉ nội dung câu hỏi được chuyển vào VieGo. Mã câu, đáp án và siêu dữ liệu được dùng để chia mẫu và chấm bên ngoài ứng dụng. Không huấn luyện lại mô hình hay thay đổi đồ thị để khớp nhãn.
+Kết quả của mục 5.14.2, Bảng 5.26. Mỗi lượt gọi hàm xử lý của API chat cục bộ với câu hỏi gốc và lịch sử rỗng. Chỉ nội dung câu hỏi được chuyển vào VieGo. Mã câu, đáp án và siêu dữ liệu được dùng để chia mẫu và chấm bên ngoài ứng dụng. Không huấn luyện lại mô hình hay thay đổi đồ thị để khớp nhãn.
 
 | Tập | Số câu | Có phản hồi cụ thể | Khớp đích | Cần làm rõ |
 |---|---:|---:|---:|---:|
