@@ -128,7 +128,9 @@ def build_evidence(processed: dict[str, Any], max_evidence: int = 6, min_rag_sco
             continue
         seen.add(fingerprint)
         fields = _fact_fields(row, question)
-        if kg_plan.get("query") == "14_merged_from":
+        if kg_plan.get("query") == "address_successor":
+            fields = [key for key in ("oldName","newName","newCode","provinceName","snapshotDate","transitionType","mergedWith") if row.get(key)]
+        elif kg_plan.get("query") == "14_merged_from":
             fields = [field for field in ("oldName", "transitionType") if row.get(field)]
         elif kg_plan.get("query") == "19_ward_count_by_province":
             fields = ["count", "type"]  # the type already names the province

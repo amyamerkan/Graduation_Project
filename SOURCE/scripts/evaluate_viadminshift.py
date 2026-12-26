@@ -54,7 +54,7 @@ def score(case, status, answer):
     # Unambiguous string diagnostics only. Mentioning a place is not proof of correctness.
     responds = status in {"answered","partial"}
     code = case["meta"]["new_province_code"] if case["qtype"]=="T6_reverse" else None
-    suffix = re.search(r" thành ([^()]+) \(mã (\d{2})\)\. \[1\]$",answer)
+    suffix = re.search(r" (?:thành|là|thuộc) ((?:Tỉnh|Thành phố) [^()]+) \(mã (\d{2})\)\. \[1\]$",answer)
     matches = bool(responds and suffix and norm(suffix[1])==expected and suffix[2]==code)
     return dict(province_changed=case["meta"].get("province_changed"), target_code=code, destination_match=matches if code else None, exact=responds and body == expected,
                 mention=responds and bool(re.search(r"(?<!\w)"+re.escape(expected)+r"(?!\w)", body)))

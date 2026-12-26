@@ -4,6 +4,8 @@ VieGo hỗ trợ tra cứu địa giới hành chính Việt Nam trước và sa
 
 [Báo cáo nghiên cứu (Word)](BAO_CAO/Đồ%20Án.docx) · [Bản PDF](BAO_CAO/Đồ%20Án.pdf) · [Hướng dẫn kỹ thuật](SOURCE/README.md) · [Mẫu truy vấn SPARQL](SOURCE/queries/)
 
+[Thực nghiệm chuyển đổi địa danh và địa chỉ](artifacts/address_conversion_2026-12-26/README.md) · [Kết quả trước và sau](artifacts/address_conversion_2026-12-26/summary.json)
+
 [Thực nghiệm bổ sung và hướng dẫn chấm độc lập](artifacts/review_2026-12-26/README.md) · [Kết quả truy xuất trên kho hiệu chỉnh](artifacts/review_2026-12-26/retrieval.json)
 
 [Mã kiểm chứng](SOURCE/scripts/kiem_chung.py) · [Kết quả thực nghiệm ngày 25/12/2026](artifacts/qa_2026-12-25/ket_qua.json)

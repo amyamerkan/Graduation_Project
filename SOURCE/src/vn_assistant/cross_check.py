@@ -159,6 +159,18 @@ def render_fact_claim(facts: Mapping[str, Any], fields: list[str] | None = None)
     for field in selected:
         render_kg_fact(field, facts[field])  # same value validation as before
     v = {field: _shown(field, facts[field]) for field in selected}
+    if {"oldName","newName","newCode","snapshotDate"} <= v.keys():
+        province = ", " + v["provinceName"] if "provinceName" in v else ""
+        dest = f'{v["newName"]}{province} (mã {v["newCode"]})'
+        date = v["snapshotDate"]
+        if v.get("transitionType") == "trùng tên và mã":
+            return (f'Theo danh mục ngày {date}, đơn vị trùng tên và mã với {v["oldName"]} là {dest}. '
+                    'Đối chiếu theo tên và mã chưa xác nhận ranh giới hoặc vị trí từng số nhà.')
+        if v.get("mergedWith"):
+            return f'Theo danh mục ngày {date}, {v["oldName"]} hợp nhất với {v["mergedWith"]} thành {dest}.'
+        if not province and v["newName"] == v["oldName"]:
+            return f'Theo danh mục ngày {date}, đơn vị cấp tỉnh giữ nguyên là {dest}.'
+        return f'Theo danh mục ngày {date}, địa bàn {v["oldName"]} thuộc {dest}.'
     sentences = []
     subject = v.get("name") or v.get("wardName")
     if "newName" in v and "newCode" in v:
@@ -311,6 +323,12 @@ class CrossChecker:
     def _verify_constraints(self, claim, registry, plan, question=""):
         kg_plan = plan.get("kg") or {}
         reference = recognize_administrative_code(question)
+        if kg_plan.get("query") == "address_successor":
+            from .address_conversion import parse_conversion
+            if not question or parse_conversion(question) != kg_plan.get("params"):
+                return ["question_plan_constraint_mismatch"]
+            if claim.get("mode") != "fact":
+                return ["unverified_conversion"]
         if reference.status == "clarify":
             return ["ambiguous_question_identifier"]
         if reference.code:

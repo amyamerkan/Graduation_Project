@@ -16,7 +16,7 @@ from .sparql_service import threshold_label
 
 _IDENTITY_FIELDS = ("entity", "unit", "ward", "heritage", "oldUnit", "newUnit", "province", "type")
 # Every KG row of these queries is part of the answer, so the model has nothing to choose.
-_KG_ONLY_QUERIES = _LIST_QUERIES | {"11_province_count", "12_legacy_province_count", "13_ward_count_in_province",
+_KG_ONLY_QUERIES = _LIST_QUERIES | {"address_successor", "11_province_count", "12_legacy_province_count", "13_ward_count_in_province",
                                      "16_ward_count_national", "17_ward_count_extreme", "19_ward_count_by_province", "21_legacy_unit_count"}
 
 

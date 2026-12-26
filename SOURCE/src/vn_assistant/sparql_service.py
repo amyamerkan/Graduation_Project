@@ -9,6 +9,7 @@ from typing import Any
 from rdflib import Graph, RDF, URIRef
 from rdflib.plugins.sparql import prepareQuery
 from .administrative_codes import province_matches
+from .address_conversion import ConversionIndex
 
 
 PLACEHOLDER = re.compile(r"\{\{([a-zA-Z_][a-zA-Z0-9_]*)\}\}")
@@ -60,6 +61,7 @@ class SparqlService:
         self.graph = Graph()
         self.graph.parse(self.graph_path)
         self._query_lock = RLock()
+        self._conversions = None
 
     @staticmethod
     @lru_cache(maxsize=128)
@@ -120,6 +122,11 @@ class SparqlService:
         return PLACEHOLDER.sub(replace, template)
 
     def execute(self, query_name: str, params: dict[str, Any] | None = None) -> list[dict[str, str]]:
+        if query_name == "address_successor":
+            with self._query_lock:
+                if self._conversions is None:
+                    self._conversions = ConversionIndex(self.graph)
+                return self._conversions.resolve(params or {})
         # Match province names exactly after accent folding. SPARQL substring
         # matching alone can accept the wrong place or miss unaccented input.
         province = (params or {}).get("province") if query_name == "09_unit_at_time" else None

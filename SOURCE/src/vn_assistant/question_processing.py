@@ -6,7 +6,8 @@ from typing import Any
 
 from rdflib import Namespace, URIRef
 
-from .router import QuestionRouter, extract_query_plan
+from .router import Classification, QuestionRouter, extract_query_plan
+from .address_conversion import parse_conversion
 from .administrative_codes import fold_query, province_matches, validate_code_facts
 from .evidence import ASKS_ADDRESS, place_core
 from .question_normalization import _PREFIX, build_name_index, normalize_question
@@ -15,7 +16,7 @@ from .question_normalization import _PREFIX, build_name_index, normalize_questio
 VN = Namespace("https://w3id.org/vn-assistant/ontology#")
 # The KG is the whole answer for these; text search must not fill an empty result with unrelated passages.
 # Province lists are left out: "tại Hồ Hoàn Kiếm" reads a place as the province, and text search is then the right answer.
-_KG_AUTHORITATIVE = {"13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
+_KG_AUTHORITATIVE = {"address_successor", "13_ward_count_in_province", "01_list_provinces", "04_merger_history", "11_province_count", "12_legacy_province_count", "14_merged_from",
                      "15_district_conversion", "16_ward_count_national", "17_ward_count_extreme", "18_unmerged_provinces",
                      "19_ward_count_by_province", "20_merged_provinces", "21_legacy_unit_count"}
 _ASKS_SUCCESSOR = re.compile(r"\b(?:giờ|bây giờ|hiện nay|hiện tại|nay)\s+(?:là|thuộc|gồm)\b|\bthuộc\s+(?:tỉnh|thành phố)\s+nào\b|\bsáp nhập\b|\bsắp xếp\b|\btrở thành\b|\bthành\s+tỉnh\s+nào\b|\bcòn\s+(?:là|tồn tại)\b", re.I)
@@ -59,6 +60,8 @@ class QuestionProcessor:
         if not isinstance(top_k, int) or isinstance(top_k, bool) or not 1 <= top_k <= 100:
             raise ValueError("top_k phải nằm trong [1, 100]")
         started = perf_counter()
+        original = question
+        conversion = parse_conversion(question)
         question = normalize_question(question, self._names())
         classification = self.router.classify(question)
         plan = extract_query_plan(classification.question, classification)
@@ -132,6 +135,10 @@ class QuestionProcessor:
                 plan["kg"] = {"query": "10_tourism_in_province", "params": {"province": hits[0], "limit": 30}}
                 plan["route"] = "kg"
                 plan.pop("kg_fallback", None)
+        if conversion:
+            classification = Classification(original, "kg", "administration", 1, 1, "address_hierarchy")
+            plan = {"route": "kg", "kg": {"query": "address_successor", "params": conversion},
+                    "rag": None, "constraints": {"unsupported": []}}
         if plan["rag"]:
             plan["rag"]["top_k"] = top_k
         timings = {"classification": (perf_counter() - started) * 1000, "kg": 0.0, "rag": 0.0}
@@ -146,6 +153,9 @@ class QuestionProcessor:
             if self.kg_service:
                 try:
                     kg_results = self.kg_service.execute(plan["kg"]["query"], plan["kg"]["params"])
+                    if not kg_results and conversion:
+                        plan["clarification"] = ("Mình chưa xác định được một đơn vị mới duy nhất. "
+                            "Bạn kiểm tra tên xã, huyện và tỉnh trước sắp xếp, hoặc cung cấp thêm thông tin địa bàn nhé.")
                     fallback = plan.pop("kg_fallback", None)
                     if not kg_results and fallback:
                         # The answer step re-runs plan["kg"] to re-confirm evidence, so a fallback that found rows replaces it;

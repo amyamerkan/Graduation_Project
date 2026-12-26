@@ -1,0 +1,111 @@
+{
+  "replay": {
+    "T6_reverse": {
+      "n": 50,
+      "status": {
+        "answered": 50
+      },
+      "matched": 50,
+      "name_code_only": 0
+    },
+    "T5_ward_successor": {
+      "n": 50,
+      "status": {
+        "answered": 50
+      },
+      "matched": 50,
+      "name_code_only": 15
+    },
+    "T4_address": {
+      "n": 50,
+      "status": {
+        "answered": 50
+      },
+      "matched": 50,
+      "name_code_only": 6
+    },
+    "all": {
+      "n": 150,
+      "status": {
+        "answered": 150
+      },
+      "matched": 150,
+      "name_code_only": 21
+    }
+  },
+  "additional": {
+    "T6_reverse": {
+      "n": 13,
+      "status": {
+        "answered": 13
+      },
+      "matched": 13,
+      "name_code_only": 0
+    },
+    "T5_ward_successor": {
+      "n": 100,
+      "status": {
+        "answered": 96,
+        "needs_clarification": 4
+      },
+      "matched": 95,
+      "name_code_only": 29
+    },
+    "T4_address": {
+      "n": 100,
+      "status": {
+        "answered": 98,
+        "needs_clarification": 2
+      },
+      "matched": 98,
+      "name_code_only": 13
+    },
+    "all": {
+      "n": 213,
+      "status": {
+        "answered": 207,
+        "needs_clarification": 6
+      },
+      "matched": 206,
+      "name_code_only": 42
+    }
+  },
+  "heldout": {
+    "T6_reverse": {
+      "n": 0,
+      "status": {},
+      "matched": 0,
+      "name_code_only": 0
+    },
+    "T5_ward_successor": {
+      "n": 100,
+      "status": {
+        "answered": 97,
+        "needs_clarification": 3
+      },
+      "matched": 96,
+      "name_code_only": 25
+    },
+    "T4_address": {
+      "n": 100,
+      "status": {
+        "answered": 99,
+        "needs_clarification": 1
+      },
+      "matched": 99,
+      "name_code_only": 5
+    },
+    "all": {
+      "n": 200,
+      "status": {
+        "answered": 196,
+        "needs_clarification": 4
+      },
+      "matched": 195,
+      "name_code_only": 30
+    }
+  },
+  "internal": {
+    "correct": 60
+  }
+}

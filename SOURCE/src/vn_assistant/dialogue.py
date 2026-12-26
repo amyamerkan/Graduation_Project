@@ -3,12 +3,14 @@ from __future__ import annotations
 import re
 
 from .normalization import clean_text
+from .address_conversion import parse_conversion
 from .administrative_codes import recognize_administrative_code, fold_query
 
 
 def resolve_question(question: str, history: list[dict]) -> dict:
     question = clean_text(question)
-    if recognize_administrative_code(question).status != "none":
+    # A complete former address is self-contained, even when a name folds to "no".
+    if recognize_administrative_code(question).status != "none" or parse_conversion(question):
         return {"question": question, "resolved": False, "needs_context": False}
     reference = re.compile(r"\b(?:don vi do|phuong do|xa do|ma do|noi do|o do|di san do|dia diem do|no)\b")
     short = fold_query(question).strip(" ?.!") in {"o dau", "thuoc tinh nao", "co gia tri gi", "con lich su thi sao"}
