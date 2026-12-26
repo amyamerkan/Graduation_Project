@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VieGo • Phiếu RATER_ID</title>
+<style>
+body{font:17px/1.5 system-ui;color:#172f3d;background:#f2f6f5;margin:0}main{max-width:780px;margin:auto;padding:20px}
+section,details{background:white;border:1px solid #cddedb;border-radius:12px;padding:18px;margin:12px 0}
+h1,h2,p{margin:4px 0 12px}h1{font-size:24px}h2{font-size:19px}p{white-space:pre-wrap}small{color:#4d6262}summary{cursor:pointer}
+button,select,textarea{font:inherit;border-radius:6px;padding:9px;border:1px solid #97b3ad;background:white;color:inherit;margin:4px 0}
+button{cursor:pointer}button.go{color:white;background:#07594f}button:disabled{opacity:.45}textarea,progress{width:100%;box-sizing:border-box;accent-color:#07594f}
+label{display:block;margin:6px 0}#ref{border-left:4px solid #189180;padding-left:14px}nav{display:flex;flex-wrap:wrap;gap:7px}
+</style><main><h1>VieGo · Phiếu chấm độc lập RATER_ID</h1>
+<details open><summary>Hướng dẫn chấm</summary>
+<p>Chấm riêng từng phản hồi, kể cả khi gặp lại cùng câu hỏi. Không trao đổi điểm với người còn lại trước khi xuất phiếu. Đối chiếu nguồn nếu nghi ngờ đáp án tham khảo.</p>
+<b>Đúng</b> khi các nhận định đều đúng đối tượng, mốc thời gian và dữ kiện. Một lỗi thực chất là sai.
+<b>Đủ</b> khi phản hồi giải đáp mọi ý được hỏi. Có thể đúng nhưng còn thiếu. Từ chối câu có đáp án được chấm Không cho cả hai tiêu chí. Nếu yêu cầu nằm ngoài dữ liệu, từ chối phù hợp và không bịa thêm thông tin được chấm Có cho cả hai.
+<p>Nếu chưa xác minh được, để trống và ghi chú để quay lại. Xuất bản tạm trước khi nghỉ. Có thể mở lại phiếu rồi nhập tệp đã lưu.</p></details>
+<div id="status"></div><progress id="bar"></progress>
+<section><h2 id="question"></h2><small>Phản hồi cần chấm</small><p id="answer"></p>
+<small>Đối chiếu</small><p id="ref"></p><small id="source"></small><hr>
+<label>Đúng dữ kiện? <select id="correct"><option value="">Chưa chấm</option><option value="1">Có</option><option value="0">Không</option></select></label>
+<label>Đủ ý? <select id="complete"><option value="">Chưa chấm</option><option value="1">Có</option><option value="0">Không</option></select></label>
+<textarea rows="2" id="note" placeholder="Ghi chú, lỗi hoặc nguồn đối chiếu khác (không ghi thông tin cá nhân)"></textarea>
+<nav><button id="prev">Trước</button><button class="go" id="next">Tiếp theo</button><button id="skip">Tìm câu chưa chấm</button><button id="save">Xuất phiếu</button></nav>
+<label>Nhập lại phiếu RATER_ID <input type="file" accept=".json" id="restore"></label></section>
+<small>Câu ngoài nhóm trích nguyên văn từ <a href="https://github.com/LLaammTTeerr/ViAdminShift/tree/a2a50883400f7ca914c6cc3605b90092387a0bd5">ViAdminShift</a> của Phan Binh Nguyen Lam và Nguyen Thai Anh, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bản chọn lọc đã xáo thứ tự, kèm phản hồi của VieGo.</small></main>
+<script>
+const rows=DATA_ROWS, rater='RATER_ID', pack='PACK_ID', key='viego-'+pack+rater, el=id=>document.getElementById(id);
+let i=0,scores={};try{scores=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const valid=r=>r&&[0,1].includes(r.correct)&&[0,1].includes(r.complete);
+function progress(){let n=rows.filter(r=>valid(scores[r[0]])).length;el('status').textContent='Phiếu '+rater+' · Mục '+(i+1)+'/'+rows.length+' · Đã chấm '+n;el('bar').max=rows.length;el('bar').value=n;el('save').textContent=n===rows.length?'Xuất phiếu hoàn chỉnh':'Xuất bản tạm';return n}
+function show(){let [id,q,a,t,s]=rows[i],v=scores[id]||{};for(let [z,x] of Object.entries({question:q,answer:a,ref:t,source:s}))el(z).textContent=x;
+for(let z of ['correct','complete','note'])el(z).value=v[z]??'';el('prev').disabled=i===0;el('next').disabled=i===rows.length-1;progress()}
+function store(){try{localStorage.setItem(key,JSON.stringify(scores))}catch{}}
+for(let z of ['correct','complete','note'])el(z).oninput=()=>{let v=scores[rows[i][0]]??={};v[z]=z==='note'?el(z).value:(el(z).value===''?null:Number(el(z).value));store();progress()};
+el('prev').onclick=()=>{i--;show()};el('next').onclick=()=>{i++;show()};
+el('skip').onclick=()=>{let j=rows.findIndex(r=>!valid(scores[r[0]]));if(j>=0){i=j;show()}else alert('Đã chấm đủ. Hãy xuất phiếu.')};
+el('save').onclick=()=>{let link=document.createElement('a');link.download='VieGo_'+rater+'_'+progress()+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({rater,pack,scores})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)};
+el('restore').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(v.rater!==rater||v.pack!==pack||!v.scores||Object.keys(v.scores).some(k=>!rows.some(r=>r[0]===k)))throw Error();if(confirm('Thay điểm hiện tại bằng dữ liệu trong tệp?')){scores=v.scores;store();show()}}catch{alert('Tệp sai phiên bản hoặc sai người chấm.')}};show();
+</script></html>

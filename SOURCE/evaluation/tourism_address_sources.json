@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Di sản văn hóa Mỹ Sơn",
+    "address": "Thôn Mỹ Sơn, xã Thu Bồn, thành phố Đà Nẵng",
+    "source": "https://bana.danang.gov.vn/vi/web/xa-thu-bon/w/khu-den-thap-my-son-di-san-van-hoa-the-gioi",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Nhà tù Phú Quốc",
+    "address": "An Thới, đặc khu Phú Quốc, tỉnh An Giang",
+    "source": "https://dt.gov.vn/data/nha-tu-phu-quoc",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Bảo tàng Mỹ Thuật Đà Nẵng",
+    "address": "78 Lê Duẩn, phường Hải Châu, thành phố Đà Nẵng",
+    "source": "https://cttdt.danangportal.gov.vn/vi/w/muc-thu-phi-tham-quan-cac-cong-trinh-van-hoa-thuoc-bao-tang-da-nang-va-bao-tang-dieu-khac-cham-da-nang",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Bảo tàng Lịch sử Quân sự (Bảo tàng Quân Đội)",
+    "address": "Km 6+500 Đại lộ Thăng Long, phường Xuân Phương, thành phố Hà Nội",
+    "source": "https://btlsqsvn.mod.gov.vn/nghien-cuu-trao-doi/chi-tiet/sach-ky-vat-nguoi-linh-tap-2-f37a79a0-ada2-459d-8fbd-0c0320abf4c7",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Đền Ngọc Sơn",
+    "address": "phường Hoàn Kiếm, thành phố Hà Nội",
+    "source": "https://sovhttdl.hanoi.gov.vn/nghe-thuat-thap-sang-thu-do-ha-noi-trong-dem-giao-thua-tet-binh-ngo/",
+    "precision": "commune"
+  },
+  {
+    "name": "Bảo tàng chứng tích chiến tranh",
+    "address": "28 Võ Văn Tần, phường Xuân Hòa, thành phố Hồ Chí Minh",
+    "source": "https://ticket.baotangchungtichchientranh.vn/terms-and-conditions.html",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Điểm du lịch Di tích Lịch sử nhà tù Hỏa Lò",
+    "address": "1 phố Hỏa Lò, phường Cửa Nam, thành phố Hà Nội",
+    "source": "https://hoalo.vn/Home/DiaChi",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Bảo tàng Lịch sử thành phố Hồ Chí Minh",
+    "address": "02 Nguyễn Bỉnh Khiêm, phường Sài Gòn, thành phố Hồ Chí Minh",
+    "source": "https://www.baotanglichsutphcm.com.vn/ban-tin/khai-mac-trung-bay-chuyen-de-dat-mau-va-son-di-san-nghe-thuat-phuong-nam?pagenumber=8",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Bảo tàng Mỹ thuật Tp. Hồ Chí Minh",
+    "address": "97A Phó Đức Chính, phường Bến Thành, thành phố Hồ Chí Minh",
+    "source": "https://hello.hochiminhcity.gov.vn/vi/discover/bao-tang-my-thuat-tp-hcm",
+    "precision": "locality_or_street"
+  },
+  {
+    "name": "Vườn Quốc gia Phú Quốc",
+    "address": "đặc khu Phú Quốc, tỉnh An Giang",
+    "source": "https://cdt.gov.vn/data/vuon-quoc-gia-phu-quoc",
+    "precision": "commune"
+  },
+  {
+    "name": "Vườn Quốc Gia Cát Bà",
+    "address": "đặc khu Cát Hải, thành phố Hải Phòng",
+    "source": "https://haiphong.gov.vn/diem-bao/diem-bao-hang-ngay-ve-hai-phong-ngay-26-6-2026-921969",
+    "precision": "commune"
+  }
+]

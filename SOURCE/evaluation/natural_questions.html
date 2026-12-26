@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt câu hỏi cho VieGo</title>
+<style>body{max-width:660px;padding:24px;margin:3em auto;background:#f3f6f5;color:#18373b;font:17px/1.6 system-ui}textarea,button{font:inherit;border:1px solid #568980;border-radius:8px;padding:10px}textarea{display:block;box-sizing:border-box;width:100%;margin-bottom:14px}button{background:#07594f;color:white}#warn{color:#9e2517}</style>
+<h1>Câu hỏi của bạn</h1>
+<p>Hãy viết những câu bạn thực sự muốn hỏi về đơn vị hành chính hoặc điểm đến tại Việt Nam, mỗi câu một dòng. Bạn có thể viết như khi nhắn tin. Đừng tra cứu đáp án hoặc xem câu hỏi mẫu trước khi viết.</p>
+<p>Không ghi tên, địa chỉ nhà, số điện thoại hay thông tin cá nhân. Việc tham gia là tự nguyện. Tệp được lưu trên máy của bạn. Bạn tự quyết định có gửi lại cho nhóm nghiên cứu hay không.</p>
+<label for="questions">Câu hỏi bằng tiếng Việt</label><textarea id="questions" rows="10"></textarea>
+<label><input type="checkbox" id="consent"> Tôi đồng ý để nhóm dùng các câu hỏi đã ẩn danh cho nghiên cứu này.</label>
+<p id="warn" role="alert"></p><button id="export">Tải tệp câu hỏi</button>
+<script>
+document.getElementById('export').onclick=()=>{
+const items=[...new Set(document.getElementById('questions').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+const warn=document.getElementById('warn');
+if(!items.length||!document.getElementById('consent').checked){warn.textContent='Vui lòng nhập câu hỏi và xác nhận sự đồng ý trước khi tải.';return}
+const a=document.createElement('a');a.download='Cau_hoi_'+crypto.getRandomValues(new Uint32Array(1))[0]+'.json';
+a.href=URL.createObjectURL(new Blob([JSON.stringify({consent:true,questions:items},null,2)],{type:'application/json'}));
+a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);warn.textContent=''
+};
+</script></html>
